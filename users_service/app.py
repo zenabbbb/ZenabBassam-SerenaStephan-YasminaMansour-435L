@@ -7,7 +7,7 @@ import sqlite3
 import jwt
 from flask import Flask, g, jsonify, request
 
-from common.auth import (ADMIN, ANALYST, AUDITOR, ROLES, SECRET_KEY, USER,
+from common.auth import (ADMIN, AUDITOR, ROLES, SECRET_KEY, USER,
                          create_token, log_event, roles_required)
 from users_service.database import init_db
 from users_service.models import STATUSES, UserModel
@@ -18,6 +18,11 @@ app = Flask(__name__)
 def error(message, code):
     """Build a standard error response."""
     return jsonify({"status": "error", "message": message}), code
+
+
+def audit(user_id, username, action, description, severity="Information"):
+    """Send an event from the Users service to the Audit service."""
+    log_event(user_id, username, action, description, severity, "Users")
 
 
 def optional_caller():
@@ -66,7 +71,8 @@ def register():
     except sqlite3.IntegrityError:
         return error("Username or email already exists", 409)
 
-    log_event(data["username"], role, "REGISTER", request.path, "SUCCESS")
+    audit(new_id, data["username"], "USER_CREATED",
+          f"User '{data['username']}' registered with role {role}")
     return jsonify({"status": "success", "message": "User registered",
                     "user": UserModel.to_dict(UserModel.get_by_id(new_id))
                     }), 201
@@ -86,17 +92,18 @@ def login():
                 break
 
     if user is None or not UserModel.check_password(user, password):
-        log_event(login_id or "unknown", "-", "LOGIN", request.path,
-                  "FAILED")
+        audit(user["id"] if user else None, login_id or "unknown",
+              "LOGIN_FAILED", f"Failed login attempt for '{login_id}'",
+              "Warning")
         return error("Invalid username/email or password", 401)
     if user["status"] != "Active":
-        log_event(user["username"], user["role"], "LOGIN", request.path,
-                  "BLOCKED_" + user["status"].upper())
+        audit(user["id"], user["username"], "LOGIN_BLOCKED",
+              f"Login blocked: account is {user['status']}", "Warning")
         return error(f"Account is {user['status']}", 403)
 
     UserModel.touch_login(user["id"])
-    log_event(user["username"], user["role"], "LOGIN", request.path,
-              "SUCCESS")
+    audit(user["id"], user["username"], "LOGIN_SUCCESS",
+          "User logged in successfully")
     token = create_token(user["id"], user["username"], user["role"])
     return jsonify({"status": "success", "message": "Login successful",
                     "token": token, "role": user["role"]}), 200
@@ -115,8 +122,8 @@ def update_user(user_id):
         return error("User not found", 404)
 
     if g.user["role"] != ADMIN and g.user["user_id"] != user_id:
-        log_event(g.user["username"], g.user["role"],
-                  f"PUT {request.path}", request.path, "PERMISSION_DENIED")
+        audit(g.user["user_id"], g.user["username"], "UNAUTHORIZED_ACCESS",
+              f"Attempted to update user {user_id}", "Warning")
         return error("You can only update your own information", 403)
 
     data = request.get_json(silent=True) or {}
@@ -137,8 +144,13 @@ def update_user(user_id):
         UserModel.update(user_id, fields)
     except sqlite3.IntegrityError:
         return error("Email already in use", 409)
-    log_event(g.user["username"], g.user["role"], f"UPDATE user {user_id}",
-              request.path, "SUCCESS")
+
+    audit(g.user["user_id"], g.user["username"], "USER_UPDATED",
+          f"Updated user {user_id}: {', '.join(fields)}")
+    if "role" in fields and fields["role"] != target["role"]:
+        audit(g.user["user_id"], g.user["username"], "ROLE_CHANGED",
+              f"User {user_id} role changed from {target['role']} to "
+              f"{fields['role']}", "Warning")
     return jsonify({"status": "success", "message": "User updated",
                     "user": UserModel.to_dict(UserModel.get_by_id(user_id))
                     }), 200
@@ -147,12 +159,12 @@ def update_user(user_id):
 @app.route("/users/<int:user_id>", methods=["DELETE"])
 @roles_required(ADMIN)
 def delete_user(user_id):
-    """Delete a user (Security Administrator only). Route owner: Zenab Bassam."""
+    """Delete a user (Admin only). Route owner: Zenab Bassam."""
     if UserModel.get_by_id(user_id) is None:
         return error("User not found", 404)
     UserModel.delete(user_id)
-    log_event(g.user["username"], g.user["role"], f"DELETE user {user_id}",
-              request.path, "SUCCESS")
+    audit(g.user["user_id"], g.user["username"], "USER_DELETED",
+          f"Deleted user {user_id}", "Warning")
     return jsonify({"status": "success", "message": "User deleted"}), 200
 
 
@@ -173,8 +185,8 @@ def get_user(username):
     Admin and Auditor can view anyone; a Regular User only themselves.
     """
     if g.user["role"] == USER and g.user["username"] != username:
-        log_event(g.user["username"], g.user["role"],
-                  f"GET {request.path}", request.path, "PERMISSION_DENIED")
+        audit(g.user["user_id"], g.user["username"], "UNAUTHORIZED_ACCESS",
+              f"Attempted to view user '{username}'", "Warning")
         return error("You can only view your own information", 403)
     user = UserModel.get_by_username(username)
     if user is None:
