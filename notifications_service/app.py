@@ -8,9 +8,7 @@ from flask import Flask, g, jsonify, request
 from common.auth import (ADMIN, ANALYST, AUDITOR, USER, log_event,
                               roles_required)
 from notifications_service.database import init_db
-from notifications_service.models import (SEVERITIES, TYPES, NotificationModel,
-                                          match_choice)
-
+from notifications_service.models import (SEVERITIES, STATUSES, TYPES, NotificationModel, match_choice)
 app = Flask(__name__)
 init_db()
 
@@ -146,5 +144,44 @@ def mark_notification_read(notification_id):
     return jsonify({"status": "success",
                        "message": "Notification marked as read",
                        "notification": NotificationModel.get_by_id(notification_id)}), 200
+
+@app.route("/notifications/search", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def search_notifications():
+    """Search notifications by user, type, severity and status.
+
+       Route owner: Yasmina Mansour
+    """
+    user = request.args.get("user")
+    ntype = request.args.get("type")
+    severity = request.args.get("severity")
+    status = request.args.get("status")
+
+    user_id = None
+    if user not in (None, ""):
+        if not user.isdigit():
+            return error("user must be a numeric user ID", 400)
+        user_id = int(user)
+    if ntype:
+        ntype = match_choice(ntype, TYPES)
+        if not ntype:
+            return error(f"type must be one of: {', '.join(TYPES)}", 400)
+    if severity:
+        severity = match_choice(severity, SEVERITIES)
+        if not severity:
+            return error(f"severity must be one of: {', '.join(SEVERITIES)}", 400)
+    if status:
+        status = match_choice(status, STATUSES)
+        if not status:
+            return error(f"status must be one of: {', '.join(STATUSES)}", 400)
+
+       # Analysts can only search their own notifications
+    if g.user["role"] == ANALYST:
+        user_id = g.user["user_id"]
+
+    results = NotificationModel.search(user_id, ntype, severity, status)
+    return jsonify({"status": "success", "count": len(results),
+                       "notifications": results}), 200
+
 if __name__ == "__main__":
     app.run(port=5008, debug=False)
