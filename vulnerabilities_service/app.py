@@ -3,11 +3,12 @@
 Author: Yasmina Mansour
 """
 from flask import Flask, g, jsonify, request
-
+import datetime
 from common.auth import ADMIN, ANALYST, AUDITOR, log_event, roles_required
 from vulnerabilities_service.database import init_db
-from vulnerabilities_service.models import (SEVERITIES, VulnerabilityModel,
-                                            match_choice, parse_cvss, valid_cve)
+from vulnerabilities_service.models import (SEVERITIES, STATUS_FLOW,
+                                                 VulnerabilityModel, match_choice,
+                                                 parse_cvss, valid_cve, valid_date)
 
 app = Flask(__name__)
 init_db()
@@ -67,7 +68,78 @@ def get_vulnerabilities():
     vulns = VulnerabilityModel.get_all()
     return jsonify({"status": "success", "count": len(vulns),
                        "vulnerabilities": vulns}), 200
+@app.route("/vulnerabilities/<int:vuln_id>", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def get_vulnerability(vuln_id):
+    """Return one vulnerability.
+
+    Route owner: Yasmina Mansour
+    """
+    vuln = VulnerabilityModel.get_by_id(vuln_id)
+    if not vuln:
+        return error("Vulnerability not found", 404)
+    return jsonify({"status": "success", "vulnerability": vuln}), 200
 
 
+@app.route("/vulnerabilities/<int:vuln_id>", methods=["PUT"])
+@roles_required(ADMIN, ANALYST)
+def update_vulnerability(vuln_id):
+    """Update a vulnerability.
+
+    Route owner: Yasmina Mansour
+    """
+    vuln = VulnerabilityModel.get_by_id(vuln_id)
+    if not vuln:
+        return error("Vulnerability not found", 404)
+
+    data = request.get_json(silent=True) or {}
+    changes = {}
+
+    if "description" in data:
+        if not str(data["description"]).strip():
+            return error("Description cannot be empty", 400)
+        changes["description"] = str(data["description"]).strip()
+
+    if "severity" in data:
+        severity = match_choice(data["severity"], SEVERITIES)
+        if not severity:
+            return error(f"Invalid severity. Allowed: {', '.join(SEVERITIES)}", 400)
+        changes["severity"] = severity
+
+    if "cvss_score" in data:
+        cvss = parse_cvss(data["cvss_score"])
+        if cvss is None:
+            return error("Invalid CVSS score. It must be a number between 0 and 10", 400)
+        changes["cvss_score"] = cvss
+
+    if "status" in data:
+        new_status = match_choice(data["status"], STATUS_FLOW)
+        if not new_status:
+            return error(f"Invalid status. Allowed: {', '.join(STATUS_FLOW)}", 400)
+        expected = VulnerabilityModel.next_status(vuln["status"])
+        if new_status != expected:
+            if expected:
+                msg = (f"Invalid transition: {vuln['status']} -> {new_status}. "
+                          f"Next allowed status is {expected}")
+            else:
+                msg = f"Vulnerability is {vuln['status']} and cannot change further"
+            return error(msg, 400)
+        changes["status"] = new_status
+        if new_status == "Resolved" and "resolved_at" not in data:
+            changes["resolved_at"] = datetime.date.today().isoformat()
+
+    if "resolved_at" in data:
+        if not valid_date(data["resolved_at"]):
+            return error("Invalid resolution date. Expected format: YYYY-MM-DD", 400)
+        changes["resolved_at"] = str(data["resolved_at"])
+
+    if not changes:
+        return error("No valid fields to update", 400)
+
+    updated = VulnerabilityModel.update(vuln_id, changes)
+    audit("VULNERABILITY_UPDATED",
+             f"Vulnerability {vuln_id} updated: {', '.join(changes)}")
+    return jsonify({"status": "success", "message": "Vulnerability updated",
+                       "vulnerability": updated}), 200
 if __name__ == "__main__":
     app.run(port=5007, debug=False)
