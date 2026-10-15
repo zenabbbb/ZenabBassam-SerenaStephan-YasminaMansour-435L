@@ -1,0 +1,89 @@
+"""Notification Management Service (port 5008).
+
+Author: Yasmina Mansour
+"""
+import requests
+from flask import Flask, g, jsonify, request
+
+from common.auth import ADMIN, log_event, roles_required
+from notifications_service.database import init_db
+from notifications_service.models import (SEVERITIES, TYPES, NotificationModel,
+                                          match_choice)
+
+app = Flask(__name__)
+init_db()
+
+USERS_URL = "http://localhost:5001"
+
+
+def audit(action, description, severity="Information"):
+    log_event(g.user["user_id"], g.user["username"], action, description,
+              severity, "Notifications")
+
+
+def error(message, code):
+    return jsonify({"status": "error", "message": message}), code
+
+
+def find_user(user_id):
+    """Look a user up in the Users service with the caller's own token.
+
+    Returns (user, None) or (None, error_response).
+    """
+    try:
+        resp = requests.get(f"{USERS_URL}/users",
+                            headers={"Authorization":
+                                     request.headers.get("Authorization", "")},
+                            timeout=3)
+        body = resp.json() if resp.status_code == 200 else None
+        users = body if isinstance(body, list) else (
+            body.get("users") if isinstance(body, dict) else None)
+    except (requests.RequestException, ValueError):
+        users = None
+    if users is None:
+        return None, error("Users service unavailable", 503)
+    user = next((u for u in users if u.get("id") == user_id), None)
+    if not user:
+        return None, error("User not found", 404)
+    return user, None
+
+
+@app.route("/notifications", methods=["POST"])
+@roles_required(ADMIN)
+def create_notification():
+    """Create a notification for a user.
+
+    Route owner: Yasmina Mansour
+    """
+    data = request.get_json(silent=True) or {}
+    required = ["user_id", "title", "message", "notification_type", "severity"]
+    missing = [f for f in required if not str(data.get(f, "")).strip()]
+    if missing:
+        return error(f"Missing required fields: {', '.join(missing)}", 400)
+
+    user_id = data["user_id"]
+    if not isinstance(user_id, int) or isinstance(user_id, bool):
+        return error("user_id must be an integer", 400)
+    ntype = match_choice(data["notification_type"], TYPES)
+    if not ntype:
+        return error(f"Invalid notification type. Allowed: {', '.join(TYPES)}", 400)
+    severity = match_choice(data["severity"], SEVERITIES)
+    if not severity:
+        return error(f"Invalid severity. Allowed: {', '.join(SEVERITIES)}", 400)
+
+    _, err = find_user(user_id)
+    if err:
+        return err
+
+    notification = NotificationModel.create(user_id, data["title"].strip(),
+                                            data["message"].strip(), ntype,
+                                            severity)
+    audit("NOTIFICATION_CREATED",
+          f"Notification {notification['id']} ({ntype}) created for user "
+          f"{user_id}")
+    return jsonify({"status": "success", "message": "Notification created",
+                    "notification": notification}), 201
+
+
+if __name__ == "__main__":
+    app.run(port=5008, debug=False)
