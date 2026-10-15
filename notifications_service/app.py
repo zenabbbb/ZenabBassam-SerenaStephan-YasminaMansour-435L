@@ -108,6 +108,19 @@ def get_user_notifications(user_id):
                          "count": len(notifications),
                          "notifications": notifications}), 200
     
+@app.route("/notifications/<int:notification_id>", methods=["GET"])
+@roles_required(ADMIN, ANALYST, USER, AUDITOR)
+def get_notification(notification_id):
+    """Return one notification by id.
 
+        Route owner: Yasmina Mansour
+    """
+    notification = NotificationModel.get_by_id(notification_id)
+    if not notification:
+        return error("Notification not found", 404)
+    denied = deny_other_user(notification["user_id"])
+    if denied:
+        return denied
+    return jsonify({"status": "success", "notification": notification}), 200
 if __name__ == "__main__":
     app.run(port=5008, debug=False)
