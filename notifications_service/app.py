@@ -122,5 +122,29 @@ def get_notification(notification_id):
     if denied:
         return denied
     return jsonify({"status": "success", "notification": notification}), 200
+
+@app.route("/notifications/<int:notification_id>/read", methods=["PUT"])
+@roles_required(ADMIN, ANALYST, USER)
+def mark_notification_read(notification_id):
+    """Mark a notification as read.
+
+       Route owner: Yasmina Mansour
+    """
+    notification = NotificationModel.get_by_id(notification_id)
+    if not notification:
+        return error("Notification not found", 404)
+    denied = deny_other_user(notification["user_id"])
+    if denied:
+        return denied
+    if notification["status"] == "Read":
+        return jsonify({"status": "success",
+                           "message": "Notification was already marked as read",
+                           "notification": notification}), 200
+    NotificationModel.mark_read(notification_id)
+    audit("NOTIFICATION_READ",
+             f"Notification {notification_id} marked as read", "Information")
+    return jsonify({"status": "success",
+                       "message": "Notification marked as read",
+                       "notification": NotificationModel.get_by_id(notification_id)}), 200
 if __name__ == "__main__":
     app.run(port=5008, debug=False)
