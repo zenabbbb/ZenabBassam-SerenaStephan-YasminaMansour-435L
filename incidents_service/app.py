@@ -4,7 +4,7 @@ Author: Yasmina Mansour
 """
 from flask import Flask, g, jsonify, request
 
-from common.auth import ADMIN, USER, log_event, roles_required
+from common.auth import ADMIN, AUDITOR, USER, log_event, roles_required
 from incidents_service.database import init_db
 from incidents_service.models import (CATEGORIES, SEVERITIES, IncidentModel,
                                       match_choice)
@@ -53,6 +53,18 @@ def create_incident():
           "Critical" if severity == "Critical" else "Information")
     return jsonify({"status": "success", "message": "Incident created",
                     "incident": incident}), 201
+
+@app.route("/incidents", methods=["GET"])
+@roles_required(ADMIN, AUDITOR)
+def get_incidents():
+    """Return all incidents.
+
+    Route owner: Yasmina Mansour
+    """
+    incidents = IncidentModel.get_all()
+    return jsonify({"status": "success", "count": len(incidents),
+                       "incidents": incidents}), 200
+
 
 
 if __name__ == "__main__":
