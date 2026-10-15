@@ -8,8 +8,8 @@ from flask import Flask, g, jsonify, request
 
 from common.auth import ADMIN, ANALYST,AUDITOR, USER, log_event, roles_required
 from incidents_service.database import init_db
-from incidents_service.models import (CATEGORIES, SEVERITIES, IncidentModel,
-                                      match_choice)
+from incidents_service.models import (CATEGORIES, SEVERITIES, STATUS_FLOW,
+                                           IncidentModel, match_choice)
 
 app = Flask(__name__)
 init_db()
@@ -124,6 +124,35 @@ def assign_incident(incident_id):
              f"{analyst['username']} (id {analyst_id})")
     return jsonify({"status": "success", "message": "Incident assigned",
                        "incident": updated}), 200
+@app.route("/incidents/<int:incident_id>/status", methods=["PUT"])
+@roles_required(ADMIN, ANALYST)
+def update_status(incident_id):
+    """Move an incident to its next lifecycle status.
 
+    Route owner: Yasmina Mansour
+    """
+    incident = IncidentModel.get_by_id(incident_id)
+    if not incident:
+        return error("Incident not found", 404)
+
+    data = request.get_json(silent=True) or {}
+    new_status = match_choice(data.get("status", ""), STATUS_FLOW)
+    if not new_status:
+        return error(f"Invalid status. Allowed: {', '.join(STATUS_FLOW)}", 400)
+
+    expected = IncidentModel.next_status(incident["status"])
+    if new_status != expected:
+        if expected:
+            msg = (f"Invalid transition: {incident['status']} -> {new_status}. "
+                      f"Next allowed status is {expected}")
+        else:
+            msg = f"Incident is {incident['status']} and cannot change further"
+        return error(msg, 400)
+
+    updated = IncidentModel.update_status(incident_id, new_status)
+    audit("INCIDENT_STATUS_CHANGED",
+             f"Incident {incident_id} status {incident['status']} -> {new_status}")
+    return jsonify({"status": "success", "message": "Status updated",
+                       "incident": updated}), 200
 if __name__ == "__main__":
     app.run(port=5004, debug=False)
