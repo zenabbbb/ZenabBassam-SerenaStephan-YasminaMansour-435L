@@ -183,5 +183,19 @@ def search_notifications():
     return jsonify({"status": "success", "count": len(results),
                        "notifications": results}), 200
 
+@app.route("/notifications/<int:notification_id>", methods=["DELETE"])
+@roles_required(ADMIN)
+def delete_notification(notification_id):
+    """Delete a notification (administrators only).
+
+       Route owner: Yasmina Mansour
+    """
+    if not NotificationModel.get_by_id(notification_id):
+        return error("Notification not found", 404)
+    NotificationModel.delete(notification_id)
+    audit("NOTIFICATION_DELETED",
+             f"Notification {notification_id} deleted", "Warning")
+    return jsonify({"status": "success",
+                       "message": f"Notification {notification_id} deleted"}), 200
 if __name__ == "__main__":
     app.run(port=5008, debug=False)
