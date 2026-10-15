@@ -169,5 +169,24 @@ def search_vulnerabilities():
     return jsonify({"status": "success", "count": len(results),
                        "vulnerabilities": results}), 200
 
+
+@app.route("/vulnerabilities/<int:vuln_id>", methods=["DELETE"])
+@roles_required(ADMIN)
+def delete_vulnerability(vuln_id):
+    """Delete a vulnerability.
+
+    Route owner: Yasmina Mansour
+    """
+    vuln = VulnerabilityModel.get_by_id(vuln_id)
+    if not vuln:
+        return error("Vulnerability not found", 404)
+
+    VulnerabilityModel.delete(vuln_id)
+    audit("VULNERABILITY_DELETED",
+        f"Vulnerability {vuln_id} {vuln['cve_id']} deleted", "Warning")
+    return jsonify({"status": "success",
+                       "message": "Vulnerability deleted"}), 200
+
+
 if __name__ == "__main__":
     app.run(port=5007, debug=False)
