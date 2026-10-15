@@ -5,7 +5,8 @@ Author: Yasmina Mansour
 import requests
 from flask import Flask, g, jsonify, request
 
-from common.auth import ADMIN, log_event, roles_required
+from common.auth import (ADMIN, ANALYST, AUDITOR, USER, log_event,
+                              roles_required)
 from notifications_service.database import init_db
 from notifications_service.models import (SEVERITIES, TYPES, NotificationModel,
                                           match_choice)
@@ -15,7 +16,7 @@ init_db()
 
 USERS_URL = "http://localhost:5001"
 
-
+OWN_ONLY = (ANALYST, USER)  # these roles may only access their own notifications
 def audit(action, description, severity="Information"):
     log_event(g.user["user_id"], g.user["username"], action, description,
               severity, "Notifications")
@@ -24,7 +25,14 @@ def audit(action, description, severity="Information"):
 def error(message, code):
     return jsonify({"status": "error", "message": message}), code
 
-
+def deny_other_user(owner_id):
+    """Return a 403 response if this user may not access that user's data."""
+    if g.user["role"] in OWN_ONLY and g.user["user_id"] != owner_id:
+        audit("UNAUTHORIZED_ACCESS",
+        f"{g.user['role']} attempted to access notifications of user "
+        f"{owner_id}", "Warning")
+        return error("You can only access your own notifications", 403)
+    return None
 def find_user(user_id):
     """Look a user up in the Users service with the caller's own token.
 
@@ -84,6 +92,22 @@ def create_notification():
     return jsonify({"status": "success", "message": "Notification created",
                     "notification": notification}), 201
 
+
+@app.route("/notifications/user/<int:user_id>", methods=["GET"])
+@roles_required(ADMIN, ANALYST, USER, AUDITOR)
+def get_user_notifications(user_id):
+    """Return all notifications of a user.
+
+        Route owner: Yasmina Mansour
+    """
+    denied = deny_other_user(user_id)
+    if denied:
+        return denied
+    notifications = NotificationModel.get_by_user(user_id)
+    return jsonify({"status": "success", "user_id": user_id,
+                         "count": len(notifications),
+                         "notifications": notifications}), 200
+    
 
 if __name__ == "__main__":
     app.run(port=5008, debug=False)
