@@ -154,5 +154,29 @@ def update_status(incident_id):
              f"Incident {incident_id} status {incident['status']} -> {new_status}")
     return jsonify({"status": "success", "message": "Status updated",
                        "incident": updated}), 200
+@app.route("/incidents/<int:incident_id>/notes", methods=["POST"])
+@roles_required(ADMIN, ANALYST)
+def add_note(incident_id):
+    """Add an investigation note to an incident.
+
+    Route owner: Yasmina Mansour
+    """
+    incident = IncidentModel.get_by_id(incident_id)
+    if not incident:
+        return error("Incident not found", 404)
+
+    data = request.get_json(silent=True) or {}
+    content = str(data.get("content", "")).strip()
+    if not content:
+        return error("Note content is required", 400)
+
+    note = IncidentModel.add_note(incident_id, g.user["user_id"],
+                                     g.user["username"], content)
+    audit("INCIDENT_NOTE_ADDED",
+             f"Note {note['id']} added to incident {incident_id}")
+    return jsonify({"status": "success", "message": "Note added",
+                       "note": note}), 201
+
+
 if __name__ == "__main__":
     app.run(port=5004, debug=False)
