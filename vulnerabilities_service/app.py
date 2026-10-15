@@ -141,5 +141,33 @@ def update_vulnerability(vuln_id):
              f"Vulnerability {vuln_id} updated: {', '.join(changes)}")
     return jsonify({"status": "success", "message": "Vulnerability updated",
                        "vulnerability": updated}), 200
+
+
+
+@app.route("/vulnerabilities/search", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def search_vulnerabilities():
+    """Search vulnerabilities by CVE, severity, asset and/or status.
+       Route owner: Yasmina Mansour
+    """
+    cve = request.args.get("cve", "").strip()
+    asset = request.args.get("asset", "").strip()
+    severity = request.args.get("severity", "").strip()
+    status = request.args.get("status", "").strip()
+
+    if severity:
+        severity = match_choice(severity, SEVERITIES)
+        if not severity:
+            return error(f"Invalid severity. Allowed: {', '.join(SEVERITIES)}", 400)
+    if status:
+        status = match_choice(status, STATUS_FLOW)
+        if not status:
+            return error(f"Invalid status. Allowed: {', '.join(STATUS_FLOW)}", 400)
+
+    results = VulnerabilityModel.search(cve or None, severity or None,
+                                           asset or None, status or None)
+    return jsonify({"status": "success", "count": len(results),
+                       "vulnerabilities": results}), 200
+
 if __name__ == "__main__":
     app.run(port=5007, debug=False)
