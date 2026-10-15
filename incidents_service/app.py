@@ -2,6 +2,8 @@
 
 Author: Yasmina Mansour
 """
+
+import requests
 from flask import Flask, g, jsonify, request
 
 from common.auth import ADMIN, ANALYST,AUDITOR, USER, log_event, roles_required
@@ -11,7 +13,7 @@ from incidents_service.models import (CATEGORIES, SEVERITIES, IncidentModel,
 
 app = Flask(__name__)
 init_db()
-
+USERS_URL = "http://localhost:5001"
 
 def audit(action, description, severity="Information"):
     log_event(g.user["user_id"], g.user["username"], action, description,
@@ -80,7 +82,48 @@ def get_incident(incident_id):
     incident["notes"] = IncidentModel.get_notes(incident_id)
     return jsonify({"status": "success", "incident": incident}), 200
 
+@app.route("/incidents/<int:incident_id>/assign", methods=["PUT"])
+@roles_required(ADMIN)
+def assign_incident(incident_id):
+    """Assign an incident to a Security Analyst.
 
+    Route owner: Yasmina Mansour
+    """
+    incident = IncidentModel.get_by_id(incident_id)
+    if not incident:
+        return error("Incident not found", 404)
+
+    data = request.get_json(silent=True) or {}
+    analyst_id = data.get("analyst_id")
+    if not isinstance(analyst_id, int) or isinstance(analyst_id, bool):
+        return error("analyst_id (integer) is required", 400)
+
+       # Look the user up in the Users service using the admin's own token.
+    try:
+        resp = requests.get(f"{USERS_URL}/users",
+                               headers={"Authorization":
+                                        request.headers.get("Authorization", "")},
+                               timeout=3)
+        body = resp.json() if resp.status_code == 200 else None
+        users = body if isinstance(body, list) else (
+               body.get("users") if isinstance(body, dict) else None)
+    except (requests.RequestException, ValueError):
+           users = None
+    if users is None:
+        return error("Users service unavailable", 503)
+
+    analyst = next((u for u in users if u.get("id") == analyst_id), None)
+    if not analyst:
+        return error("Analyst not found", 404)
+    if analyst.get("role") != ANALYST:
+        return error("The assigned user must have the Security Analyst role", 400)
+
+    updated = IncidentModel.assign(incident_id, analyst_id, analyst["username"])
+    audit("INCIDENT_ASSIGNED",
+             f"Incident {incident_id} assigned to analyst "
+             f"{analyst['username']} (id {analyst_id})")
+    return jsonify({"status": "success", "message": "Incident assigned",
+                       "incident": updated}), 200
 
 if __name__ == "__main__":
     app.run(port=5004, debug=False)
