@@ -4,7 +4,7 @@ Author: Yasmina Mansour
 """
 from flask import Flask, g, jsonify, request
 
-from common.auth import ADMIN, log_event, roles_required
+from common.auth import ADMIN, ANALYST, AUDITOR, log_event, roles_required
 from vulnerabilities_service.database import init_db
 from vulnerabilities_service.models import (SEVERITIES, VulnerabilityModel,
                                             match_choice, parse_cvss, valid_cve)
@@ -55,6 +55,18 @@ def add_vulnerability():
           "Critical" if severity == "Critical" else "Information")
     return jsonify({"status": "success", "message": "Vulnerability created",
                     "vulnerability": vuln}), 201
+
+
+@app.route("/vulnerabilities", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def get_vulnerabilities():
+    """Return all vulnerabilities.
+
+    Route owner: Yasmina Mansour
+    """
+    vulns = VulnerabilityModel.get_all()
+    return jsonify({"status": "success", "count": len(vulns),
+                       "vulnerabilities": vulns}), 200
 
 
 if __name__ == "__main__":
