@@ -1,0 +1,71 @@
+"""Threat Intelligence Service (port 5005).
+
+Author: Serena Stephan
+"""
+import sqlite3
+
+from flask import Flask, g, jsonify, request
+
+from common.auth import ADMIN, log_event, roles_required
+from threats_service.database import init_db
+from threats_service.models import (SEVERITIES, TYPES, ThreatModel, clean_value,
+                                    match_choice)
+
+app = Flask(__name__)
+init_db()
+
+
+def audit(action, description, severity="Information"):
+    log_event(g.user["user_id"], g.user["username"], action, description,
+              severity, "Threats")
+
+
+def error(message, code):
+    return jsonify({"status": "error", "message": message}), code
+
+
+@app.route("/threats", methods=["POST"])
+@roles_required(ADMIN)
+def add_threat():
+    """Add a threat indicator.
+
+    Route owner: Serena Stephan
+    """
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return error("Request body must be a non-empty JSON object", 400)
+    required = ["threat_type", "threat_value", "description", "severity", "source"]
+    missing = [f for f in required
+               if data.get(f) is None or str(data.get(f)).strip() == ""]
+    if missing:
+        return error(f"Missing required fields: {', '.join(missing)}", 400)
+    not_text = [f for f in required if not isinstance(data[f], str)]
+    if not_text:
+        return error(f"These fields must be text: {', '.join(not_text)}", 400)
+
+    threat_type = match_choice(data["threat_type"], TYPES)
+    if not threat_type:
+        return error(f"Invalid threat type. Allowed: {', '.join(TYPES)}", 400)
+    severity = match_choice(data["severity"], SEVERITIES)
+    if not severity:
+        return error(f"Invalid severity. Allowed: {', '.join(SEVERITIES)}", 400)
+    value, problem = clean_value(threat_type, data["threat_value"])
+    if problem:
+        return error(problem, 400)
+
+    existing = ThreatModel.find_duplicate(threat_type, value)
+    if existing:
+        return error(f"This threat indicator already exists (ID {existing['id']})", 409)
+    try:
+        threat = ThreatModel.create(threat_type, value, data["description"].strip(),
+                                    severity, data["source"].strip())
+    except sqlite3.IntegrityError:
+        return error("This threat indicator already exists", 409)
+    audit("THREAT_CREATED",
+          f"Threat {threat['id']} ({threat_type}: {value}, {severity}) added")
+    return jsonify({"status": "success", "message": "Threat indicator added",
+                    "threat": threat}), 201
+
+
+if __name__ == "__main__":
+    app.run(port=5005, debug=False)
