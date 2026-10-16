@@ -90,5 +90,29 @@ def get_threat(threat_id):
            return error("Threat indicator not found", 404)
        return jsonify({"status": "success", "threat": threat}), 200
 
+@app.route("/threats/search", methods=["GET"])
+@roles_required(ADMIN, ANALYST)
+def search_threats():
+       """Search threat indicators by type, value, severity and source.
+
+       Route owner: Serena Stephan
+       """
+       threat_type = request.args.get("type")
+       value = request.args.get("value")
+       severity = request.args.get("severity")
+       source = request.args.get("source")
+       if threat_type:
+           threat_type = match_choice(threat_type, TYPES)
+           if not threat_type:
+               return error(f"type must be one of: {', '.join(TYPES)}", 400)
+       if severity:
+           severity = match_choice(severity, SEVERITIES)
+           if not severity:
+               return error(f"severity must be one of: {', '.join(SEVERITIES)}", 400)
+       results = ThreatModel.search(threat_type, value and value.strip(), severity,
+                                    source and source.strip())
+       return jsonify({"status": "success", "count": len(results),
+                       "threats": results}), 200
+
 if __name__ == "__main__":
     app.run(port=5005, debug=False)
