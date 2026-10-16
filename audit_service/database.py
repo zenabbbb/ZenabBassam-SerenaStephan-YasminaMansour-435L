@@ -1,22 +1,13 @@
-"""SQLite connection and schema for the Audit service.
+"""Database access for the Audit service (shared security.db).
 
 Author: Zenab Bassam
 """
-import os
-import sqlite3
-
-DB_PATH = os.path.join(os.path.dirname(__file__), "audit.db")
-
-
-def get_connection():
-    """Return a SQLite connection whose rows behave like dictionaries."""
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+from common.db import get_connection, init_base_tables
 
 
 def init_db():
-    """Create the logs table if it does not exist."""
+    """Create the logs table; user_id references users(id)."""
+    init_base_tables()  # users must exist first
     conn = get_connection()
     conn.execute("""
         CREATE TABLE IF NOT EXISTS logs (
@@ -27,7 +18,8 @@ def init_db():
             description TEXT NOT NULL,
             severity TEXT NOT NULL,
             service TEXT NOT NULL,
-            timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
         )
     """)
     conn.commit()
