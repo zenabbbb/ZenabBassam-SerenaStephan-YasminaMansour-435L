@@ -123,3 +123,10 @@ class PlaybookModel:
         conn.commit()
         conn.close()
         return PlaybookModel.get_action(action_id)
+
+    @staticmethod
+    def delete(playbook_id):
+        conn = get_connection()
+        conn.execute("DELETE FROM playbooks WHERE id = ?", (playbook_id,))
+        conn.commit()
+        conn.close()

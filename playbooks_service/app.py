@@ -146,6 +146,22 @@ def update_action_status(action_id):
     return jsonify({"status": "success", "message": "Action status updated",
                     "action": updated}), 200
 
+@app.route("/playbooks/<int:playbook_id>", methods=["DELETE"])
+@roles_required(ADMIN)
+def delete_playbook(playbook_id):
+    """Route owner: Serena Stephan. Delete a playbook and its actions."""
+    playbook = PlaybookModel.get_by_id(playbook_id)
+    if not playbook:
+        return error("Playbook not found", 404)
+    removed = len(PlaybookModel.get_actions(playbook_id))
+    PlaybookModel.delete(playbook_id)
+    audit("PLAYBOOK_DELETED",
+          f"Playbook {playbook_id} '{playbook['name']}' deleted with {removed} action(s)",
+          "Warning")
+    return jsonify({"status": "success",
+                    "message": f"Playbook {playbook_id} deleted",
+                    "actions_deleted": removed}), 200
+
 
 if __name__ == "__main__":
     app.run(port=5006, debug=True)
