@@ -54,3 +54,12 @@ class PlaybookModel:
         rows = conn.execute("SELECT * FROM playbooks ORDER BY id").fetchall()
         conn.close()
         return [dict(r) for r in rows]
+
+    @staticmethod
+    def get_actions(playbook_id):
+        conn = get_connection()
+        rows = conn.execute(
+            "SELECT * FROM response_actions WHERE playbook_id = ? "
+            "ORDER BY step_number", (playbook_id,)).fetchall()
+        conn.close()
+        return [dict(r) for r in rows]

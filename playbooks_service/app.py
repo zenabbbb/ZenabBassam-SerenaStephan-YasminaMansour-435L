@@ -60,6 +60,16 @@ def get_playbooks():
     return jsonify({"status": "success", "count": len(playbooks),
                     "playbooks": playbooks}), 200
 
+@app.route("/playbooks/<int:playbook_id>", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def get_playbook(playbook_id):
+    """Route owner: Serena Stephan. Get one playbook with its actions."""
+    playbook = PlaybookModel.get_by_id(playbook_id)
+    if not playbook:
+        return error("Playbook not found", 404)
+    playbook["actions"] = PlaybookModel.get_actions(playbook_id)
+    return jsonify({"status": "success", "playbook": playbook}), 200
+
 
 if __name__ == "__main__":
     app.run(port=5006, debug=True)
