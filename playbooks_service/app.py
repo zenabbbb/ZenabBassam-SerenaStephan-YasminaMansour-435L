@@ -52,6 +52,14 @@ def add_playbook():
     return jsonify({"status": "success", "message": "Playbook created",
                     "playbook": playbook}), 201
 
+@app.route("/playbooks", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def get_playbooks():
+    """Route owner: Serena Stephan. List all playbooks."""
+    playbooks = PlaybookModel.get_all()
+    return jsonify({"status": "success", "count": len(playbooks),
+                    "playbooks": playbooks}), 200
+
 
 if __name__ == "__main__":
     app.run(port=5006, debug=True)

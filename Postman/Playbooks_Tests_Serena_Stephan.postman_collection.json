@@ -31,6 +31,18 @@
     {
       "key": "playbookId",
       "value": ""
+    },
+    {
+      "key": "actionId",
+      "value": ""
+    },
+    {
+      "key": "analystId",
+      "value": ""
+    },
+    {
+      "key": "deleteId",
+      "value": ""
     }
   ],
   "item": [
@@ -927,6 +939,1505 @@
                   "language": "json"
                 }
               }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Retrieve all playbooks",
+      "item": [
+        {
+          "name": "GET /playbooks - Admin retrieves all (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks - Analyst retrieves all (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks - Auditor retrieves all (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks - Employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Retrieve specific playbook",
+      "item": [
+        {
+          "name": "GET /playbooks/{id} - Admin (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks/{id} - Analyst (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks/{id} - Auditor (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks/99999 - Invalid ID (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/99999",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "99999"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /playbooks/{id} - Employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Add response action",
+      "item": [
+        {
+          "name": "Get analyst id (saves analystId) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{usersUrl}}/users",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const list = Array.isArray(j) ? j : (j.users || []);",
+                  "const u = list.find(x => x.username === 'analyst1');",
+                  "if (u) { pm.collectionVariables.set('analystId', u.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add action - step 1 (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Isolate the affected mailbox and block the sender\",\n  \"step_number\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.action) { pm.collectionVariables.set('actionId', j.action.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add action - step 2 assigned to analyst (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Search all mailboxes for the same email and delete it\",\n  \"step_number\": 2,\n  \"assigned_user_id\": \"{{analystId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add action - step number auto-assigned (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Reset passwords of users who clicked the link\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add action - analyst allowed (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Document findings in the incident report\",\n  \"step_number\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET playbook - shows its actions (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - missing description (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"step_number\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid step number (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Bad step\",\n  \"step_number\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - duplicate step number (expect 409) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Duplicate step\",\n  \"step_number\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - assigned user does not exist (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Unknown user\",\n  \"step_number\": 30,\n  \"assigned_user_id\": 99999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - playbook not found (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/99999/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "99999",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Orphan step\",\n  \"step_number\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - auditor denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Denied\",\n  \"step_number\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Denied\",\n  \"step_number\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"No token\",\n  \"step_number\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Update action status",
+      "item": [
+        {
+          "name": "Before - GET playbook (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update status to In Progress (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/{{actionId}}/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "{{actionId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update status to Completed (sets completion date) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/{{actionId}}/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "{{actionId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "After - GET playbook (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{playbookId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{playbookId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update status - analyst allowed (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/{{actionId}}/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "{{actionId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - invalid status (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/{{actionId}}/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "{{actionId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - missing status (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/{{actionId}}/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "{{actionId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - action not found (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/99999/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "99999",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - auditor denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/{{actionId}}/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "{{actionId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/actions/{{actionId}}/status",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "actions",
+                "{{actionId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Delete playbook",
+      "item": [
+        {
+          "name": "Add a temporary playbook to delete (saves deleteId) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Temporary Playbook\",\n  \"description\": \"Temporary playbook used to test deletion\",\n  \"incident_category\": \"Other\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.playbook) { pm.collectionVariables.set('deleteId', j.playbook.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add an action to the temporary playbook (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{deleteId}}/actions",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{deleteId}}",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Temporary step\",\n  \"step_number\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{deleteId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - auditor denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{deleteId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{deleteId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - admin deletes playbook (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{deleteId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET - confirm deleted (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{deleteId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - already deleted (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{playbookUrl}}/playbooks/{{deleteId}}",
+              "host": [
+                "{{playbookUrl}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         }

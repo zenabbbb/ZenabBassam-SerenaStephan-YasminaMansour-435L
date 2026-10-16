@@ -47,3 +47,10 @@ class PlaybookModel:
                            (name,)).fetchone()
         conn.close()
         return dict(row) if row else None
+
+    @staticmethod
+    def get_all():
+        conn = get_connection()
+        rows = conn.execute("SELECT * FROM playbooks ORDER BY id").fetchall()
+        conn.close()
+        return [dict(r) for r in rows]
