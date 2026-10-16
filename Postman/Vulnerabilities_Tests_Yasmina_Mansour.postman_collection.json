@@ -1,0 +1,1709 @@
+{
+  "info": {
+    "name": "Vulnerabilities Service Tests - Yasmina Mansour",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "vulnUrl",
+      "value": "http://localhost:5007"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "analystToken",
+      "value": ""
+    },
+    {
+      "key": "auditorToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "vulnId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0 Setup",
+      "item": [
+        {
+          "name": "Admin login (saves token) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"yasmina\",\n  \"password\": \"Admin1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('token', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Analyst login (saves analystToken) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('analystToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auditor login (saves auditorToken) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('auditorToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Employee login (saves userToken) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('userToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 Add vulnerability",
+      "item": [
+        {
+          "name": "Add Critical vulnerability (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"XZ Utils backdoor\",\n  \"description\": \"Malicious code found in XZ Utils releases\",\n  \"cve_id\": \"CVE-2024-3094\",\n  \"cvss_score\": 10.0,\n  \"severity\": \"Critical\",\n  \"affected_asset\": \"SRV-WEB-01\",\n  \"discovery_source\": \"Vendor advisory\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.vulnerability) { pm.collectionVariables.set('vulnId', j.vulnerability.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add High vulnerability (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"OpenSSH remote code execution\",\n  \"description\": \"Race condition in sshd signal handler\",\n  \"cve_id\": \"CVE-2024-6387\",\n  \"cvss_score\": 8.1,\n  \"severity\": \"High\",\n  \"affected_asset\": \"SRV-APP-02\",\n  \"discovery_source\": \"Vulnerability scanner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Medium vulnerability (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Apache information disclosure\",\n  \"description\": \"Server status page leaks internal paths\",\n  \"cve_id\": \"CVE-2023-25690\",\n  \"cvss_score\": 5.3,\n  \"severity\": \"Medium\",\n  \"affected_asset\": \"SRV-WEB-01\",\n  \"discovery_source\": \"Penetration test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Low vulnerability (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Outdated TLS configuration\",\n  \"description\": \"Weak cipher suites enabled on gateway\",\n  \"cve_id\": \"CVE-2023-48795\",\n  \"cvss_score\": 3.1,\n  \"severity\": \"Low\",\n  \"affected_asset\": \"FW-EDGE-01\",\n  \"discovery_source\": \"Internal audit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid CVE (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bad\",\n  \"description\": \"Bad\",\n  \"cve_id\": \"CVE-BAD\",\n  \"cvss_score\": 5.0,\n  \"severity\": \"Low\",\n  \"affected_asset\": \"X\",\n  \"discovery_source\": \"Scanner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid CVSS score (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bad\",\n  \"description\": \"Bad\",\n  \"cve_id\": \"CVE-2024-0001\",\n  \"cvss_score\": 11,\n  \"severity\": \"Low\",\n  \"affected_asset\": \"X\",\n  \"discovery_source\": \"Scanner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid severity (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bad\",\n  \"description\": \"Bad\",\n  \"cve_id\": \"CVE-2024-0001\",\n  \"cvss_score\": 5.0,\n  \"severity\": \"Severe\",\n  \"affected_asset\": \"X\",\n  \"discovery_source\": \"Scanner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - missing fields (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Only title\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - analyst denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Denied\",\n  \"description\": \"Denied\",\n  \"cve_id\": \"CVE-2024-0002\",\n  \"cvss_score\": 5.0,\n  \"severity\": \"Low\",\n  \"affected_asset\": \"X\",\n  \"discovery_source\": \"Scanner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Denied\",\n  \"description\": \"Denied\",\n  \"cve_id\": \"CVE-2024-0002\",\n  \"cvss_score\": 5.0,\n  \"severity\": \"Low\",\n  \"affected_asset\": \"X\",\n  \"discovery_source\": \"Scanner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Retrieve all vulnerabilities",
+      "item": [
+        {
+          "name": "GET /vulnerabilities - Admin (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /vulnerabilities - Analyst (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /vulnerabilities - Auditor (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /vulnerabilities - Employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Retrieve specific vulnerability",
+      "item": [
+        {
+          "name": "GET /vulnerabilities/{id} - Existing (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /vulnerabilities/99999 - Invalid (expect 404) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/99999",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "99999"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /vulnerabilities/{id} - Auditor allowed (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /vulnerabilities/{id} - Employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Update vulnerability",
+      "item": [
+        {
+          "name": "Before update - GET vulnerability (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update description, severity and CVSS (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated after patch review\",\n  \"severity\": \"High\",\n  \"cvss_score\": 8.8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "After update - GET vulnerability (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - invalid severity (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"severity\": \"Severe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - invalid CVSS score (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cvss_score\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - invalid transition Open -> Resolved (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Resolved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Open -> Under Investigation (analyst) (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Under Investigation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Under Investigation -> In Progress (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "In Progress -> Resolved (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Resolved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resolved -> Closed (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - auditor denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - vulnerability not found (expect 404) (Yasmina Mansour)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/99999",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "99999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Search vulnerabilities",
+      "item": [
+        {
+          "name": "Search by CVE (CVE-2024) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?cve=CVE-2024",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "cve",
+                  "value": "CVE-2024"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by severity (Critical) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?severity=Critical",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "Critical"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by asset (SRV-WEB-01) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?asset=SRV-WEB-01",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "asset",
+                  "value": "SRV-WEB-01"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by status (Open) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?status=Open",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Open"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - combined (High + Open) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?severity=High&status=Open",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "High"
+                },
+                {
+                  "key": "status",
+                  "value": "Open"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - no results (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?cve=CVE-1999",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "cve",
+                  "value": "CVE-1999"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - invalid severity (expect 400) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?severity=Severe",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "Severe"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/search?severity=High",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "High"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Delete vulnerability",
+      "item": [
+        {
+          "name": "DELETE - analyst denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - auditor denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - admin deletes (Yasmina Mansour)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET - confirm deleted (expect 404) (Yasmina Mansour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{vulnUrl}}/vulnerabilities/{{vulnId}}",
+              "host": [
+                "{{vulnUrl}}"
+              ],
+              "path": [
+                "vulnerabilities",
+                "{{vulnId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
