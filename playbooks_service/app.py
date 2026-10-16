@@ -4,7 +4,7 @@ from flask import Flask, g, jsonify, request
 
 from common.auth import ADMIN, ANALYST, AUDITOR, log_event, roles_required
 from playbooks_service.database import init_db
-from playbooks_service.models import SEVERITIES, PlaybookModel, match_choice
+from playbooks_service.models import (SEVERITIES, STATUSES, PlaybookModel, match_choice)
 
 app = Flask(__name__)
 init_db()
@@ -122,6 +122,29 @@ def add_action(playbook_id):
     audit("ACTION_ADDED", f"Action {action['id']} (step {step}) added to playbook {playbook_id}")
     return jsonify({"status": "success", "message": "Response action added",
                     "action": action}), 201
+
+@app.route("/actions/<int:action_id>/status", methods=["PUT"])
+@roles_required(ADMIN, ANALYST)
+def update_action_status(action_id):
+    """Route owner: Serena Stephan. Update a response action's status."""
+    action = PlaybookModel.get_action(action_id)
+    if not action:
+        return error("Response action not found", 404)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return error("Request body must be valid JSON", 400)
+
+    status = match_choice(data.get("status"), STATUSES)
+    if not status:
+        return error(f"status must be one of: {', '.join(STATUSES)}", 400)
+
+    old = action["status"]
+    updated = PlaybookModel.update_action_status(action_id, status)
+    audit("ACTION_STATUS_UPDATED",
+          f"Action {action_id} status changed from {old} to {status}")
+    return jsonify({"status": "success", "message": "Action status updated",
+                    "action": updated}), 200
 
 
 if __name__ == "__main__":

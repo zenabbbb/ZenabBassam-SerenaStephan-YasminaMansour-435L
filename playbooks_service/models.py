@@ -104,3 +104,22 @@ class PlaybookModel:
                            (new_id,)).fetchone()
         conn.close()
         return dict(row)
+
+    @staticmethod
+    def get_action(action_id):
+        conn = get_connection()
+        row = conn.execute("SELECT * FROM response_actions WHERE id = ?",
+                           (action_id,)).fetchone()
+        conn.close()
+        return dict(row) if row else None
+
+    @staticmethod
+    def update_action_status(action_id, status):
+        completion = now() if status == "Completed" else None
+        conn = get_connection()
+        conn.execute(
+            "UPDATE response_actions SET status = ?, completion_date = ? "
+            "WHERE id = ?", (status, completion, action_id))
+        conn.commit()
+        conn.close()
+        return PlaybookModel.get_action(action_id)
