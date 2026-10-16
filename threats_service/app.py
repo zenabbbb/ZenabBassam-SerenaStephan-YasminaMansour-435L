@@ -147,5 +147,22 @@ def update_threat(threat_id):
        return jsonify({"status": "success", "message": "Threat indicator updated",
                        "threat": updated}), 200
 
+@app.route("/threats/<int:threat_id>", methods=["DELETE"])
+@roles_required(ADMIN)
+def delete_threat(threat_id):
+       """Delete a threat indicator.
+
+       Route owner: Serena Stephan
+       """
+       threat = ThreatModel.get_by_id(threat_id)
+       if not threat:
+           return error("Threat indicator not found", 404)
+       ThreatModel.delete(threat_id)
+       audit("THREAT_DELETED",
+             f"Threat {threat_id} ({threat['threat_type']}: "
+             f"{threat['threat_value']}) deleted", "Warning")
+       return jsonify({"status": "success",
+                       "message": f"Threat indicator {threat_id} deleted"}), 200
+
 if __name__ == "__main__":
     app.run(port=5005, debug=False)
