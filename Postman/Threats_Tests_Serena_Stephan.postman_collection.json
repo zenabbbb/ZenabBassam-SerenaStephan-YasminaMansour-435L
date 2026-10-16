@@ -1,0 +1,2287 @@
+{
+  "info": {
+    "name": "Threat Intelligence Service Tests - Serena Stephan",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "threatUrl",
+      "value": "http://localhost:5005"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "analystToken",
+      "value": ""
+    },
+    {
+      "key": "auditorToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "threatId",
+      "value": ""
+    },
+    {
+      "key": "deleteId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0 Setup",
+      "item": [
+        {
+          "name": "Register serena (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Serena Stephan\",\n  \"username\": \"serena\",\n  \"email\": \"serena@test.com\",\n  \"password\": \"Admin1234\",\n  \"department\": \"Security\",\n  \"role\": \"Security Administrator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin login (saves token) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"serena\",\n  \"password\": \"Admin1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('token', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register analyst1 (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Analyst One\",\n  \"username\": \"analyst1\",\n  \"email\": \"analyst1@test.com\",\n  \"password\": \"Analyst123\",\n  \"department\": \"Security\",\n  \"role\": \"Security Analyst\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register auditor1 (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Auditor One\",\n  \"username\": \"auditor1\",\n  \"email\": \"auditor1@test.com\",\n  \"password\": \"Auditor123\",\n  \"department\": \"Security\",\n  \"role\": \"Auditor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register employee1 (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Employee One\",\n  \"username\": \"employee1\",\n  \"email\": \"employee1@test.com\",\n  \"password\": \"Employee123\",\n  \"department\": \"Security\",\n  \"role\": \"Regular User\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Analyst login (saves analystToken) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('analystToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auditor login (saves auditorToken) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('auditorToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Employee login (saves userToken) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('userToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 Add threat indicator",
+      "item": [
+        {
+          "name": "Add IP Address threat (High) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"203.0.113.45\",\n  \"description\": \"IP address used for brute-force attacks against the VPN gateway\",\n  \"severity\": \"High\",\n  \"source\": \"AbuseIPDB\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.threat) { pm.collectionVariables.set('threatId', j.threat.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Domain threat (Critical) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"phishing-portal.example.net\",\n  \"description\": \"Domain hosting a fake company login page\",\n  \"severity\": \"Critical\",\n  \"source\": \"PhishTank\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add File Hash threat - MD5 (Medium) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"File Hash\",\n  \"threat_value\": \"44d88612fea8a8f36de82e1278abb02f\",\n  \"description\": \"MD5 hash of a known malware test sample\",\n  \"severity\": \"Medium\",\n  \"source\": \"MalwareBazaar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add File Hash threat - SHA-256 (Low) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"File Hash\",\n  \"threat_value\": \"275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f\",\n  \"description\": \"SHA-256 hash of a known malware test sample\",\n  \"severity\": \"Low\",\n  \"source\": \"MalwareBazaar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Malware Signature threat (High) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Malware Signature\",\n  \"threat_value\": \"Win32.Emotet.Gen\",\n  \"description\": \"Signature of the Emotet banking trojan\",\n  \"severity\": \"High\",\n  \"source\": \"ClamAV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Other indicator threat (Medium) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Other\",\n  \"threat_value\": \"python-requests/2.0 scanning pattern\",\n  \"description\": \"Suspicious user agent seen in repeated scanning requests\",\n  \"severity\": \"Medium\",\n  \"source\": \"Internal SOC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid IP address (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"999.10.10.10\",\n  \"description\": \"Bad IP\",\n  \"severity\": \"High\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid domain (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"not a domain\",\n  \"description\": \"Bad domain\",\n  \"severity\": \"High\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid file hash (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"File Hash\",\n  \"threat_value\": \"xyz123\",\n  \"description\": \"Bad hash\",\n  \"severity\": \"High\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid threat type (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Spam\",\n  \"threat_value\": \"x\",\n  \"description\": \"Bad type\",\n  \"severity\": \"High\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - invalid severity (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"198.51.100.7\",\n  \"description\": \"Bad severity\",\n  \"severity\": \"Severe\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - missing fields (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - duplicate indicator (expect 409) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"203.0.113.45\",\n  \"description\": \"IP address used for brute-force attacks against the VPN gateway\",\n  \"severity\": \"High\",\n  \"source\": \"AbuseIPDB\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"198.51.100.8\",\n  \"description\": \"Denied\",\n  \"severity\": \"Low\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - auditor denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"198.51.100.8\",\n  \"description\": \"Denied\",\n  \"severity\": \"Low\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"198.51.100.8\",\n  \"description\": \"Denied\",\n  \"severity\": \"Low\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"198.51.100.8\",\n  \"description\": \"No token\",\n  \"severity\": \"Low\",\n  \"source\": \"Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Retrieve all threat indicators",
+      "item": [
+        {
+          "name": "GET /threats - Admin retrieves all (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /threats - Analyst retrieves all (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /threats - Auditor retrieves all (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /threats - Employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Retrieve specific threat indicator",
+      "item": [
+        {
+          "name": "GET /threats/{id} - Existing threat (admin) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /threats/{id} - Analyst (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /threats/{id} - Auditor (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /threats/99999 - Invalid ID (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/99999",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "99999"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /threats/{id} - Employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Search threat indicators",
+      "item": [
+        {
+          "name": "Search by threat type (IP Address) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?type=IP Address",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "IP Address"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by threat value (partial: phishing) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?value=phishing",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "value",
+                  "value": "phishing"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by severity (High) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?severity=High",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "High"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by source (MalwareBazaar) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?source=MalwareBazaar",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "source",
+                  "value": "MalwareBazaar"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search combined (File Hash + Low) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?type=File Hash&severity=Low",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "File Hash"
+                },
+                {
+                  "key": "severity",
+                  "value": "Low"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - analyst allowed (Critical) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?severity=Critical",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "Critical"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - no matching results (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?value=doesnotexist",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "value",
+                  "value": "doesnotexist"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - invalid type (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?type=Spam",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "Spam"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - invalid severity (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?severity=Severe",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "Severe"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - auditor denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?severity=High",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "High"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/search?severity=High",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "High"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Update threat information",
+      "item": [
+        {
+          "name": "Before - GET threat (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update severity, description and source (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"severity\": \"Critical\",\n  \"description\": \"Confirmed source of repeated VPN brute-force attacks\",\n  \"source\": \"Internal SOC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "After - GET threat (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - invalid severity (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"severity\": \"Severe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - cannot change threat value (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_value\": \"198.51.100.99\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - empty description (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"   \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - no valid fields (expect 400) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"color\": \"red\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - threat not found (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/99999",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "99999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update - auditor denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{threatId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{threatId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Delete threat indicator",
+      "item": [
+        {
+          "name": "Add a temporary threat to delete (saves deleteId) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{threatUrl}}/threats",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Other\",\n  \"threat_value\": \"temporary-test-indicator\",\n  \"description\": \"Temporary indicator used to test deletion\",\n  \"severity\": \"Low\",\n  \"source\": \"Internal SOC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.threat) { pm.collectionVariables.set('deleteId', j.threat.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE - analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{deleteId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - auditor denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{deleteId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - employee denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{deleteId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - admin deletes threat (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{deleteId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET - confirm deleted (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{deleteId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE - already deleted (expect 404) (Serena Stephan)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{threatUrl}}/threats/{{deleteId}}",
+              "host": [
+                "{{threatUrl}}"
+              ],
+              "path": [
+                "threats",
+                "{{deleteId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
