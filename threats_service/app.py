@@ -78,5 +78,17 @@ def get_threats():
        return jsonify({"status": "success", "count": len(threats),
                        "threats": threats}), 200
 
+@app.route("/threats/<int:threat_id>", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def get_threat(threat_id):
+       """Return one threat indicator.
+
+       Route owner: Serena Stephan
+       """
+       threat = ThreatModel.get_by_id(threat_id)
+       if not threat:
+           return error("Threat indicator not found", 404)
+       return jsonify({"status": "success", "threat": threat}), 200
+
 if __name__ == "__main__":
     app.run(port=5005, debug=False)
