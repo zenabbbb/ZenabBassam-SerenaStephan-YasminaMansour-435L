@@ -1,0 +1,1091 @@
+{
+  "info": {
+    "name": "Reports Service Tests - Serena Stephan",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "reportsUrl",
+      "value": "http://localhost:5009"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "analystToken",
+      "value": ""
+    },
+    {
+      "key": "auditorToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0 Setup",
+      "item": [
+        {
+          "name": "Register serena (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Serena Stephan\",\n  \"username\": \"serena\",\n  \"email\": \"serena@test.com\",\n  \"password\": \"Admin1234\",\n  \"department\": \"Security\",\n  \"role\": \"Security Administrator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Creates a test account through the Users service (409 if it already exists)."
+          }
+        },
+        {
+          "name": "Admin login (saves token) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"serena\",\n  \"password\": \"Admin1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in through the Users service and stores the JWT token for later requests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('token', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register analyst1 (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Analyst One\",\n  \"username\": \"analyst1\",\n  \"email\": \"analyst1@test.com\",\n  \"password\": \"Analyst123\",\n  \"department\": \"Security\",\n  \"role\": \"Security Analyst\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Creates a test account through the Users service (409 if it already exists)."
+          }
+        },
+        {
+          "name": "Register auditor1 (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Auditor One\",\n  \"username\": \"auditor1\",\n  \"email\": \"auditor1@test.com\",\n  \"password\": \"Auditor123\",\n  \"department\": \"Security\",\n  \"role\": \"Auditor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Creates a test account through the Users service (409 if it already exists)."
+          }
+        },
+        {
+          "name": "Register employee1 (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Employee One\",\n  \"username\": \"employee1\",\n  \"email\": \"employee1@test.com\",\n  \"password\": \"Employee123\",\n  \"department\": \"Security\",\n  \"role\": \"Regular User\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Creates a test account through the Users service (409 if it already exists)."
+          }
+        },
+        {
+          "name": "Analyst login (saves analystToken) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in through the Users service and stores the JWT token for later requests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('analystToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auditor login (saves auditorToken) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in through the Users service and stores the JWT token for later requests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('auditorToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Employee login (saves userToken) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in through the Users service and stores the JWT token for later requests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('userToken', j.token); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 Security summary report",
+      "item": [
+        {
+          "name": "GET /reports/summary - Admin generates summary report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/summary",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/summary from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/summary - Auditor generates summary report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/summary",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/summary from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/summary - Analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/summary",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+          }
+        },
+        {
+          "name": "GET /reports/summary - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/summary",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "description": "No Authorization header: the API returns 401 Unauthorized."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Incident report",
+      "item": [
+        {
+          "name": "GET /reports/incidents - Admin generates incident report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/incidents",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "incidents"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/incidents from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/incidents - Auditor generates incident report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/incidents",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "incidents"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/incidents from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/incidents - Analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/incidents",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "incidents"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+          }
+        },
+        {
+          "name": "GET /reports/incidents - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/incidents",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "incidents"
+              ]
+            },
+            "description": "No Authorization header: the API returns 401 Unauthorized."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Asset report",
+      "item": [
+        {
+          "name": "GET /reports/assets - Admin generates asset report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/assets",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "assets"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/assets from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/assets - Auditor generates asset report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/assets",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "assets"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/assets from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/assets - Analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/assets",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "assets"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+          }
+        },
+        {
+          "name": "GET /reports/assets - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/assets",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "assets"
+              ]
+            },
+            "description": "No Authorization header: the API returns 401 Unauthorized."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Threat report",
+      "item": [
+        {
+          "name": "GET /reports/threats - Admin generates threat report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/threats",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "threats"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/threats from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/threats - Auditor generates threat report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/threats",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "threats"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/threats from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/threats - Analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/threats",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "threats"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+          }
+        },
+        {
+          "name": "GET /reports/threats - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/threats",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "threats"
+              ]
+            },
+            "description": "No Authorization header: the API returns 401 Unauthorized."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Vulnerability report",
+      "item": [
+        {
+          "name": "GET /reports/vulnerabilities - Admin generates vulnerability report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/vulnerabilities",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "vulnerabilities"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/vulnerabilities from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/vulnerabilities - Auditor generates vulnerability report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/vulnerabilities",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "vulnerabilities"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/vulnerabilities from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/vulnerabilities - Analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/vulnerabilities",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "vulnerabilities"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+          }
+        },
+        {
+          "name": "GET /reports/vulnerabilities - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/vulnerabilities",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "vulnerabilities"
+              ]
+            },
+            "description": "No Authorization header: the API returns 401 Unauthorized."
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Activity report",
+      "item": [
+        {
+          "name": "Generate activity - failed login (logs LOGIN_FAILED) (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"serena\",\n  \"password\": \"WrongPass1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in through the Users service and stores the JWT token for later requests."
+          }
+        },
+        {
+          "name": "Generate activity - successful admin login (Serena Stephan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"serena\",\n  \"password\": \"Admin1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in through the Users service and stores the JWT token for later requests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('token', j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /reports/activity - Admin generates activity report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/activity",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "activity"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/activity from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/activity - Auditor generates activity report (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/activity",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "activity"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Generates the report returned by /reports/activity from the shared security database. Allowed roles: Security Administrator and Auditor."
+          }
+        },
+        {
+          "name": "GET /reports/activity - Analyst denied (expect 403) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/activity",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "activity"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+          }
+        },
+        {
+          "name": "GET /reports/activity - no token (expect 401) (Serena Stephan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{reportsUrl}}/reports/activity",
+              "host": [
+                "{{reportsUrl}}"
+              ],
+              "path": [
+                "reports",
+                "activity"
+              ]
+            },
+            "description": "No Authorization header: the API returns 401 Unauthorized."
+          }
+        }
+      ]
+    }
+  ]
+}
