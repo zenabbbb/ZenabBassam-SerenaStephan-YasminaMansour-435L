@@ -1,4 +1,5 @@
 """Playbooks service (port 5006). Route owner: Serena Stephan"""
+import sqlite3
 from flask import Flask, g, jsonify, request
 
 from common.auth import ADMIN, ANALYST, AUDITOR, log_event, roles_required
@@ -16,6 +17,15 @@ def audit(action, description, severity="Information"):
 
 def error(message, code):
     return jsonify({"status": "error", "message": message}), code
+
+def to_int(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    return None
 
 
 @app.route("/playbooks", methods=["POST"])
@@ -69,6 +79,49 @@ def get_playbook(playbook_id):
         return error("Playbook not found", 404)
     playbook["actions"] = PlaybookModel.get_actions(playbook_id)
     return jsonify({"status": "success", "playbook": playbook}), 200
+
+@app.route("/playbooks/<int:playbook_id>/actions", methods=["POST"])
+@roles_required(ADMIN, ANALYST)
+def add_action(playbook_id):
+    """Route owner: Serena Stephan. Add a response action to a playbook."""
+    if not PlaybookModel.get_by_id(playbook_id):
+        return error("Playbook not found", 404)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return error("Request body must be valid JSON", 400)
+
+    description = data.get("description")
+    if not isinstance(description, str) or not description.strip():
+        return error("description is required", 400)
+    description = description.strip()
+    if len(description) > 500:
+        return error("description must be at most 500 characters", 400)
+
+    if data.get("step_number") is None:
+        step = PlaybookModel.next_step(playbook_id)
+    else:
+        step = to_int(data["step_number"])
+        if step is None or step < 1:
+            return error("step_number must be a positive integer", 400)
+
+    user_id = None
+    if data.get("assigned_user_id") is not None:
+        user_id = to_int(data["assigned_user_id"])
+        if user_id is None or not PlaybookModel.user_exists(user_id):
+            return error("assigned_user_id does not match an existing user", 400)
+
+    if PlaybookModel.step_exists(playbook_id, step):
+        return error(f"Step {step} already exists in this playbook", 409)
+
+    try:
+        action = PlaybookModel.add_action(playbook_id, description, step, user_id)
+    except sqlite3.IntegrityError:
+        return error(f"Step {step} already exists in this playbook", 409)
+
+    audit("ACTION_ADDED", f"Action {action['id']} (step {step}) added to playbook {playbook_id}")
+    return jsonify({"status": "success", "message": "Response action added",
+                    "action": action}), 201
 
 
 if __name__ == "__main__":

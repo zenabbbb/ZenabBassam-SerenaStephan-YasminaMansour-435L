@@ -63,3 +63,44 @@ class PlaybookModel:
             "ORDER BY step_number", (playbook_id,)).fetchall()
         conn.close()
         return [dict(r) for r in rows]
+
+    @staticmethod
+    def user_exists(user_id):
+        conn = get_connection()
+        row = conn.execute("SELECT id FROM users WHERE id = ?",
+                           (user_id,)).fetchone()
+        conn.close()
+        return row is not None
+
+    @staticmethod
+    def step_exists(playbook_id, step_number):
+        conn = get_connection()
+        row = conn.execute(
+            "SELECT id FROM response_actions WHERE playbook_id = ? "
+            "AND step_number = ?", (playbook_id, step_number)).fetchone()
+        conn.close()
+        return row is not None
+
+    @staticmethod
+    def next_step(playbook_id):
+        conn = get_connection()
+        row = conn.execute(
+            "SELECT COALESCE(MAX(step_number), 0) + 1 AS n "
+            "FROM response_actions WHERE playbook_id = ?",
+            (playbook_id,)).fetchone()
+        conn.close()
+        return row["n"]
+
+    @staticmethod
+    def add_action(playbook_id, description, step_number, user_id):
+        conn = get_connection()
+        cur = conn.execute(
+            "INSERT INTO response_actions (playbook_id, description, "
+            "step_number, status, assigned_user_id) VALUES (?, ?, ?, 'Pending', ?)",
+            (playbook_id, description, step_number, user_id))
+        conn.commit()
+        new_id = cur.lastrowid
+        row = conn.execute("SELECT * FROM response_actions WHERE id = ?",
+                           (new_id,)).fetchone()
+        conn.close()
+        return dict(row)
