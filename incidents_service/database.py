@@ -2,19 +2,12 @@
 
 Author: Yasmina Mansour
 """
-import os
-import sqlite3
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "incidents.db")
-
-
-def get_connection():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+from common.db import get_connection, init_base_tables
 
 
 def init_db():
+    init_base_tables()  # users must exist before incidents
     conn = get_connection()
     conn.execute("""
         CREATE TABLE IF NOT EXISTS incidents (
@@ -29,7 +22,8 @@ def init_db():
             assigned_analyst TEXT,
             status TEXT NOT NULL DEFAULT 'Open',
             created_at TEXT NOT NULL,
-            resolved_at TEXT
+            resolved_at TEXT,
+            FOREIGN KEY (assigned_analyst_id) REFERENCES users(id) ON DELETE SET NULL
         )
     """)
     conn.execute("""
@@ -40,7 +34,8 @@ def init_db():
             analyst_username TEXT,
             content TEXT NOT NULL,
             created_at TEXT NOT NULL,
-            FOREIGN KEY (incident_id) REFERENCES incidents(id)
+            FOREIGN KEY (incident_id) REFERENCES incidents(id),
+            FOREIGN KEY (analyst_id) REFERENCES users(id)
         )
     """)
     conn.commit()

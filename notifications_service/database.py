@@ -2,20 +2,11 @@
 
 Author: Yasmina Mansour
 """
-import os
-import sqlite3
-
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                       "notifications.db")
-
-
-def get_connection():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+from common.db import get_connection, init_base_tables
 
 
 def init_db():
+    init_base_tables()  # users must exist before notifications
     conn = get_connection()
     conn.execute("""
         CREATE TABLE IF NOT EXISTS notifications (
@@ -27,7 +18,8 @@ def init_db():
             severity TEXT NOT NULL,
             status TEXT NOT NULL DEFAULT 'Unread',
             created_at TEXT NOT NULL,
-            read_at TEXT
+            read_at TEXT,
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
         )
     """)
     conn.commit()
