@@ -8,8 +8,7 @@ from flask import Flask, g, jsonify, request
 
 from common.auth import ADMIN, ANALYST, AUDITOR, log_event, roles_required
 from threats_service.database import init_db
-from threats_service.models import (SEVERITIES, TYPES, ThreatModel, clean_value,
-                                    match_choice)
+from threats_service.models import (SEVERITIES, TYPES, UPDATABLE, ThreatModel, clean_value, match_choice)
 
 app = Flask(__name__)
 init_db()
@@ -113,6 +112,40 @@ def search_threats():
                                     source and source.strip())
        return jsonify({"status": "success", "count": len(results),
                        "threats": results}), 200
+
+@app.route("/threats/<int:threat_id>", methods=["PUT"])
+@roles_required(ADMIN)
+def update_threat(threat_id):
+       """Update a threat's description, severity or source.
+
+       Route owner: Serena Stephan
+       """
+       data = request.get_json(silent=True)
+       if not isinstance(data, dict) or not data:
+           return error("Request body must be a non-empty JSON object", 400)
+       threat = ThreatModel.get_by_id(threat_id)
+       if not threat:
+           return error("Threat indicator not found", 404)
+       locked = [f for f in ("threat_type", "threat_value") if f in data]
+       if locked:
+           return error("threat_type and threat_value cannot be changed", 400)
+       changes = {f: data[f] for f in UPDATABLE if f in data}
+       if not changes:
+           return error(f"Provide at least one of: {', '.join(UPDATABLE)}", 400)
+       for field, val in changes.items():
+           if not isinstance(val, str) or not val.strip():
+               return error(f"{field} must be non-empty text", 400)
+           changes[field] = val.strip()
+       if "severity" in changes:
+           severity = match_choice(changes["severity"], SEVERITIES)
+           if not severity:
+               return error(f"Invalid severity. Allowed: {', '.join(SEVERITIES)}", 400)
+           changes["severity"] = severity
+       updated = ThreatModel.update(threat_id, changes)
+       audit("THREAT_UPDATED",
+             f"Threat {threat_id} updated ({', '.join(changes)})")
+       return jsonify({"status": "success", "message": "Threat indicator updated",
+                       "threat": updated}), 200
 
 if __name__ == "__main__":
     app.run(port=5005, debug=False)
