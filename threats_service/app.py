@@ -6,7 +6,7 @@ import sqlite3
 
 from flask import Flask, g, jsonify, request
 
-from common.auth import ADMIN, log_event, roles_required
+from common.auth import ADMIN, ANALYST, AUDITOR, log_event, roles_required
 from threats_service.database import init_db
 from threats_service.models import (SEVERITIES, TYPES, ThreatModel, clean_value,
                                     match_choice)
@@ -66,6 +66,17 @@ def add_threat():
     return jsonify({"status": "success", "message": "Threat indicator added",
                     "threat": threat}), 201
 
+
+@app.route("/threats", methods=["GET"])
+@roles_required(ADMIN, ANALYST, AUDITOR)
+def get_threats():
+       """Return all threat indicators.
+
+       Route owner: Serena Stephan
+       """
+       threats = ThreatModel.get_all()
+       return jsonify({"status": "success", "count": len(threats),
+                       "threats": threats}), 200
 
 if __name__ == "__main__":
     app.run(port=5005, debug=False)
