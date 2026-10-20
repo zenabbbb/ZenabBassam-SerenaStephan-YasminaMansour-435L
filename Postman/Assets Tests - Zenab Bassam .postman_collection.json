@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "f0d0abc9-f5cd-440a-821a-881c52f429a1",
-    "name": "Assets Tests - Zenab Bassam Copy 2",
+    "_postman_id": "5549c472-be94-4317-ba21-d45e910fe446",
+    "name": "Assets Tests - Zenab Bassam Copy 4",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "51794198",
-    "_collection_link": "https://go.postman.co/collection/51794198-f0d0abc9-f5cd-440a-821a-881c52f429a1?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/51794198-5549c472-be94-4317-ba21-d45e910fe446?source=collection_link"
   },
   "item": [
     {
@@ -344,8 +344,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -386,8 +385,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -428,8 +426,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -470,8 +467,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -512,8 +508,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -554,8 +549,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -596,8 +590,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -638,8 +631,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(new) owner_id does not exist in users, so the service returns 404 \"Owner user not found\"."
+            }
           },
           "response": []
         },
@@ -680,8 +672,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
@@ -701,8 +692,7 @@
               "path": [
                 "assets"
               ]
-            },
-            "description": "(edit) Was a POST sending the employee token. Now a GET with no Authorization header, so the service returns 401."
+            }
           },
           "response": []
         }
@@ -1068,8 +1058,7 @@
                 "assets",
                 "1"
               ]
-            },
-            "description": "(edit) \"owner\" replaced by \"owner_id\": 3 (id of an existing user, foreign key to users)."
+            }
           },
           "response": []
         },
