@@ -49,15 +49,26 @@ def now():
 
 class VulnerabilityModel:
     @staticmethod
+    def find_asset_id(affected_asset):
+        """Return the id of the asset matching this name or id, or None."""
+        conn = get_connection()
+        row = conn.execute("SELECT id FROM assets WHERE name = ? "
+                           "OR CAST(id AS TEXT) = ?",
+                           (affected_asset, affected_asset)).fetchone()
+        conn.close()
+        return row["id"] if row else None
+
+    @staticmethod
     def create(title, description, cve_id, cvss_score, severity,
                affected_asset, discovery_source):
+        asset_id = VulnerabilityModel.find_asset_id(affected_asset)
         conn = get_connection()
         cur = conn.execute(
             "INSERT INTO vulnerabilities (title, description, cve_id, "
-            "cvss_score, severity, affected_asset, discovery_source, status, "
-            "created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'Open', ?)",
+            "cvss_score, severity, affected_asset, asset_id, discovery_source, "
+            "status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Open', ?)",
             (title, description, cve_id.upper(), cvss_score, severity,
-             affected_asset, discovery_source, now()))
+             affected_asset, asset_id, discovery_source, now()))
         conn.commit()
         new_id = cur.lastrowid
         conn.close()
