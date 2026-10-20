@@ -48,7 +48,7 @@ def init_db():
             content TEXT NOT NULL,
             created_at TEXT NOT NULL,
             FOREIGN KEY (incident_id) REFERENCES incidents(id),
-            FOREIGN KEY (analyst_id) REFERENCES users(id)
+            FOREIGN KEY (analyst_id) REFERENCES users(id) ON DELETE CASCADE
         )
     """)
     conn.commit()
