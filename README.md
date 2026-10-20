@@ -336,7 +336,7 @@ The repository is shared by three team members, with each member responsible for
 
 **External code and credits:** The project uses these third-party Python packages: Flask (web framework), PyJWT (token creation and verification), `requests` (service-to-service calls to the Audit service) and the standard-library `sqlite3` and `hashlib` modules. No code was copied from other repositories.
 
-**AI assistance disclosure:** AI assisted with documenting the Postman collections.
+**AI assistance disclosure:** AI assisted with documenting the Postman collections. We also used it to support us with syntax and debugging.
 
 
 ## Notes for reviewers
