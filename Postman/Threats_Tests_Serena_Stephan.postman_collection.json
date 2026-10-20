@@ -69,7 +69,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Register serena (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -100,7 +101,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Admin login (saves token) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -153,7 +155,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Register analyst1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -194,7 +197,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Register auditor1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -235,7 +239,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Register employee1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -266,7 +271,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Analyst login (saves analystToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -309,7 +315,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Auditor login (saves auditorToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -352,7 +359,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Employee login (saves userToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -409,7 +417,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add IP Address threat (High) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           },
           "event": [
             {
@@ -461,7 +470,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add Domain threat (Critical) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -501,7 +511,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add File Hash threat - MD5 (Medium) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -541,7 +552,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add File Hash threat - SHA-256 (Low) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -581,7 +593,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add Malware Signature threat (High) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -621,7 +634,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add Other indicator threat (Medium) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -661,7 +675,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - invalid IP address (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -701,7 +716,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - invalid domain (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -741,7 +757,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - invalid file hash (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -781,7 +798,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - invalid threat type (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -821,7 +839,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - invalid severity (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -861,7 +880,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - missing fields (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -901,7 +921,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - duplicate indicator (expect 409) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately repeats a unique value to verify the 409 Conflict response and duplicate prevention.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 409 Conflict - duplicate value or step number.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -941,7 +962,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -981,7 +1003,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -1021,7 +1044,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -1051,7 +1075,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Add - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         }
       ]
@@ -1082,7 +1107,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats - Admin retrieves all (Serena Stephan)\n\n**Purpose:** Lists all recorded threat indicators with their stored fields and a count. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1108,7 +1134,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats - Analyst retrieves all (Serena Stephan)\n\n**Purpose:** Lists all recorded threat indicators with their stored fields and a count. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1134,7 +1161,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats - Auditor retrieves all (Serena Stephan)\n\n**Purpose:** Lists all recorded threat indicators with their stored fields and a count. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1160,7 +1188,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats - Employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Lists all recorded threat indicators with their stored fields and a count. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         }
       ]
@@ -1192,7 +1221,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats/{id} - Existing threat (admin) (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1219,7 +1249,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats/{id} - Analyst (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1246,7 +1277,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats/{id} - Auditor (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1273,7 +1305,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats/99999 - Invalid ID (expect 404) (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1300,7 +1333,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /threats/{id} - Employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         }
       ]
@@ -1338,7 +1372,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search by threat type (IP Address) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `type`.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1371,7 +1406,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search by threat value (partial: phishing) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `value`.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1404,7 +1440,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search by severity (High) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `severity`.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1437,7 +1474,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search by source (MalwareBazaar) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `source`.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1474,7 +1512,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search combined (File Hash + Low) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `type`, `severity`.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1507,7 +1546,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search - analyst allowed (Critical) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `severity`.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1540,7 +1580,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search - no matching results (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. Checks that a valid search with no matches still succeeds with an empty results list.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `value`.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1573,7 +1614,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search - invalid type (expect 400) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `type`.\n\n**Request body:** None.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1606,7 +1648,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search - invalid severity (expect 400) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `severity`.\n\n**Request body:** None.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1639,7 +1682,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `severity`.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1672,7 +1716,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Search - employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Filters threat indicators by type, value, severity and/or source. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/search`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Query: `severity`.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         }
       ]
@@ -1704,7 +1749,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Before - GET threat (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. Captures the original record before updating it, allowing comparison with the result afterward.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1745,7 +1791,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update severity, description and source (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `severity`, `description`, `source`.\n\n**Expected response:** 200 OK - JSON confirmation with updated resource.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -1772,7 +1819,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** After - GET threat (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. Retrieves the saved record after the update to verify that the change persisted.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1813,7 +1861,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - invalid severity (expect 400) (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `severity`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -1854,7 +1903,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - cannot change threat value (expect 400) (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `threat_value`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -1895,7 +1945,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - empty description (expect 400) (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -1936,7 +1987,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - no valid fields (expect 400) (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `color`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -1977,7 +2029,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - threat not found (expect 404) (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `severity`.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -2018,7 +2071,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `severity`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -2059,7 +2113,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Changes only the allowed threat fields: description, severity and source. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `severity`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         }
       ]
@@ -2104,7 +2159,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add a temporary threat to delete (saves deleteId) (Serena Stephan)\n\n**Purpose:** Creates a threat intelligence indicator, validating its type, value format, severity and uniqueness. Creates temporary test data for the later deletion checks without deleting a main demonstration record.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/threats`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `threat_type`, `threat_value`, `description`, `severity`, `source`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           },
           "event": [
             {
@@ -2143,7 +2199,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Deletes an existing threat indicator by ID. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2170,7 +2227,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Deletes an existing threat indicator by ID. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2197,7 +2255,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Deletes an existing threat indicator by ID. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2224,7 +2283,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - admin deletes threat (Serena Stephan)\n\n**Purpose:** Deletes an existing threat indicator by ID. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON deletion confirmation.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2251,7 +2311,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET - confirm deleted (expect 404) (Serena Stephan)\n\n**Purpose:** Retrieves one threat indicator by its numeric ID. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2278,7 +2339,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - already deleted (expect 404) (Serena Stephan)\n\n**Purpose:** Deletes an existing threat indicator by ID. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/threats/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         }
       ]

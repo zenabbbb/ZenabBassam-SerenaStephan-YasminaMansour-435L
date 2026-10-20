@@ -77,7 +77,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Register serena (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -108,7 +109,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Admin login (saves token) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -161,7 +163,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Register analyst1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -202,7 +205,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Register auditor1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -243,7 +247,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Register employee1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -274,7 +279,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Analyst login (saves analystToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -317,7 +323,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Auditor login (saves auditorToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -360,7 +367,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Employee login (saves userToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -417,7 +425,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add playbook - Phishing (High) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           },
           "event": [
             {
@@ -469,7 +478,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add playbook - Malware (Critical) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -509,7 +519,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add playbook - Unauthorized Access (Medium) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -549,7 +560,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add playbook - Data Breach (Low) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -589,7 +601,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - duplicate name (expect 409) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately repeats a unique value to verify the 409 Conflict response and duplicate prevention.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 409 Conflict - duplicate value or step number.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -629,7 +642,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - missing name (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `description`, `incident_category`, `severity`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -669,7 +683,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - missing description (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `incident_category`, `severity`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -709,7 +724,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - missing incident category (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `severity`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -749,7 +765,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - invalid severity (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -789,7 +806,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - empty name (expect 400) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -829,7 +847,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -869,7 +888,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -909,7 +929,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         },
         {
@@ -939,7 +960,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Add - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           }
         }
       ]
@@ -970,7 +992,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks - Admin retrieves all (Serena Stephan)\n\n**Purpose:** Lists available response playbooks and their metadata. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -996,7 +1019,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks - Analyst retrieves all (Serena Stephan)\n\n**Purpose:** Lists available response playbooks and their metadata. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1022,7 +1046,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks - Auditor retrieves all (Serena Stephan)\n\n**Purpose:** Lists available response playbooks and their metadata. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1048,7 +1073,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks - Employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Lists available response playbooks and their metadata. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         },
         {
@@ -1064,7 +1090,8 @@
               "path": [
                 "playbooks"
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Lists available response playbooks and their metadata. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role."
           }
         }
       ]
@@ -1096,7 +1123,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks/{id} - Admin (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1123,7 +1151,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks/{id} - Analyst (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1150,7 +1179,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks/{id} - Auditor (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1177,7 +1207,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks/99999 - Invalid ID (expect 404) (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1204,7 +1235,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET /playbooks/{id} - Employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         }
       ]
@@ -1235,7 +1267,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Get analyst id (saves analystId) (Serena Stephan)\n\n**Purpose:** Fetches users to identify the security analyst ID for response action assignment. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/users`\n\n**Authorization:** Allowed Users Service roles (the administrator token is used in this setup). Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role."
           },
           "event": [
             {
@@ -1291,7 +1324,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add action - step 1 (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           },
           "event": [
             {
@@ -1345,7 +1379,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add action - step 2 assigned to analyst (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. Includes an analyst user ID to verify that an action can be assigned to an existing user.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`, `assigned_user_id`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1387,7 +1422,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add action - step number auto-assigned (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. Omits step_number so the server assigns the next available step number.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1429,7 +1465,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add action - analyst allowed (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1456,7 +1493,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET playbook - shows its actions (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1498,7 +1536,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - missing description (expect 400) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `step_number`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1540,7 +1579,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - invalid step number (expect 400) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1582,7 +1622,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - duplicate step number (expect 409) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This deliberately repeats a unique value to verify the 409 Conflict response and duplicate prevention.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 409 Conflict - duplicate value or step number.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1624,7 +1665,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - assigned user does not exist (expect 400) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`, `assigned_user_id`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1666,7 +1708,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - playbook not found (expect 404) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1708,7 +1751,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1750,7 +1794,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add - employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -1782,7 +1827,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "**API:** Add - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         }
       ]
@@ -1814,7 +1860,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Before - GET playbook (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. Captures the original record before updating it, allowing comparison with the result afterward.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1856,7 +1903,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update status to In Progress (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `status`.\n\n**Expected response:** 200 OK - JSON confirmation with updated resource.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -1898,7 +1946,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update status to Completed (sets completion date) (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. Tests marking an action Completed and storing its completion timestamp.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `status`.\n\n**Expected response:** 200 OK - JSON confirmation with updated resource.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -1925,7 +1974,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** After - GET playbook (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. Retrieves the saved record after the update to verify that the change persisted.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -1967,7 +2017,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update status - analyst allowed (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `status`.\n\n**Expected response:** 200 OK - JSON confirmation with updated resource.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -2009,7 +2060,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - invalid status (expect 400) (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `status`.\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -2051,7 +2103,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - missing status (expect 400) (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. This deliberately supplies invalid or unsupported input to verify the 400 Bad Request validation response.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: .\n\n**Expected response:** 400 Bad Request - input validation fails.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -2093,7 +2146,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - action not found (expect 404) (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `status`.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -2135,7 +2189,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `status`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         },
         {
@@ -2177,7 +2232,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Update - employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Changes a response action status to Pending, In Progress or Completed and records completion date when completed. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `PUT`\n\n**Endpoint:** `/actions/{id}/status`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `status`.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 404 resource not found."
           }
         }
       ]
@@ -2222,7 +2278,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add a temporary playbook to delete (saves deleteId) (Serena Stephan)\n\n**Purpose:** Creates a response playbook identified by a unique name, incident category and severity. Creates temporary test data for the later deletion checks without deleting a main demonstration record.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `name`, `description`, `incident_category`, `severity`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step."
           },
           "event": [
             {
@@ -2276,7 +2333,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** Add an action to the temporary playbook (Serena Stephan)\n\n**Purpose:** Adds an ordered response action to an existing playbook, optionally assigning a user. Creates temporary test data for the later deletion checks without deleting a main demonstration record.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/playbooks/{id}/actions`\n\n**Authorization:** Administrator, Analyst. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** JSON object with fields: `description`, `step_number`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 400 invalid input; 409 duplicate record/step; 404 resource not found."
           }
         },
         {
@@ -2303,7 +2361,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Deletes a response playbook and its associated response actions. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2330,7 +2389,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - auditor denied (expect 403) (Serena Stephan)\n\n**Purpose:** Deletes a response playbook and its associated response actions. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2357,7 +2417,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - employee denied (expect 403) (Serena Stephan)\n\n**Purpose:** Deletes a response playbook and its associated response actions. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2384,7 +2445,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - admin deletes playbook (Serena Stephan)\n\n**Purpose:** Deletes a response playbook and its associated response actions. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON deletion confirmation.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2411,7 +2473,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** GET - confirm deleted (expect 404) (Serena Stephan)\n\n**Purpose:** Returns one playbook together with its ordered response actions. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Administrator, Analyst, Auditor. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         },
         {
@@ -2438,7 +2501,8 @@
                   "type": "string"
                 }
               ]
-            }
+            },
+            "description": "**API:** DELETE - already deleted (expect 404) (Serena Stephan)\n\n**Purpose:** Deletes a response playbook and its associated response actions. This checks the 404 Not Found response when the requested resource does not exist.\n\n**HTTP method:** `DELETE`\n\n**Endpoint:** `/playbooks/{id}`\n\n**Authorization:** Security Administrator. Bearer JWT token required.\n\n**Required parameters:** Path: `{id}` - numeric record ID, supplied by a collection variable or fixed invalid ID in negative tests.\n\n**Request body:** None.\n\n**Expected response:** 404 Not Found - record does not exist.\n\n**Possible errors:** 401 missing/invalid token; 403 insufficient role; 404 resource not found."
           }
         }
       ]

@@ -22,8 +22,8 @@ ROLES = [ADMIN, ANALYST, USER, AUDITOR]
 
 SERVICE_PORTS = {5001: "Users", 5002: "Assets", 5003: "Audit",
                  5004: "Incidents", 5005: "Threat Intelligence",
-                 5006: "Reports", 5007: "Vulnerabilities",
-                 5008: "Notifications", 5009: "Playbooks"}
+                 5006: "Playbooks", 5007: "Vulnerabilities",
+                 5008: "Notifications", 5009: "Reports"}
 
 
 def create_token(user_id, username, role):

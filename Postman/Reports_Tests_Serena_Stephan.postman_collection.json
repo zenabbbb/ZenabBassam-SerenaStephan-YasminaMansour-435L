@@ -62,7 +62,7 @@
                 }
               }
             },
-            "description": "Creates a test account through the Users service (409 if it already exists)."
+            "description": "**API:** Register serena (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -94,7 +94,7 @@
                 }
               }
             },
-            "description": "Logs in through the Users service and stores the JWT token for later requests."
+            "description": "**API:** Admin login (saves token) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -148,7 +148,7 @@
                 }
               ]
             },
-            "description": "Creates a test account through the Users service (409 if it already exists)."
+            "description": "**API:** Register analyst1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -190,7 +190,7 @@
                 }
               ]
             },
-            "description": "Creates a test account through the Users service (409 if it already exists)."
+            "description": "**API:** Register auditor1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -232,7 +232,7 @@
                 }
               ]
             },
-            "description": "Creates a test account through the Users service (409 if it already exists)."
+            "description": "**API:** Register employee1 (Serena Stephan)\n\n**Purpose:** Registers a user account used to test authentication and roles in these collections. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/register`\n\n**Authorization:** Registration rules of the Users Service. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `full_name`, `username`, `email`, `password`, `department`, `role`.\n\n**Expected response:** 201 Created - JSON confirmation and newly created record.\n\n**Possible errors:** 400 invalid fields; 409 duplicate user."
           }
         },
         {
@@ -264,7 +264,7 @@
                 }
               }
             },
-            "description": "Logs in through the Users service and stores the JWT token for later requests."
+            "description": "**API:** Analyst login (saves analystToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -308,7 +308,7 @@
                 }
               }
             },
-            "description": "Logs in through the Users service and stores the JWT token for later requests."
+            "description": "**API:** Auditor login (saves auditorToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -352,7 +352,7 @@
                 }
               }
             },
-            "description": "Logs in through the Users service and stores the JWT token for later requests."
+            "description": "**API:** Employee login (saves userToken) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. The request test script saves a returned identifier/token in collection variables for subsequent requests.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -397,7 +397,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/summary from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/summary - Admin generates summary report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/summary`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -425,7 +425,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/summary from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/summary - Auditor generates summary report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/summary`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -453,7 +453,7 @@
                 }
               ]
             },
-            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+            "description": "**API:** GET /reports/summary - Analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/summary`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -471,7 +471,7 @@
                 "summary"
               ]
             },
-            "description": "No Authorization header: the API returns 401 Unauthorized."
+            "description": "**API:** GET /reports/summary - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/summary`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         }
       ]
@@ -504,7 +504,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/incidents from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/incidents - Admin generates incident report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/incidents`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -532,7 +532,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/incidents from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/incidents - Auditor generates incident report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/incidents`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -560,7 +560,7 @@
                 }
               ]
             },
-            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+            "description": "**API:** GET /reports/incidents - Analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/incidents`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -578,7 +578,7 @@
                 "incidents"
               ]
             },
-            "description": "No Authorization header: the API returns 401 Unauthorized."
+            "description": "**API:** GET /reports/incidents - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/incidents`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         }
       ]
@@ -611,7 +611,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/assets from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/assets - Admin generates asset report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/assets`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -639,7 +639,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/assets from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/assets - Auditor generates asset report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/assets`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -667,7 +667,7 @@
                 }
               ]
             },
-            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+            "description": "**API:** GET /reports/assets - Analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/assets`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -685,7 +685,7 @@
                 "assets"
               ]
             },
-            "description": "No Authorization header: the API returns 401 Unauthorized."
+            "description": "**API:** GET /reports/assets - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/assets`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         }
       ]
@@ -718,7 +718,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/threats from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/threats - Admin generates threat report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/threats`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -746,7 +746,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/threats from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/threats - Auditor generates threat report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/threats`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -774,7 +774,7 @@
                 }
               ]
             },
-            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+            "description": "**API:** GET /reports/threats - Analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/threats`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -792,7 +792,7 @@
                 "threats"
               ]
             },
-            "description": "No Authorization header: the API returns 401 Unauthorized."
+            "description": "**API:** GET /reports/threats - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/threats`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         }
       ]
@@ -825,7 +825,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/vulnerabilities from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/vulnerabilities - Admin generates vulnerability report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/vulnerabilities`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -853,7 +853,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/vulnerabilities from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/vulnerabilities - Auditor generates vulnerability report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/vulnerabilities`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -881,7 +881,7 @@
                 }
               ]
             },
-            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+            "description": "**API:** GET /reports/vulnerabilities - Analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/vulnerabilities`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -899,7 +899,7 @@
                 "vulnerabilities"
               ]
             },
-            "description": "No Authorization header: the API returns 401 Unauthorized."
+            "description": "**API:** GET /reports/vulnerabilities - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/vulnerabilities`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         }
       ]
@@ -936,7 +936,7 @@
                 }
               }
             },
-            "description": "Logs in through the Users service and stores the JWT token for later requests."
+            "description": "**API:** Generate activity - failed login (logs LOGIN_FAILED) (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. Intentionally uses an incorrect password to generate a failed login event for the activity report.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** Authentication failure response for invalid credentials (normally 401 Unauthorized).\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           }
         },
         {
@@ -968,7 +968,7 @@
                 }
               }
             },
-            "description": "Logs in through the Users service and stores the JWT token for later requests."
+            "description": "**API:** Generate activity - successful admin login (Serena Stephan)\n\n**Purpose:** Authenticates a test user to obtain a JWT token for role-specific requests. Generates a successful login event for the activity report.\n\n**HTTP method:** `POST`\n\n**Endpoint:** `/users/login`\n\n**Authorization:** Registered user with valid credentials. \n\n**Required parameters:** No path or query parameters.\n\n**Request body:** JSON object with fields: `username`, `password`.\n\n**Expected response:** 200 OK - authentication result and access token.\n\n**Possible errors:** 401 invalid credentials; 400 missing login fields."
           },
           "event": [
             {
@@ -1008,7 +1008,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/activity from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/activity - Admin generates activity report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/activity`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -1036,7 +1036,7 @@
                 }
               ]
             },
-            "description": "Generates the report returned by /reports/activity from the shared security database. Allowed roles: Security Administrator and Auditor."
+            "description": "**API:** GET /reports/activity - Auditor generates activity report (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This request exercises the named test case and its corresponding API behavior.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/activity`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 200 OK - JSON object or list containing the requested information.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -1064,7 +1064,7 @@
                 }
               ]
             },
-            "description": "Role check: this role is not allowed to generate reports, so the API returns 403 Forbidden."
+            "description": "**API:** GET /reports/activity - Analyst denied (expect 403) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately uses a valid token with insufficient permissions to verify 403 Forbidden and role-based access control.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/activity`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 403 Forbidden - authenticated role is not permitted.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         },
         {
@@ -1082,7 +1082,7 @@
                 "activity"
               ]
             },
-            "description": "No Authorization header: the API returns 401 Unauthorized."
+            "description": "**API:** GET /reports/activity - no token (expect 401) (Serena Stephan)\n\n**Purpose:** Executes the endpoint for the named test case. This deliberately omits the Bearer token to verify that protected requests return 401 Unauthorized.\n\n**HTTP method:** `GET`\n\n**Endpoint:** `/reports/activity`\n\n**Authorization:** According to the endpoint authorization policy. Bearer JWT token required.\n\n**Required parameters:** No path or query parameters.\n\n**Request body:** None.\n\n**Expected response:** 401 Unauthorized - missing or invalid authentication token.\n\n**Possible errors:** 401 unauthenticated; 403 insufficient role; 503 database unavailable."
           }
         }
       ]
