@@ -26,14 +26,25 @@ def now():
 
 class IncidentModel:
     @staticmethod
-    def create(title, description, category, severity, reporter, affected_asset):
+    def find_asset_id(affected_asset):
+        """Return the id of the asset matching this name or id, or None."""
+        conn = get_connection()
+        row = conn.execute("SELECT id FROM assets WHERE name = ? "
+                           "OR CAST(id AS TEXT) = ?",
+                           (affected_asset, affected_asset)).fetchone()
+        conn.close()
+        return row["id"] if row else None
+
+    @staticmethod
+    def create(title, description, category, severity, reporter, affected_asset,
+               reporter_id=None, asset_id=None):
         conn = get_connection()
         cur = conn.execute(
             "INSERT INTO incidents (title, description, category, severity, "
-            "reporter, affected_asset, status, created_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, 'Open', ?)",
-            (title, description, category, severity, reporter,
-             affected_asset, now()))
+            "reporter, reporter_id, affected_asset, asset_id, status, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Open', ?)",
+            (title, description, category, severity, reporter, reporter_id,
+             affected_asset, asset_id, now()))
         conn.commit()
         new_id = cur.lastrowid
         conn.close()
