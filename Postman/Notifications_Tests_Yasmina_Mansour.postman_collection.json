@@ -1,8 +1,1697 @@
 {
   "info": {
+    "_postman_id": "f4185897-7d1e-4da0-a0f4-86895ed70483",
     "name": "Notifications Service Tests - Yasmina Mansour",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58835921",
+    "_collection_link": "https://go.postman.co/collection/58835921-f4185897-7d1e-4da0-a0f4-86895ed70483?source=collection_link",
+    "description": "Postman tests of the Notification and Alert Management Service (port 5008) – Yasmina Mansour. Run the folders in order (0 to 6). The test users are registered by the Incidents collection, so run that collection’s setup folder first on a new database."
   },
+  "item": [
+    {
+      "name": "0 Setup",
+      "item": [
+        {
+          "name": "Admin login (saves token) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('token', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"yasmina\",\n  \"password\": \"Admin1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "Logs in as the Security Administrator (yasmina) and saves the JWT in the {{token}} collection variable. Expected: 200 OK with the token and the role."
+          },
+          "response": []
+        },
+        {
+          "name": "Analyst login (saves analystToken) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('analystToken', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "Logs in as the Security Analyst (analyst1) and saves the JWT in {{analystToken}}. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Auditor login (saves auditorToken) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('auditorToken', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "Logs in as the Auditor (auditor1) and saves the JWT in {{auditorToken}}. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Employee login (saves userToken) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('userToken', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "Logs in as the Regular User (employee1) and saves the JWT in {{userToken}}. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Get user ids (saves adminId, analystId, auditorId, employeeId) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const list = Array.isArray(j) ? j : (j.users || []);",
+                  "const map = {adminId:'yasmina', analystId:'analyst1', auditorId:'auditor1', employeeId:'employee1'};",
+                  "for (const k in map) { const u = list.find(x => x.username === map[k]); if (u) { pm.collectionVariables.set(k, u.id); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{usersUrl}}/users",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "GET /users with the admin token; the test script saves the ids of yasmina, analyst1, auditor1 and employee1 in {{adminId}}, {{analystId}}, {{auditorId}} and {{employeeId}}. Expected: 200 OK."
+          },
+          "response": []
+        }
+      ],
+      "description": "Logs in the four test users and saves their tokens and user ids. The users must already exist (registered by the setup folder of the Incidents collection). Requires the Users (5001) and Notifications (5008) services."
+    },
+    {
+      "name": "1 Create notification",
+      "item": [
+        {
+          "name": "Create Incident Assignment notification (for analyst) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.notification) { pm.collectionVariables.set('analystNotifId', j.notification.id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{analystId}},\n  \"title\": \"Incident assigned to you\",\n  \"message\": \"Incident 1 has been assigned to you for investigation\",\n  \"notification_type\": \"Incident Assignment\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "POST /notifications as the administrator: tells analyst1 that an incident was assigned. Saves the id in {{analystNotifId}}. Expected: 201 'Notification created', status Unread."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Security Alert notification (for employee) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.notification) { pm.collectionVariables.set('notifId', j.notification.id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Suspicious login detected\",\n  \"message\": \"A login to your account from an unknown device was blocked\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "POST /notifications: warns employee1 about a blocked login. Saves the id in {{notifId}}, used by the read, retrieve and delete tests. Expected: 201."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Threat Alert notification (for employee) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Phishing campaign warning\",\n  \"message\": \"A phishing email campaign targets staff. Do not open unknown attachments\",\n  \"notification_type\": \"Threat Alert\",\n  \"severity\": \"Medium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "POST /notifications: warns employee1 about a phishing campaign. Expected: 201."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Vulnerability Alert notification (for analyst) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{analystId}},\n  \"title\": \"Critical vulnerability found\",\n  \"message\": \"CVE-2024-3094 was found on SRV-WEB-01\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"Critical\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "POST /notifications: alerts analyst1 about a critical vulnerability. Expected: 201."
+          },
+          "response": []
+        },
+        {
+          "name": "Create System Notification (for admin) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{adminId}},\n  \"title\": \"Scheduled maintenance\",\n  \"message\": \"The platform will be updated tonight at 22:00\",\n  \"notification_type\": \"System Notification\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "POST /notifications: informs the administrator about scheduled maintenance. Expected: 201."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - invalid notification type (expect 400) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Bad\",\n  \"message\": \"Bad\",\n  \"notification_type\": \"Spam\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Validation test: type 'Spam' is not one of the five notification types. Expected: 400."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - invalid severity (expect 400) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Bad\",\n  \"message\": \"Bad\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Severe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Validation test: severity 'Severe' is not allowed. Expected: 400."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - missing fields (expect 400) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Only title\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Validation test: only a title is sent. Expected: 400 'Missing required fields: user_id, message, notification_type, severity'."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - user not found (expect 404) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 99999,\n  \"title\": \"Bad\",\n  \"message\": \"Bad\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Validation test: user 99999 does not exist (checked with the Users service). Expected: 404 'User not found'."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - analyst denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Denied\",\n  \"message\": \"Denied\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Authorization test: only administrators can create notifications. Expected: 403."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Denied\",\n  \"message\": \"Denied\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{notifUrl}}/notifications",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Authorization test: Regular Users cannot create notifications. Expected: 403."
+          },
+          "response": []
+        }
+      ],
+      "description": "POST /notifications – one notification of each of the five types, then invalid type, severity, missing fields, unknown user and refused roles."
+    },
+    {
+      "name": "2 Retrieve user notifications",
+      "item": [
+        {
+          "name": "Employee retrieves own notifications (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/user/{{employeeId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "user",
+                "{{employeeId}}"
+              ]
+            },
+            "description": "GET /notifications/user/{{employeeId}} as employee1. Expected: 200 OK with user_id, count and the notifications array."
+          },
+          "response": []
+        },
+        {
+          "name": "Analyst retrieves own notifications (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/user/{{analystId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "user",
+                "{{analystId}}"
+              ]
+            },
+            "description": "GET /notifications/user/{{analystId}} as analyst1. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin retrieves employee notifications (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/user/{{employeeId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "user",
+                "{{employeeId}}"
+              ]
+            },
+            "description": "GET /notifications/user/{{employeeId}} as the administrator, who can view any user's notifications. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Auditor retrieves employee notifications (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/user/{{employeeId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "user",
+                "{{employeeId}}"
+              ]
+            },
+            "description": "GET /notifications/user/{{employeeId}} as the Auditor (read-only access to all users). Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "User with no notifications - empty result (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/user/{{auditorId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "user",
+                "{{auditorId}}"
+              ]
+            },
+            "description": "GET /notifications/user/{{auditorId}} as the administrator; the auditor has no notifications. Expected: 200 OK with count 0 and an empty array."
+          },
+          "response": []
+        },
+        {
+          "name": "Employee tries another user's notifications (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/user/{{analystId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "user",
+                "{{analystId}}"
+              ]
+            },
+            "description": "Ownership test: employee1 requests analyst1's notifications. Expected: 403 'You can only access your own notifications'."
+          },
+          "response": []
+        }
+      ],
+      "description": "GET /notifications/user/{user_id} – own notifications, administrator and auditor access, empty result, and the ownership check."
+    },
+    {
+      "name": "3 Retrieve specific notification",
+      "item": [
+        {
+          "name": "GET /notifications/{id} - Existing (admin) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "GET /notifications/{{notifId}} as the administrator. Expected: 200 OK with the notification."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /notifications/{id} - Owner (employee) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "GET /notifications/{{notifId}} as employee1, the owner. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /notifications/99999 - Invalid (expect 404) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/99999",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "99999"
+              ]
+            },
+            "description": "Retrieves an id that does not exist. Expected: 404 'Notification not found'."
+          },
+          "response": []
+        },
+        {
+          "name": "GET another user's notification as employee (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{analystNotifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{analystNotifId}}"
+              ]
+            },
+            "description": "Ownership test: employee1 opens analyst1's notification {{analystNotifId}}. Expected: 403 'You can only access your own notifications'."
+          },
+          "response": []
+        }
+      ],
+      "description": "GET /notifications/{id} – administrator, owner, unknown id and another user’s notification."
+    },
+    {
+      "name": "4 Mark notification as read",
+      "item": [
+        {
+          "name": "Before - GET notification (Unread) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "Shows notification {{notifId}} before it is read: status Unread, read_at null. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Mark as read (employee) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}/read",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}",
+                "read"
+              ]
+            },
+            "description": "PUT /notifications/{{notifId}}/read as the owner. Expected: 200 'Notification marked as read', status Read and read_at set."
+          },
+          "response": []
+        },
+        {
+          "name": "After - GET notification (Read) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "Shows notification {{notifId}} after it was read. Expected: 200 OK, status Read."
+          },
+          "response": []
+        },
+        {
+          "name": "Mark as read again (already read) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}/read",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}",
+                "read"
+              ]
+            },
+            "description": "Marks the same notification again. Expected: 200 'Notification was already marked as read'; the original read_at is kept."
+          },
+          "response": []
+        },
+        {
+          "name": "Employee marks another user's notification (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{analystNotifId}}/read",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{analystNotifId}}",
+                "read"
+              ]
+            },
+            "description": "Ownership test: employee1 tries to mark analyst1's notification. Expected: 403."
+          },
+          "response": []
+        },
+        {
+          "name": "Auditor denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}/read",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}",
+                "read"
+              ]
+            },
+            "description": "Authorization test: the read-only Auditor cannot mark notifications as read. Expected: 403."
+          },
+          "response": []
+        },
+        {
+          "name": "Notification not found (expect 404) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/99999/read",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "99999",
+                "read"
+              ]
+            },
+            "description": "Marks id 99999, which does not exist. Expected: 404 'Notification not found'."
+          },
+          "response": []
+        }
+      ],
+      "description": "PUT /notifications/{id}/read – before/after, already read, ownership and role checks, unknown id."
+    },
+    {
+      "name": "5 Search notifications",
+      "item": [
+        {
+          "name": "Search by user (employee) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?user={{employeeId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "user",
+                  "value": "{{employeeId}}"
+                }
+              ]
+            },
+            "description": "GET /notifications/search?user={{employeeId}} as the administrator. Expected: 200 OK with employee1's notifications."
+          },
+          "response": []
+        },
+        {
+          "name": "Search by type (Threat Alert) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?type=Threat Alert",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "Threat Alert"
+                }
+              ]
+            },
+            "description": "GET /notifications/search?type=Threat Alert. Expected: 200 OK with the Threat Alert notifications."
+          },
+          "response": []
+        },
+        {
+          "name": "Search by severity (High) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?severity=High",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "High"
+                }
+              ]
+            },
+            "description": "GET /notifications/search?severity=High. Expected: 200 OK with the High notifications."
+          },
+          "response": []
+        },
+        {
+          "name": "Search by status (Unread) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?status=Unread",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Unread"
+                }
+              ]
+            },
+            "description": "GET /notifications/search?status=Unread. Expected: 200 OK with the unread notifications."
+          },
+          "response": []
+        },
+        {
+          "name": "Search combined (employee + Unread) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?user={{employeeId}}&status=Unread",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "user",
+                  "value": "{{employeeId}}"
+                },
+                {
+                  "key": "status",
+                  "value": "Unread"
+                }
+              ]
+            },
+            "description": "GET /notifications/search?user={{employeeId}}&status=Unread – filters combined with AND. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Search - analyst sees own notifications only (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ]
+            },
+            "description": "GET /notifications/search as the analyst without filters; the service limits the results to the analyst's own notifications. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Search - auditor allowed (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?severity=Critical",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "Critical"
+                }
+              ]
+            },
+            "description": "GET /notifications/search?severity=Critical as the Auditor, who can search all notifications. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Search - invalid type (expect 400) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?type=Spam",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "Spam"
+                }
+              ]
+            },
+            "description": "Validation test: type=Spam is not an allowed filter value. Expected: 400."
+          },
+          "response": []
+        },
+        {
+          "name": "Search - employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/search?status=Unread",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Unread"
+                }
+              ]
+            },
+            "description": "Authorization test: Regular Users cannot search notifications. Expected: 403."
+          },
+          "response": []
+        }
+      ],
+      "description": "GET /notifications/search – by user, type, severity and status, combined filters, analyst limited to own notifications, auditor, invalid filter and refused role."
+    },
+    {
+      "name": "6 Delete notification",
+      "item": [
+        {
+          "name": "DELETE - analyst denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "Authorization test: analysts cannot delete notifications. Expected: 403."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE - employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "Authorization test: even the owner cannot delete a notification; only administrators can. Expected: 403."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE - admin deletes (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "DELETE /notifications/{{notifId}} as the administrator. Expected: 200 'Notification <id> deleted'."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - confirm deleted (expect 404) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{notifUrl}}/notifications/{{notifId}}",
+              "host": [
+                "{{notifUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notifId}}"
+              ]
+            },
+            "description": "GET /notifications/{{notifId}} after deletion. Expected: 404 'Notification not found'."
+          },
+          "response": []
+        }
+      ],
+      "description": "DELETE /notifications/{id} – refused analyst and employee, deletion by the administrator and 404 confirmation."
+    }
+  ],
   "variable": [
     {
       "key": "usersUrl",
@@ -51,1592 +1740,6 @@
     {
       "key": "analystNotifId",
       "value": ""
-    }
-  ],
-  "item": [
-    {
-      "name": "0 Setup",
-      "item": [
-        {
-          "name": "Admin login (saves token) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{usersUrl}}/users/login",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "login"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"yasmina\",\n  \"password\": \"Admin1234\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.token) { pm.collectionVariables.set('token', j.token); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Analyst login (saves analystToken) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{usersUrl}}/users/login",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "login"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.token) { pm.collectionVariables.set('analystToken', j.token); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Auditor login (saves auditorToken) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{usersUrl}}/users/login",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "login"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.token) { pm.collectionVariables.set('auditorToken', j.token); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Employee login (saves userToken) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{usersUrl}}/users/login",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "login"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.token) { pm.collectionVariables.set('userToken', j.token); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Get user ids (saves adminId, analystId, auditorId, employeeId) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{usersUrl}}/users",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "const list = Array.isArray(j) ? j : (j.users || []);",
-                  "const map = {adminId:'yasmina', analystId:'analyst1', auditorId:'auditor1', employeeId:'employee1'};",
-                  "for (const k in map) { const u = list.find(x => x.username === map[k]); if (u) { pm.collectionVariables.set(k, u.id); } }"
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "1 Create notification",
-      "item": [
-        {
-          "name": "Create Incident Assignment notification (for analyst) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{analystId}},\n  \"title\": \"Incident assigned to you\",\n  \"message\": \"Incident 1 has been assigned to you for investigation\",\n  \"notification_type\": \"Incident Assignment\",\n  \"severity\": \"High\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.notification) { pm.collectionVariables.set('analystNotifId', j.notification.id); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Create Security Alert notification (for employee) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Suspicious login detected\",\n  \"message\": \"A login to your account from an unknown device was blocked\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"High\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.notification) { pm.collectionVariables.set('notifId', j.notification.id); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Create Threat Alert notification (for employee) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Phishing campaign warning\",\n  \"message\": \"A phishing email campaign targets staff. Do not open unknown attachments\",\n  \"notification_type\": \"Threat Alert\",\n  \"severity\": \"Medium\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create Vulnerability Alert notification (for analyst) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{analystId}},\n  \"title\": \"Critical vulnerability found\",\n  \"message\": \"CVE-2024-3094 was found on SRV-WEB-01\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"Critical\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create System Notification (for admin) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{adminId}},\n  \"title\": \"Scheduled maintenance\",\n  \"message\": \"The platform will be updated tonight at 22:00\",\n  \"notification_type\": \"System Notification\",\n  \"severity\": \"Low\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - invalid notification type (expect 400) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Bad\",\n  \"message\": \"Bad\",\n  \"notification_type\": \"Spam\",\n  \"severity\": \"Low\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - invalid severity (expect 400) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Bad\",\n  \"message\": \"Bad\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Severe\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - missing fields (expect 400) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Only title\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - user not found (expect 404) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": 99999,\n  \"title\": \"Bad\",\n  \"message\": \"Bad\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Low\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - analyst denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Denied\",\n  \"message\": \"Denied\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Low\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - employee denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{notifUrl}}/notifications",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user_id\": {{employeeId}},\n  \"title\": \"Denied\",\n  \"message\": \"Denied\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Low\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "2 Retrieve user notifications",
-      "item": [
-        {
-          "name": "Employee retrieves own notifications (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/user/{{employeeId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "user",
-                "{{employeeId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Analyst retrieves own notifications (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/user/{{analystId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "user",
-                "{{analystId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Admin retrieves employee notifications (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/user/{{employeeId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "user",
-                "{{employeeId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Auditor retrieves employee notifications (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/user/{{employeeId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "user",
-                "{{employeeId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auditorToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "User with no notifications - empty result (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/user/{{auditorId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "user",
-                "{{auditorId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Employee tries another user's notifications (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/user/{{analystId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "user",
-                "{{analystId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "3 Retrieve specific notification",
-      "item": [
-        {
-          "name": "GET /notifications/{id} - Existing (admin) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "GET /notifications/{id} - Owner (employee) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "GET /notifications/99999 - Invalid (expect 404) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/99999",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "99999"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "GET another user's notification as employee (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{analystNotifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{analystNotifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "4 Mark notification as read",
-      "item": [
-        {
-          "name": "Before - GET notification (Unread) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mark as read (employee) (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}/read",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}",
-                "read"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "After - GET notification (Read) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mark as read again (already read) (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}/read",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}",
-                "read"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Employee marks another user's notification (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{analystNotifId}}/read",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{analystNotifId}}",
-                "read"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Auditor denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}/read",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}",
-                "read"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auditorToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Notification not found (expect 404) (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/99999/read",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "99999",
-                "read"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "5 Search notifications",
-      "item": [
-        {
-          "name": "Search by user (employee) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?user={{employeeId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "user",
-                  "value": "{{employeeId}}"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search by type (Threat Alert) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?type=Threat Alert",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "type",
-                  "value": "Threat Alert"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search by severity (High) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?severity=High",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "severity",
-                  "value": "High"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search by status (Unread) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?status=Unread",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "status",
-                  "value": "Unread"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search combined (employee + Unread) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?user={{employeeId}}&status=Unread",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "user",
-                  "value": "{{employeeId}}"
-                },
-                {
-                  "key": "status",
-                  "value": "Unread"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search - analyst sees own notifications only (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search - auditor allowed (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?severity=Critical",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "severity",
-                  "value": "Critical"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auditorToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search - invalid type (expect 400) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?type=Spam",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "type",
-                  "value": "Spam"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Search - employee denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/search?status=Unread",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "search"
-              ],
-              "query": [
-                {
-                  "key": "status",
-                  "value": "Unread"
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "6 Delete notification",
-      "item": [
-        {
-          "name": "DELETE - analyst denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "DELETE - employee denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "DELETE - admin deletes (Yasmina Mansour)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "GET - confirm deleted (expect 404) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{notifUrl}}/notifications/{{notifId}}",
-              "host": [
-                "{{notifUrl}}"
-              ],
-              "path": [
-                "notifications",
-                "{{notifId}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
     }
   ]
 }
