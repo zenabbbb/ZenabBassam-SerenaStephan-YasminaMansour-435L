@@ -1,46 +1,12 @@
 {
   "info": {
+    "_postman_id": "70bdc1cb-734c-4db8-9596-6ed5306b4cc3",
     "name": "Incidents Service Tests - Yasmina Mansour",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58835921",
+    "_collection_link": "https://go.postman.co/collection/58835921-70bdc1cb-734c-4db8-9596-6ed5306b4cc3?source=collection_link",
+    "description": "Postman tests of the Incident Management Service (port 5004) – Yasmina Mansour. Run the folders in order (0 to 6) with the Collection Runner or one request at a time. The setup folder registers the test users; if they already exist the register requests return 409, which is expected. Collection variables hold the service URLs, the four tokens and the ids saved by the test scripts."
   },
-  "variable": [
-    {
-      "key": "usersUrl",
-      "value": "http://localhost:5001"
-    },
-    {
-      "key": "incidentsUrl",
-      "value": "http://localhost:5004"
-    },
-    {
-      "key": "token",
-      "value": ""
-    },
-    {
-      "key": "analystToken",
-      "value": ""
-    },
-    {
-      "key": "auditorToken",
-      "value": ""
-    },
-    {
-      "key": "userToken",
-      "value": ""
-    },
-    {
-      "key": "incidentId",
-      "value": ""
-    },
-    {
-      "key": "analystId",
-      "value": ""
-    },
-    {
-      "key": "employeeId",
-      "value": ""
-    }
-  ],
   "item": [
     {
       "name": "0 Setup",
@@ -55,6 +21,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Yasmina Mansour\",\n  \"username\": \"yasmina\",\n  \"email\": \"yasmina@test.com\",\n  \"password\": \"Admin1234\",\n  \"department\": \"Security\",\n  \"role\": \"Security Administrator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{usersUrl}}/users/register",
               "host": [
@@ -65,47 +40,12 @@
                 "register"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Yasmina Mansour\",\n  \"username\": \"yasmina\",\n  \"email\": \"yasmina@test.com\",\n  \"password\": \"Admin1234\",\n  \"department\": \"Security\",\n  \"role\": \"Security Administrator\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "Registers the first user, yasmina, as Security Administrator. In an empty system the first account may choose its role; afterwards only an administrator token can choose roles. Expected: 201 Created (or 409 if the user already exists)."
+          },
+          "response": []
         },
         {
           "name": "Admin login (saves token) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{usersUrl}}/users/login",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "login"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"yasmina\",\n  \"password\": \"Admin1234\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -117,10 +57,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Register analyst1 (Yasmina Mansour)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -129,129 +66,15 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{usersUrl}}/users/register",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "register"
-              ]
-            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Analyst One\",\n  \"username\": \"analyst1\",\n  \"email\": \"analyst1@test.com\",\n  \"password\": \"Analyst123\",\n  \"department\": \"Security\",\n  \"role\": \"Security Analyst\"\n}",
+              "raw": "{\n  \"username\": \"yasmina\",\n  \"password\": \"Admin1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Register auditor1 (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{usersUrl}}/users/register",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "register"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Auditor One\",\n  \"username\": \"auditor1\",\n  \"email\": \"auditor1@test.com\",\n  \"password\": \"Auditor123\",\n  \"department\": \"Security\",\n  \"role\": \"Auditor\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Register employee1 (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{usersUrl}}/users/register",
-              "host": [
-                "{{usersUrl}}"
-              ],
-              "path": [
-                "users",
-                "register"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Employee One\",\n  \"username\": \"employee1\",\n  \"email\": \"employee1@test.com\",\n  \"password\": \"Employee123\",\n  \"department\": \"Security\",\n  \"role\": \"Regular User\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Analyst login (saves analystToken) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{usersUrl}}/users/login",
               "host": [
@@ -262,16 +85,141 @@
                 "login"
               ]
             },
+            "description": "Logs in as the Security Administrator (yasmina) and saves the JWT in the {{token}} collection variable. Expected: 200 OK with the token and the role."
+          },
+          "response": []
+        },
+        {
+          "name": "Register analyst1 (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
+              "raw": "{\n  \"full_name\": \"Analyst One\",\n  \"username\": \"analyst1\",\n  \"email\": \"analyst1@test.com\",\n  \"password\": \"Analyst123\",\n  \"department\": \"Security\",\n  \"role\": \"Security Analyst\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "The administrator registers analyst1 with the Security Analyst role (the admin token is required to choose a role). Expected: 201 Created (or 409 if it already exists)."
           },
+          "response": []
+        },
+        {
+          "name": "Register auditor1 (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Auditor One\",\n  \"username\": \"auditor1\",\n  \"email\": \"auditor1@test.com\",\n  \"password\": \"Auditor123\",\n  \"department\": \"Security\",\n  \"role\": \"Auditor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "The administrator registers auditor1 with the Auditor role. Expected: 201 Created (or 409 if it already exists)."
+          },
+          "response": []
+        },
+        {
+          "name": "Register employee1 (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Employee One\",\n  \"username\": \"employee1\",\n  \"email\": \"employee1@test.com\",\n  \"password\": \"Employee123\",\n  \"department\": \"Security\",\n  \"role\": \"Regular User\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "The administrator registers employee1 with the Regular User role. Expected: 201 Created (or 409 if it already exists)."
+          },
+          "response": []
+        },
+        {
+          "name": "Analyst login (saves analystToken) (Yasmina Mansour)",
           "event": [
             {
               "listen": "test",
@@ -283,10 +231,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Auditor login (saves auditorToken) (Yasmina Mansour)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -295,6 +240,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{usersUrl}}/users/login",
               "host": [
@@ -305,16 +259,12 @@
                 "login"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
+            "description": "Logs in as the Security Analyst (analyst1) and saves the JWT in {{analystToken}}. Expected: 200 OK."
           },
+          "response": []
+        },
+        {
+          "name": "Auditor login (saves auditorToken) (Yasmina Mansour)",
           "event": [
             {
               "listen": "test",
@@ -326,10 +276,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Employee login (saves userToken) (Yasmina Mansour)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -338,6 +285,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{usersUrl}}/users/login",
               "host": [
@@ -348,16 +304,12 @@
                 "login"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
+            "description": "Logs in as the Auditor (auditor1) and saves the JWT in {{auditorToken}}. Expected: 200 OK."
           },
+          "response": []
+        },
+        {
+          "name": "Employee login (saves userToken) (Yasmina Mansour)",
           "event": [
             {
               "listen": "test",
@@ -369,33 +321,40 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Get analyst id (saves analystId) (Yasmina Mansour)",
+          ],
           "request": {
-            "method": "GET",
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
-              "raw": "{{usersUrl}}/users",
+              "raw": "{{usersUrl}}/users/login",
               "host": [
                 "{{usersUrl}}"
               ],
               "path": [
-                "users"
+                "users",
+                "login"
               ]
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
+            "description": "Logs in as the Regular User (employee1) and saves the JWT in {{userToken}}. Expected: 200 OK."
           },
+          "response": []
+        },
+        {
+          "name": "Get analyst id (saves analystId) (Yasmina Mansour)",
           "event": [
             {
               "listen": "test",
@@ -409,11 +368,18 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Get employee id (saves employeeId) (Yasmina Mansour)",
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -425,17 +391,12 @@
                 "users"
               ]
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
+            "description": "GET /users with the admin token; the test script finds analyst1 and saves its id in {{analystId}}, used by the assignment tests. Expected: 200 OK."
           },
+          "response": []
+        },
+        {
+          "name": "Get employee id (saves employeeId) (Yasmina Mansour)",
           "event": [
             {
               "listen": "test",
@@ -449,16 +410,88 @@
                 ]
               }
             }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "1 Create incident",
-      "item": [
-        {
-          "name": "Create Low severity incident (Yasmina Mansour)",
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{usersUrl}}/users",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "GET /users with the admin token; the test script finds employee1 and saves its id in {{employeeId}}, used by the 'user is not an analyst' test. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Get admin id (saves adminId) (Yasmina Mansour)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const list = Array.isArray(j) ? j : (j.users || []);",
+                  "const map = {\"adminId\": \"yasmina\"};",
+                  "for (const k in map) { const u = list.find(x => x.username === map[k]); if (u) { pm.collectionVariables.set(k, u.id); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{usersUrl}}/users",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "GET /users with the admin token; the test script finds yasmina and saves her id in {{adminId}}, used as the owner_id of the test assets. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Create asset WS-014 (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [
               {
@@ -466,35 +499,162 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Suspicious email attachment\",\n  \"description\": \"User received an email with an unknown attachment\",\n  \"category\": \"Phishing Attack\",\n  \"severity\": \"Low\",\n  \"affected_asset\": \"WS-014\"\n}",
+              "raw": "{\n  \"name\": \"WS-014\",\n  \"asset_type\": \"Workstation\",\n  \"ip_address\": \"192.168.1.14\",\n  \"department\": \"Finance\",\n  \"owner_id\": {{adminId}},\n  \"criticality\": \"Low\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "Asset Management Service (POST /assets): creates the workstation WS-014 owned by {{adminId}}, so the Low incident can be linked to it through asset_id. Expected: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "Create asset VPN-01 (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{userToken}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
-            }
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"VPN-01\",\n  \"asset_type\": \"Network Device\",\n  \"ip_address\": \"10.0.0.1\",\n  \"department\": \"IT\",\n  \"owner_id\": {{adminId}},\n  \"criticality\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "Asset Management Service (POST /assets): creates the network device VPN-01 owned by {{adminId}}, used by the Medium incident. Expected: 201 Created."
           },
+          "response": []
+        },
+        {
+          "name": "Create asset DB-PROD-01 (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"DB-PROD-01\",\n  \"asset_type\": \"Database\",\n  \"ip_address\": \"10.0.0.5\",\n  \"department\": \"IT\",\n  \"owner_id\": {{adminId}},\n  \"criticality\": \"Critical\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "Asset Management Service (POST /assets): creates the database server DB-PROD-01 owned by {{adminId}}, used by the Critical incident. Expected: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "Create asset WS-102 (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"WS-102\",\n  \"asset_type\": \"Workstation\",\n  \"ip_address\": \"192.168.1.102\",\n  \"department\": \"Finance\",\n  \"owner_id\": {{adminId}},\n  \"criticality\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "Asset Management Service (POST /assets): creates the workstation WS-102 owned by {{adminId}}, used by the High incident. Expected: 201 Created."
+          },
+          "response": []
+        }
+      ],
+      "description": "Registers and logs in the four test users (Security Administrator, Security Analyst, Auditor, Regular User), saves their tokens and ids in collection variables, and creates the four assets used by the incidents. Run this folder first. Requires the Users (5001), Assets (5002), Audit (5003) and Incidents (5004) services to be running."
+    },
+    {
+      "name": "1 Create incident",
+      "item": [
+        {
+          "name": "Create Low severity incident (Yasmina Mansour)",
           "event": [
             {
               "listen": "test",
@@ -506,319 +666,8 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Create Medium severity incident (Yasmina Mansour)",
+          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Repeated failed logins\",\n  \"description\": \"Multiple failed login attempts on VPN gateway\",\n  \"category\": \"Unauthorized Access\",\n  \"severity\": \"Medium\",\n  \"affected_asset\": \"VPN-01\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create High severity incident (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Malware detected on workstation\",\n  \"description\": \"Antivirus flagged a trojan on a finance workstation\",\n  \"category\": \"Malware Infection\",\n  \"severity\": \"High\",\n  \"affected_asset\": \"WS-102\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create Critical severity incident (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Customer data exposed\",\n  \"description\": \"Database backup found publicly accessible\",\n  \"category\": \"Data Leakage\",\n  \"severity\": \"Critical\",\n  \"affected_asset\": \"DB-PROD-01\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - invalid severity (expect 400) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Bad\",\n  \"description\": \"Bad\",\n  \"category\": \"Phishing Attack\",\n  \"severity\": \"Severe\",\n  \"affected_asset\": \"WS-1\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - missing fields (expect 400) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Only title\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Create - analyst denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Denied\",\n  \"description\": \"Denied\",\n  \"category\": \"Other\",\n  \"severity\": \"Low\",\n  \"affected_asset\": \"X\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "2 Retrieve all incidents",
-      "item": [
-        {
-          "name": "GET /incidents - Admin (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "GET /incidents - Auditor (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auditorToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "GET /incidents - Employee denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -828,10 +677,457 @@
                   "type": "string"
                 }
               ]
-            }
-          }
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Suspicious email attachment\",\n  \"description\": \"User received an email with an unknown attachment\",\n  \"category\": \"Phishing Attack\",\n  \"severity\": \"Low\",\n  \"affected_asset\": \"WS-014\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "POST /incidents as the Regular User (employee1): reports a suspicious email attachment on WS-014. The reporter_id is taken from the token and asset_id is looked up from the asset name. Saves the new id in {{incidentId}}. Expected: 201 Created, status Open."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Medium severity incident (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Repeated failed logins\",\n  \"description\": \"Multiple failed login attempts on VPN gateway\",\n  \"category\": \"Unauthorized Access\",\n  \"severity\": \"Medium\",\n  \"affected_asset\": \"VPN-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "POST /incidents as the administrator: repeated failed logins on VPN-01 (Unauthorized Access). Expected: 201 Created, status Open."
+          },
+          "response": []
+        },
+        {
+          "name": "Create High severity incident (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Malware detected on workstation\",\n  \"description\": \"Antivirus flagged a trojan on a finance workstation\",\n  \"category\": \"Malware Infection\",\n  \"severity\": \"High\",\n  \"affected_asset\": \"WS-102\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "POST /incidents as the administrator: trojan detected on the finance workstation WS-102 (Malware Infection). Expected: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Critical severity incident (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Customer data exposed\",\n  \"description\": \"Database backup found publicly accessible\",\n  \"category\": \"Data Leakage\",\n  \"severity\": \"Critical\",\n  \"affected_asset\": \"DB-PROD-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "POST /incidents as the administrator: customer database backup publicly accessible on DB-PROD-01 (Data Leakage). Expected: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - invalid severity (expect 400) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bad\",\n  \"description\": \"Bad\",\n  \"category\": \"Phishing Attack\",\n  \"severity\": \"Severe\",\n  \"affected_asset\": \"WS-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "Validation test: severity 'Severe' is not one of Low, Medium, High, Critical. Expected: 400 'Invalid severity. Allowed: Low, Medium, High, Critical'."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - missing fields (expect 400) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Only title\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "Validation test: only a title is sent. Expected: 400 with the list of missing fields (description, category, severity, affected_asset)."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - analyst denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Denied\",\n  \"description\": \"Denied\",\n  \"category\": \"Other\",\n  \"severity\": \"Low\",\n  \"affected_asset\": \"X\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "Authorization test: a Security Analyst cannot report incidents. Expected: 403 'User does not have permission to perform this operation'; the attempt is logged as UNAUTHORIZED_ACCESS."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - no token (expect 401) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"No token test\",\n  \"description\": \"Request sent without a token\",\n  \"category\": \"Phishing Attack\",\n  \"severity\": \"Low\",\n  \"affected_asset\": \"WS-014\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "Authentication test: the request is sent with No Auth (no Authorization header). Expected: 401 'Missing or invalid token'."
+          },
+          "response": []
+        },
+        {
+          "name": "Create - SQL injection stored as text (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"'; DROP TABLE incidents; --\",\n  \"description\": \"SQL injection test\",\n  \"category\": \"Phishing Attack\",\n  \"severity\": \"Low\",\n  \"affected_asset\": \"WS-014\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "Security test: the title contains the SQL injection string '; DROP TABLE incidents; --. Because all queries are parameterized, it is stored as plain text and the table is not affected. Expected: 201 Created with the string saved as the title."
+          },
+          "response": []
         }
-      ]
+      ],
+      "description": "POST /incidents – creates four incidents with Low, Medium, High and Critical severity, then tests invalid input, a refused role, a missing token and an SQL injection attempt."
+    },
+    {
+      "name": "2 Retrieve all incidents",
+      "item": [
+        {
+          "name": "GET /incidents - Admin (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "GET /incidents as the administrator. Expected: 200 OK with count and the incidents array (incident information, status and assigned analyst)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /incidents - Auditor (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditorToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "GET /incidents as the Auditor (read-only access). Expected: 200 OK with all incidents."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /incidents - Employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "Authorization test: a Regular User cannot list all incidents. Expected: 403."
+          },
+          "response": []
+        }
+      ],
+      "description": "GET /incidents – allowed for the administrator and the auditor, refused for regular users."
     },
     {
       "name": "3 Retrieve specific incident",
@@ -839,6 +1135,16 @@
         {
           "name": "GET /incidents/{id} - Existing (Yasmina Mansour)",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -851,6 +1157,13 @@
                 "{{incidentId}}"
               ]
             },
+            "description": "GET /incidents/{{incidentId}} as the administrator. Expected: 200 OK with the full incident and its notes array."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /incidents/99999 - Invalid (expect 404) (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -860,12 +1173,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "GET /incidents/99999 - Invalid (expect 404) (Yasmina Mansour)",
-          "request": {
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -878,21 +1186,23 @@
                 "99999"
               ]
             },
+            "description": "Retrieves an incident id that does not exist. Expected: 404 'Incident not found'."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /incidents/{id} - Employee allowed (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{userToken}}",
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "GET /incidents/{id} - Employee allowed (Yasmina Mansour)",
-          "request": {
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -905,19 +1215,12 @@
                 "{{incidentId}}"
               ]
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{userToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
+            "description": "GET /incidents/{{incidentId}} as the Regular User who reported it. Expected: 200 OK."
+          },
+          "response": []
         }
-      ]
+      ],
+      "description": "GET /incidents/{id} – existing incident, unknown id, and access by the reporting employee."
     },
     {
       "name": "4 Assign incident",
@@ -925,33 +1228,6 @@
         {
           "name": "Assign - Analyst denied (expect 403) (Yasmina Mansour)",
           "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/assign",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents",
-                "{{incidentId}}",
-                "assign"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"analyst_id\": {{analystId}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -961,12 +1237,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "Assign - user is not an analyst (expect 400) (Yasmina Mansour)",
-          "request": {
+            },
             "method": "PUT",
             "header": [
               {
@@ -974,6 +1245,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analyst_id\": {{analystId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/assign",
               "host": [
@@ -985,15 +1265,13 @@
                 "assign"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"analyst_id\": {{employeeId}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "Authorization test: only an administrator can assign incidents; the analyst is refused. Expected: 403, logged as UNAUTHORIZED_ACCESS."
+          },
+          "response": []
+        },
+        {
+          "name": "Assign - user is not an analyst (expect 400) (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1003,12 +1281,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "Assign - incident not found (expect 404) (Yasmina Mansour)",
-          "request": {
+            },
             "method": "PUT",
             "header": [
               {
@@ -1016,6 +1289,59 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analyst_id\": {{employeeId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/assign",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents",
+                "{{incidentId}}",
+                "assign"
+              ]
+            },
+            "description": "Validation test: assigns the incident to {{employeeId}}, a Regular User. Expected: 400 'The assigned user must have the Security Analyst role'."
+          },
+          "response": []
+        },
+        {
+          "name": "Assign - incident not found (expect 404) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analyst_id\": {{analystId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{incidentsUrl}}/incidents/99999/assign",
               "host": [
@@ -1027,15 +1353,13 @@
                 "assign"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"analyst_id\": {{analystId}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "Assigns incident 99999, which does not exist. Expected: 404 'Incident not found'."
+          },
+          "response": []
+        },
+        {
+          "name": "Assign - Admin assigns to analyst (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1045,12 +1369,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "Assign - Admin assigns to analyst (Yasmina Mansour)",
-          "request": {
+            },
             "method": "PUT",
             "header": [
               {
@@ -1058,6 +1377,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analyst_id\": {{analystId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/assign",
               "host": [
@@ -1069,15 +1397,13 @@
                 "assign"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"analyst_id\": {{analystId}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "PUT /incidents/{{incidentId}}/assign with {\"analyst_id\": {{analystId}}} as the administrator. The service checks the user with the Users service. Expected: 200 'Incident assigned'; an INCIDENT_ASSIGNED audit event is created."
+          },
+          "response": []
+        },
+        {
+          "name": "GET incident - confirm assignment (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1087,12 +1413,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "GET incident - confirm assignment (Yasmina Mansour)",
-          "request": {
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1105,6 +1426,13 @@
                 "{{incidentId}}"
               ]
             },
+            "description": "GET /incidents/{{incidentId}} to confirm that assigned_analyst_id and assigned_analyst were saved. Expected: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Check audit log for assignment (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1114,10 +1442,31 @@
                   "type": "string"
                 }
               ]
-            }
-          }
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{auditUrl}}/logs/search?service=Incidents",
+              "host": [
+                "{{auditUrl}}"
+              ],
+              "path": [
+                "logs",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "service",
+                  "value": "Incidents"
+                }
+              ]
+            },
+            "description": "Audit Service (GET /logs/search?service=Incidents) as the administrator: shows the INCIDENT_ASSIGNED event and the UNAUTHORIZED_ACCESS event of the refused assignment. Expected: 200 OK."
+          },
+          "response": []
         }
-      ]
+      ],
+      "description": "PUT /incidents/{id}/assign – refused analyst, invalid assignee, unknown incident, successful assignment, confirmation and audit log check."
     },
     {
       "name": "5 Update status (lifecycle)",
@@ -1125,33 +1474,6 @@
         {
           "name": "Invalid skip Open -> Resolved (expect 400) (Yasmina Mansour)",
           "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents",
-                "{{incidentId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"Resolved\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1161,12 +1483,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "Open -> Under Investigation (Yasmina Mansour)",
-          "request": {
+            },
             "method": "PUT",
             "header": [
               {
@@ -1174,6 +1491,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Resolved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
               "host": [
@@ -1185,6 +1511,30 @@
                 "status"
               ]
             },
+            "description": "Lifecycle test: Open cannot jump to Resolved. Expected: 400 'Invalid transition: Open -> Resolved. Next allowed status is Under Investigation'."
+          },
+          "response": []
+        },
+        {
+          "name": "Open -> Under Investigation (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"Under Investigation\"\n}",
@@ -1194,28 +1544,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Under Investigation -> Mitigated (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
               "host": [
@@ -1227,6 +1555,30 @@
                 "status"
               ]
             },
+            "description": "PUT /incidents/{{incidentId}}/status as the analyst: first step of the lifecycle. Expected: 200 'Status updated'."
+          },
+          "response": []
+        },
+        {
+          "name": "Under Investigation -> Mitigated (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"Mitigated\"\n}",
@@ -1236,28 +1588,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mitigated -> Resolved (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
               "host": [
@@ -1269,6 +1599,30 @@
                 "status"
               ]
             },
+            "description": "Second lifecycle step, as the analyst. Expected: 200 'Status updated'."
+          },
+          "response": []
+        },
+        {
+          "name": "Mitigated -> Resolved (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"Resolved\"\n}",
@@ -1278,28 +1632,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Resolved -> Closed (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
               "host": [
@@ -1311,6 +1643,30 @@
                 "status"
               ]
             },
+            "description": "Third lifecycle step, as the analyst; resolved_at is recorded. Expected: 200 'Status updated'."
+          },
+          "response": []
+        },
+        {
+          "name": "Resolved -> Closed (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"Closed\"\n}",
@@ -1320,28 +1676,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Closed -> Open (expect 400) (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
               "host": [
@@ -1353,6 +1687,30 @@
                 "status"
               ]
             },
+            "description": "Final lifecycle step, as the analyst. Expected: 200 'Status updated'."
+          },
+          "response": []
+        },
+        {
+          "name": "Closed -> Open (expect 400) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"Open\"\n}",
@@ -1362,28 +1720,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Employee denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
               "host": [
@@ -1395,15 +1731,13 @@
                 "status"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"Closed\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "Lifecycle test: a Closed incident cannot change any more. Expected: 400 'Incident is Closed and cannot change further'."
+          },
+          "response": []
+        },
+        {
+          "name": "Employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1413,10 +1747,40 @@
                   "type": "string"
                 }
               ]
-            }
-          }
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/status",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents",
+                "{{incidentId}}",
+                "status"
+              ]
+            },
+            "description": "Authorization test: a Regular User cannot change an incident's status. Expected: 403."
+          },
+          "response": []
         }
-      ]
+      ],
+      "description": "PUT /incidents/{id}/status – enforces Open → Under Investigation → Mitigated → Resolved → Closed; skipped steps and changes after closing are rejected."
     },
     {
       "name": "6 Investigation notes",
@@ -1424,6 +1788,16 @@
         {
           "name": "Analyst adds note (Yasmina Mansour)",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [
               {
@@ -1431,17 +1805,6 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/notes",
-              "host": [
-                "{{incidentsUrl}}"
-              ],
-              "path": [
-                "incidents",
-                "{{incidentId}}",
-                "notes"
-              ]
-            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"content\": \"Analysed email headers; sender domain is spoofed.\"\n}",
@@ -1451,28 +1814,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Admin adds note (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/notes",
               "host": [
@@ -1484,15 +1825,13 @@
                 "notes"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"content\": \"Evidence collected and attached to the case.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "POST /incidents/{{incidentId}}/notes as the analyst. The author (analyst_id, analyst_username) is taken from the token. Expected: 201 'Note added'."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin adds note (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1502,12 +1841,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "Empty note (expect 400) (Yasmina Mansour)",
-          "request": {
+            },
             "method": "POST",
             "header": [
               {
@@ -1515,6 +1849,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Evidence collected and attached to the case.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/notes",
               "host": [
@@ -1526,15 +1869,13 @@
                 "notes"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"content\": \"\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "POST /incidents/{{incidentId}}/notes as the administrator. Expected: 201 'Note added'."
+          },
+          "response": []
+        },
+        {
+          "name": "Empty note (expect 400) (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1544,12 +1885,7 @@
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "Note on missing incident (expect 404) (Yasmina Mansour)",
-          "request": {
+            },
             "method": "POST",
             "header": [
               {
@@ -1557,6 +1893,59 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/notes",
+              "host": [
+                "{{incidentsUrl}}"
+              ],
+              "path": [
+                "incidents",
+                "{{incidentId}}",
+                "notes"
+              ]
+            },
+            "description": "Validation test: the note content is empty. Expected: 400 'Note content is required'."
+          },
+          "response": []
+        },
+        {
+          "name": "Note on missing incident (expect 404) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{incidentsUrl}}/incidents/99999/notes",
               "host": [
@@ -1568,6 +1957,30 @@
                 "notes"
               ]
             },
+            "description": "Adds a note to incident 99999, which does not exist. Expected: 404 'Incident not found'."
+          },
+          "response": []
+        },
+        {
+          "name": "Employee denied (expect 403) (Yasmina Mansour)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"content\": \"x\"\n}",
@@ -1577,28 +1990,6 @@
                 }
               }
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{analystToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Employee denied (expect 403) (Yasmina Mansour)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "url": {
               "raw": "{{incidentsUrl}}/incidents/{{incidentId}}/notes",
               "host": [
@@ -1610,30 +2001,23 @@
                 "notes"
               ]
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"content\": \"x\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "Authorization test: a Regular User cannot add investigation notes. Expected: 403."
+          },
+          "response": []
+        },
+        {
+          "name": "GET incident - notes included (Yasmina Mansour)",
+          "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{userToken}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "GET incident - notes included (Yasmina Mansour)",
-          "request": {
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1646,19 +2030,62 @@
                 "{{incidentId}}"
               ]
             },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
+            "description": "GET /incidents/{{incidentId}} to show that both notes are returned in the incident's notes array. Expected: 200 OK."
+          },
+          "response": []
         }
-      ]
+      ],
+      "description": "POST /incidents/{id}/notes – notes by the analyst and the administrator, validation errors, refused employee, and the incident returned with its notes."
+    }
+  ],
+  "variable": [
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "assetsUrl",
+      "value": "http://localhost:5002"
+    },
+    {
+      "key": "auditUrl",
+      "value": "http://localhost:5003"
+    },
+    {
+      "key": "incidentsUrl",
+      "value": "http://localhost:5004"
+    },
+    {
+      "key": "token",
+      "secret": true
+    },
+    {
+      "key": "analystToken",
+      "secret": true
+    },
+    {
+      "key": "auditorToken",
+      "secret": true
+    },
+    {
+      "key": "userToken",
+      "secret": true
+    },
+    {
+      "key": "incidentId",
+      "value": ""
+    },
+    {
+      "key": "analystId",
+      "value": ""
+    },
+    {
+      "key": "employeeId",
+      "value": ""
+    },
+    {
+      "key": "adminId",
+      "value": ""
     }
   ]
 }
