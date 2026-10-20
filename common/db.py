@@ -34,11 +34,13 @@ ASSETS_SQL = """
         operating_system TEXT,
         department TEXT NOT NULL,
         owner TEXT NOT NULL,
+        owner_id INTEGER,
         location TEXT,
         criticality TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'Active',
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE SET NULL
     )
 """
 
@@ -61,5 +63,11 @@ def init_base_tables():
     conn.execute("PRAGMA journal_mode = WAL")  # allows several services at once
     conn.execute(USERS_SQL)
     conn.execute(ASSETS_SQL)
+    # Add the owner_id foreign key to an assets table created before this
+    # change, without deleting the existing records.
+    columns = [r["name"] for r in conn.execute("PRAGMA table_info(assets)")]
+    if "owner_id" not in columns:
+        conn.execute("ALTER TABLE assets ADD COLUMN owner_id INTEGER "
+                     "REFERENCES users(id) ON DELETE SET NULL")
     conn.commit()
     conn.close()

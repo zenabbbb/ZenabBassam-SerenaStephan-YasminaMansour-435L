@@ -10,8 +10,8 @@ ASSET_TYPES = ["Server", "Workstation", "Database", "Application",
                "Network Device", "Cloud Resource"]
 CRITICALITY = ["Low", "Medium", "High", "Critical"]
 STATUSES = ["Active", "Inactive", "Under Maintenance"]
-UPDATABLE = {"name", "owner", "department", "criticality", "status",
-             "location"}
+UPDATABLE = {"name", "owner", "owner_id", "department", "criticality",
+             "status", "location"}
 
 
 def valid_ip(value):
@@ -37,15 +37,15 @@ class AssetModel:
     @staticmethod
     def create(name, asset_type, ip_address, department, owner,
                criticality, status="Active", operating_system=None,
-               location=None):
+               location=None, owner_id=None):
         """Insert an asset and return its id."""
         conn = get_connection()
         cur = conn.execute(
             "INSERT INTO assets (name, asset_type, ip_address, "
-            "operating_system, department, owner, location, criticality, "
-            "status) VALUES (?,?,?,?,?,?,?,?,?)",
+            "operating_system, department, owner, owner_id, location, "
+            "criticality, status) VALUES (?,?,?,?,?,?,?,?,?,?)",
             (name, asset_type, ip_address, operating_system, department,
-             owner, location, criticality, status))
+             owner, owner_id, location, criticality, status))
         conn.commit()
         new_id = cur.lastrowid
         conn.close()
