@@ -45,10 +45,12 @@ def create_incident():
         return error(f"Invalid category. Allowed: {', '.join(CATEGORIES)}", 400)
 
     reporter = str(data.get("reporter") or g.user["username"]).strip()
+    affected_asset = str(data["affected_asset"]).strip()
     incident = IncidentModel.create(data["title"].strip(),
                                     data["description"].strip(), category,
-                                    severity, reporter,
-                                    str(data["affected_asset"]).strip())
+                                    severity, reporter, affected_asset,
+                                    reporter_id=g.user["user_id"],
+                                    asset_id=IncidentModel.find_asset_id(affected_asset))
     audit("INCIDENT_CREATED",
           f"Incident {incident['id']} '{incident['title']}' created "
           f"(severity {severity})",
