@@ -1,0 +1,1222 @@
+{
+  "info": {
+    "_postman_id": "f0d0abc9-f5cd-440a-821a-881c52f429a1",
+    "name": "Assets Tests - Zenab Bassam Copy 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51794198",
+    "_collection_link": "https://go.postman.co/collection/51794198-f0d0abc9-f5cd-440a-821a-881c52f429a1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "0 Setup",
+      "item": [
+        {
+          "name": "Admin login (saves token) (Zenab Bassam)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('token', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zenab\",\n  \"password\": \"Admin1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register analyst (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Test Analyst\",\n  \"username\": \"analyst1\",\n  \"email\": \"analyst1@test.com\",\n  \"password\": \"Analyst123\",\n  \"department\": \"SOC\",\n  \"role\": \"Security Analyst\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register auditor (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Test Auditor\",\n  \"username\": \"auditor1\",\n  \"email\": \"auditor1@test.com\",\n  \"password\": \"Auditor123\",\n  \"department\": \"Compliance\",\n  \"role\": \"Auditor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register employee (Zenab Bassam)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Test Employee\",\n  \"username\": \"employee1\",\n  \"email\": \"emp1@test.com\",\n  \"password\": \"Employee123\",\n  \"department\": \"HR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/register",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Analyst login (saves analystToken) (Zenab Bassam)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('analystToken', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst1\",\n  \"password\": \"Analyst123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Auditor login (saves auditorToken) (Zenab Bassam)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('auditorToken', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"auditor1\",\n  \"password\": \"Auditor123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Employee login (saves userToken) (Zenab Bassam)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('userToken', j.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"employee1\",\n  \"password\": \"Employee123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{usersUrl}}/users/login",
+              "host": [
+                "{{usersUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1 Create assets",
+      "item": [
+        {
+          "name": "POST /assets - Create Main DB Server (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Main DB Server\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"192.168.1.10\",\n  \"operating_system\": \"Ubuntu 22.04\",\n  \"department\": \"IT\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"Critical\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Create HR Workstation (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"HR Workstation\",\n  \"asset_type\": \"Workstation\",\n  \"ip_address\": \"192.168.1.25\",\n  \"operating_system\": \"Windows 11\",\n  \"department\": \"HR\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Create Core Firewall (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Core Firewall\",\n  \"asset_type\": \"Network Device\",\n  \"ip_address\": \"10.0.0.1\",\n  \"operating_system\": \"FortiOS\",\n  \"department\": \"IT\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Create Finance Web App (data for search) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Finance Web App\",\n  \"asset_type\": \"Application\",\n  \"ip_address\": \"10.0.0.20\",\n  \"operating_system\": \"Linux\",\n  \"department\": \"Finance\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"Medium\",\n  \"status\": \"Under Maintenance\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Create Cloud Storage (data for search + delete test) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cloud Storage\",\n  \"asset_type\": \"Cloud Resource\",\n  \"ip_address\": \"172.16.0.5\",\n  \"operating_system\": \"N/A\",\n  \"department\": \"Operations\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Invalid IP (expect 400) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bad IP\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"999.1.1.1\",\n  \"operating_system\": \"Linux\",\n  \"department\": \"IT\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Invalid asset type (expect 400) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bad Type\",\n  \"asset_type\": \"Toaster\",\n  \"ip_address\": \"10.1.1.1\",\n  \"operating_system\": \"Linux\",\n  \"department\": \"IT\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Unknown owner_id (expect 404) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Unknown Owner\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"10.1.1.9\",\n  \"operating_system\": \"Linux\",\n  \"department\": \"IT\",\n  \"owner_id\": 999,\n  \"location\": \"HQ\",\n  \"criticality\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(new) owner_id does not exist in users, so the service returns 404 \"Owner user not found\"."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /assets - Regular user denied (expect 403) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Denied\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"10.1.1.5\",\n  \"operating_system\": \"Linux\",\n  \"department\": \"IT\",\n  \"owner_id\": 1,\n  \"location\": \"HQ\",\n  \"criticality\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 1 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets – No Token – Demonstrates authentication is required (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            },
+            "description": "(edit) Was a POST sending the employee token. Now a GET with no Authorization header, so the service returns 401."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2 Retrieve assets",
+      "item": [
+        {
+          "name": "GET /assets - Admin retrieves all (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/1 - Existing asset (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/1",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/999 - Invalid ID (expect 404) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/999",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/1 - Analyst allowed (correct permission example) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analystToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/1",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3 Search assets",
+      "item": [
+        {
+          "name": "GET /assets/search - By name (server) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/search?name=server",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "server"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/search - By type (Server) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/search?type=Server",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "Server"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/search - By IP (192.168) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/search?ip=192.168",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "ip",
+                  "value": "192.168"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/search - By department (IT) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/search?department=IT",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "department",
+                  "value": "IT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/search - By criticality (High) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/search?criticality=High",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "criticality",
+                  "value": "High"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4 Update asset",
+      "item": [
+        {
+          "name": "BEFORE - GET /assets/1 (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/1",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /assets/1 - Update name, owner, department, criticality, status (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Main DB Server (Updated)\",\n  \"owner_id\": 3,\n  \"department\": \"Security\",\n  \"criticality\": \"High\",\n  \"status\": \"Under Maintenance\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{assetsUrl}}/assets/1",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "1"
+              ]
+            },
+            "description": "(edit) \"owner\" replaced by \"owner_id\": 3 (id of an existing user, foreign key to users)."
+          },
+          "response": []
+        },
+        {
+          "name": "AFTER - GET /assets/1 (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/1",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5 Delete asset",
+      "item": [
+        {
+          "name": "DELETE /assets/5 - Regular user denied (expect 403) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/5",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /assets/5 - Admin deletes asset (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/5",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /assets/5 - Confirm deleted (expect 404) (Zenab Bassam)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{assetsUrl}}/assets/5",
+              "host": [
+                "{{assetsUrl}}"
+              ],
+              "path": [
+                "assets",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "assetsUrl",
+      "value": "http://localhost:5002"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "analystToken",
+      "value": ""
+    },
+    {
+      "key": "auditorToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    }
+  ]
+}
