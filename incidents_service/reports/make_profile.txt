@@ -1,0 +1,302 @@
+cd .. && python -m incidents_service.profiling.workload timing before
+Yasmina Mansour | Incidents service | timing profiling | before
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+{
+  "POST /incidents": {
+    "mean_ms": 28.37,
+    "median_ms": 21.98
+  },
+  "GET /incidents": {
+    "mean_ms": 29.76,
+    "median_ms": 27.37
+  },
+  "GET /incidents/{id}": {
+    "mean_ms": 5.58,
+    "median_ms": 5.05
+  },
+  "add note": {
+    "mean_ms": 58.19,
+    "median_ms": 28.35
+  },
+  "forbidden request (403)": {
+    "mean_ms": 21.51,
+    "median_ms": 10.6
+  }
+}
+cd .. && python -m incidents_service.profiling.workload timing after
+Yasmina Mansour | Incidents service | timing profiling | after
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+{
+  "POST /incidents": {
+    "mean_ms": 29.81,
+    "median_ms": 10.6
+  },
+  "GET /incidents": {
+    "mean_ms": 8.98,
+    "median_ms": 8.62
+  },
+  "GET /incidents/{id}": {
+    "mean_ms": 3.76,
+    "median_ms": 3.13
+  },
+  "add note": {
+    "mean_ms": 11.13,
+    "median_ms": 7.73
+  },
+  "forbidden request (403)": {
+    "mean_ms": 0.47,
+    "median_ms": 0.44
+  }
+}
+cd .. && python -m incidents_service.profiling.workload cpu before
+Yasmina Mansour | Incidents service | cpu profiling | before
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+=== Top 15 by cumulative time ===
+         1038731 function calls (1032284 primitive calls) in 7.318 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1035 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  251/250    0.002    0.000   10.883    0.044 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  251/250    0.002    0.000   10.858    0.043 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  251/250    0.003    0.000   10.831    0.043 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  251/250    0.002    0.000   10.791    0.043 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  401/250    0.004    0.000   10.782    0.043 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  401/250    0.003    0.000   10.750    0.043 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  401/250    0.002    0.000   10.718    0.043 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  401/250    0.002    0.000   10.623    0.042 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  251/250    0.041    0.000   10.492    0.042 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+      150    0.001    0.000    8.262    0.055 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+       50    0.000    0.000    6.962    0.139 C:\435L\yasmina\project\incidents_service\profiling\workload.py:110(<lambda>)
+       50    0.013    0.000    6.141    0.123 C:\435L\yasmina\project\incidents_service\app.py:61(get_incidents)
+      550    0.002    0.000    3.659    0.007 C:\435L\yasmina\project\common\db.py:48(get_connection)
+      550    0.268    0.000    3.600    0.007 {built-in method _sqlite3.connect}
+  151/150    0.003    0.000    3.445    0.023 C:\435L\yasmina\project\common\auth.py:50(log_event)
+
+
+=== Top 15 by own time ===
+         1038731 function calls (1032284 primitive calls) in 7.318 seconds
+
+   Ordered by: internal time
+   List reduced from 1035 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      250    2.794    0.011    2.794    0.011 {method 'commit' of 'sqlite3.Connection' objects}
+      150    0.766    0.005    0.766    0.005 {method 'connect' of '_socket.socket' objects}
+      550    0.728    0.001    0.728    0.001 {method 'close' of 'sqlite3.Connection' objects}
+     1150    0.464    0.000    0.981    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      100    0.460    0.005    0.460    0.005 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      650    0.447    0.001    0.447    0.001 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+      550    0.268    0.000    3.600    0.007 {built-in method _sqlite3.connect}
+       50    0.259    0.005    2.073    0.041 C:\435L\yasmina\project\incidents_service\models.py:61(get_all)
+  301/151    0.064    0.000    0.058    0.000 {built-in method select.select}
+      300    0.048    0.000    0.070    0.000 {method 'read' of '_io.BufferedReader' objects}
+  251/250    0.041    0.000   10.492    0.042 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+  645/523    0.037    0.000    0.036    0.000 {method 'recv_into' of '_socket.socket' objects}
+      400    0.035    0.000    0.527    0.001 C:\435L\venv\Lib\site-packages\flask\json\provider.py:189(response)
+18750/17950    0.029    0.000    0.033    0.000 {method 'encode' of 'str' objects}
+      600    0.028    0.000    0.028    0.000 {method 'sendall' of '_socket.socket' objects}
+
+
+
+cd .. && python -m incidents_service.profiling.workload cpu after
+Yasmina Mansour | Incidents service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+=== Top 15 by cumulative time ===
+         1048656 function calls (1036257 primitive calls) in 5.117 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1045 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  401/400    0.003    0.000    5.954    0.015 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  401/400    0.003    0.000    5.922    0.015 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+      400    0.002    0.000    5.873    0.015 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+      400    0.002    0.000    5.825    0.015 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  251/250    0.002    0.000    5.062    0.020 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  251/250    0.002    0.000    5.032    0.020 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  251/250    0.003    0.000    4.988    0.020 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  251/250    0.002    0.000    4.137    0.017 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+      250    0.009    0.000    4.034    0.016 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+  101/100    0.001    0.000    3.526    0.035 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1168(post)
+    51/50    0.000    0.000    3.008    0.060 C:\435L\yasmina\project\incidents_service\profiling\workload.py:108(<lambda>)
+  252/250    0.006    0.000    2.842    0.011 C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py:53(flush)
+  151/150    0.002    0.000    2.834    0.019 C:\435L\yasmina\project\common\auth.py:50(log_event)
+  151/150    0.001    0.000    2.821    0.019 C:\435L\venv\Lib\site-packages\requests\api.py:117(post)
+  151/150    0.002    0.000    2.820    0.019 C:\435L\venv\Lib\site-packages\requests\api.py:24(request)
+
+
+=== Top 15 by own time ===
+         1048656 function calls (1036257 primitive calls) in 5.117 seconds
+
+   Ordered by: internal time
+   List reduced from 1045 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      250    1.584    0.006    1.584    0.006 {method 'commit' of 'sqlite3.Connection' objects}
+      150    0.744    0.005    0.744    0.005 {method 'connect' of '_socket.socket' objects}
+      550    0.661    0.001    0.661    0.001 {method 'close' of 'sqlite3.Connection' objects}
+     1150    0.633    0.001    0.807    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      550    0.270    0.000    2.340    0.004 {built-in method _sqlite3.connect}
+  300/150    0.194    0.001    0.188    0.001 {built-in method select.select}
+      299    0.047    0.000    0.061    0.000 {method 'read' of '_io.BufferedReader' objects}
+      300    0.035    0.000    0.035    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+18750/17950    0.030    0.000    0.033    0.000 {method 'encode' of 'str' objects}
+  658/540    0.030    0.000    0.028    0.000 {method 'recv_into' of '_socket.socket' objects}
+      600    0.028    0.000    0.028    0.000 {method 'sendall' of '_socket.socket' objects}
+       50    0.024    0.000    1.235    0.025 C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py:104(optimized_get_incidents)
+86548/85948    0.014    0.000    0.024    0.000 {built-in method builtins.isinstance}
+      250    0.009    0.000    4.034    0.016 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+     1200    0.008    0.000    0.024    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:326(_decode_base64url_segment)
+
+
+
+cd .. && python -m incidents_service.profiling.workload line before
+Yasmina Mansour | Incidents service | line profiling | before
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.137716 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.find_asset_id at line 28
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    28                                               @staticmethod
+    29                                               def find_asset_id(affected_asset):
+    30                                                   """Return the id of the asset matching this name or id, or None."""
+    31        50         52.3      1.0     38.0          conn = get_connection()
+    32       150         64.1      0.4     46.6          row = conn.execute("SELECT id FROM assets WHERE name = ? "
+    33                                                                      "OR CAST(id AS TEXT) = ?",
+    34       100          0.3      0.0      0.2                             (affected_asset, affected_asset)).fetchone()
+    35        50         20.8      0.4     15.1          conn.close()
+    36        50          0.2      0.0      0.1          return row["id"] if row else None
+
+Total time: 0.842671 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.get_all at line 61
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    61                                               @staticmethod
+    62                                               def get_all():
+    63        50         49.3      1.0      5.9          conn = get_connection()
+    64        50        497.3      9.9     59.0          rows = conn.execute("SELECT * FROM incidents ORDER BY id").fetchall()
+    65        50         38.8      0.8      4.6          conn.close()
+    66        50        257.2      5.1     30.5          return [dict(r) for r in rows]
+
+Total time: 0.135525 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.get_notes at line 111
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   111                                               @staticmethod
+   112                                               def get_notes(incident_id):
+   113        50         11.2      0.2      8.2          conn = get_connection()
+   114       150         51.5      0.3     38.0          rows = conn.execute("SELECT * FROM investigation_notes "
+   115                                                                       "WHERE incident_id = ? ORDER BY id",
+   116       100         44.1      0.4     32.5                              (incident_id,)).fetchall()
+   117        50         27.6      0.6     20.4          conn.close()
+   118        50          1.2      0.0      0.9          return [dict(r) for r in rows]
+
+
+cd .. && python -m incidents_service.profiling.workload line after
+Yasmina Mansour | Incidents service | line profiling | after
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.11382 s
+File: C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py
+Function: find_asset_id_indexed at line 79
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    79                                           def find_asset_id_indexed(affected_asset):
+    80                                               """Same result as Sprint I (lowest matching id) using two indexes."""
+    81        50         53.8      1.1     47.2      conn = common.db.get_connection()
+    82        50          0.0      0.0      0.0      try:
+    83       150         39.4      0.3     34.6          return conn.execute(
+    84        50          0.0      0.0      0.0              "SELECT MIN(id) FROM (SELECT id FROM assets WHERE name = ? "
+    85                                                       "UNION ALL SELECT id FROM assets WHERE id = ?)",
+    86       100          0.4      0.0      0.4              (affected_asset, asset_id_value(affected_asset))).fetchone()[0]
+    87                                               finally:
+    88        50         20.2      0.4     17.7          conn.close()
+
+Total time: 0.344728 s
+File: C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py
+Function: list_incidents_json at line 91
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    91                                           def list_incidents_json():
+    92                                               """Return (count, JSON array text) built by SQLite, ordered by id."""
+    93        50          0.3      0.0      0.1      pairs = ", ".join(f"'{c}', {c}" for c in COLUMNS)
+    94        50         49.1      1.0     14.2      conn = common.db.get_connection()
+    95        50          0.0      0.0      0.0      try:
+    96       150        235.2      1.6     68.2          row = conn.execute(
+    97        50          0.0      0.0      0.0              f"SELECT COUNT(*), json_group_array(json_object({pairs})) "
+    98        50         33.2      0.7      9.6              "FROM (SELECT * FROM incidents ORDER BY id)").fetchone()
+    99        50          0.1      0.0      0.0          return row[0], row[1]
+   100                                               finally:
+   101        50         26.8      0.5      7.8          conn.close()
+
+Total time: 0.066879 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.get_notes at line 111
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   111                                               @staticmethod
+   112                                               def get_notes(incident_id):
+   113        50          9.6      0.2     14.4          conn = get_connection()
+   114       150         32.5      0.2     48.6          rows = conn.execute("SELECT * FROM investigation_notes "
+   115                                                                       "WHERE incident_id = ? ORDER BY id",
+   116       100          4.4      0.0      6.6                              (incident_id,)).fetchall()
+   117        50         19.4      0.4     29.0          conn.close()
+   118        50          1.0      0.0      1.5          return [dict(r) for r in rows]
+
+
+cd .. && python -m incidents_service.profiling.workload memory before
+Yasmina Mansour | Incidents service | memory profiling | before
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 62.2,
+    "peak": 72.2
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "POST /incidents": 10078.1,
+    "GET /incidents": 8197.0,
+    "GET /incidents/{id}": 67.4,
+    "add note": 10081.7,
+    "forbidden request (403)": 10071.6,
+    "building the data for 5000 incidents": 5767.2
+  }
+}
+cd .. && python -m incidents_service.profiling.workload memory after
+Yasmina Mansour | Incidents service | memory profiling | after
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 58.7,
+    "peak": 64.8
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "POST /incidents": 73.6,
+    "GET /incidents": 4774.5,
+    "GET /incidents/{id}": 67.4,
+    "add note": 76.1,
+    "forbidden request (403)": 10.5,
+    "building the data for 5000 incidents": 1592.6
+  }
+}

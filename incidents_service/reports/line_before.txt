@@ -1,0 +1,49 @@
+Yasmina Mansour | Incidents service | line profiling | before
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.139614 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.find_asset_id at line 28
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    28                                               @staticmethod
+    29                                               def find_asset_id(affected_asset):
+    30                                                   """Return the id of the asset matching this name or id, or None."""
+    31        50         52.6      1.1     37.7          conn = get_connection()
+    32       150         65.5      0.4     46.9          row = conn.execute("SELECT id FROM assets WHERE name = ? "
+    33                                                                      "OR CAST(id AS TEXT) = ?",
+    34       100          0.5      0.0      0.3                             (affected_asset, affected_asset)).fetchone()
+    35        50         20.8      0.4     14.9          conn.close()
+    36        50          0.1      0.0      0.1          return row["id"] if row else None
+
+Total time: 0.806177 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.get_all at line 61
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    61                                               @staticmethod
+    62                                               def get_all():
+    63        50         50.6      1.0      6.3          conn = get_connection()
+    64        50        495.8      9.9     61.5          rows = conn.execute("SELECT * FROM incidents ORDER BY id").fetchall()
+    65        50         30.8      0.6      3.8          conn.close()
+    66        50        229.0      4.6     28.4          return [dict(r) for r in rows]
+
+Total time: 0.11488 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.get_notes at line 111
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   111                                               @staticmethod
+   112                                               def get_notes(incident_id):
+   113        50          8.7      0.2      7.6          conn = get_connection()
+   114       150         43.5      0.3     37.9          rows = conn.execute("SELECT * FROM investigation_notes "
+   115                                                                       "WHERE incident_id = ? ORDER BY id",
+   116       100         40.5      0.4     35.3                              (incident_id,)).fetchall()
+   117        50         21.2      0.4     18.4          conn.close()
+   118        50          1.0      0.0      0.9          return [dict(r) for r in rows]
+

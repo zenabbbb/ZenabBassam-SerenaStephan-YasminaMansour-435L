@@ -1,0 +1,17 @@
+Yasmina Mansour | Incidents service | memory profiling | after
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 56.8,
+    "peak": 65.5
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "POST /incidents": 75.8,
+    "GET /incidents": 4775.2,
+    "GET /incidents/{id}": 67.4,
+    "add note": 76.1,
+    "forbidden request (403)": 10.5,
+    "building the data for 5000 incidents": 1592.6
+  }
+}

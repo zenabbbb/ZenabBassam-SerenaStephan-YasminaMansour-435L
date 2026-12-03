@@ -1,0 +1,51 @@
+Yasmina Mansour | Incidents service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+=== Top 15 by cumulative time ===
+         1048396 function calls (1036125 primitive calls) in 5.034 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1048 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  401/400    0.004    0.000    5.351    0.013 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  401/400    0.004    0.000    5.308    0.013 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+      400    0.002    0.000    5.245    0.013 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+      400    0.003    0.000    5.197    0.013 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  251/250    0.002    0.000    5.036    0.020 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  251/250    0.002    0.000    5.005    0.020 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  251/250    0.003    0.000    4.958    0.020 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  251/250    0.002    0.000    3.828    0.015 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+      250    0.009    0.000    3.715    0.015 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+  101/100    0.000    0.000    3.367    0.034 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1168(post)
+  252/250    0.007    0.000    2.968    0.012 C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py:53(flush)
+  151/150    0.003    0.000    2.958    0.020 C:\435L\yasmina\project\common\auth.py:50(log_event)
+  151/150    0.001    0.000    2.945    0.020 C:\435L\venv\Lib\site-packages\requests\api.py:117(post)
+  151/150    0.002    0.000    2.944    0.020 C:\435L\venv\Lib\site-packages\requests\api.py:24(request)
+  151/150    0.008    0.000    2.939    0.020 C:\435L\venv\Lib\site-packages\requests\sessions.py:557(request)
+
+
+=== Top 15 by own time ===
+         1048396 function calls (1036125 primitive calls) in 5.034 seconds
+
+   Ordered by: internal time
+   List reduced from 1048 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      250    1.201    0.005    1.201    0.005 {method 'commit' of 'sqlite3.Connection' objects}
+      150    1.138    0.008    1.138    0.008 {method 'connect' of '_socket.socket' objects}
+      550    0.636    0.001    0.636    0.001 {method 'close' of 'sqlite3.Connection' objects}
+     1150    0.631    0.001    0.933    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      550    0.286    0.001    2.166    0.004 {built-in method _sqlite3.connect}
+  299/149    0.054    0.000    0.049    0.000 {built-in method select.select}
+      300    0.049    0.000    0.066    0.000 {method 'read' of '_io.BufferedReader' objects}
+  665/563    0.038    0.000    0.037    0.000 {method 'recv_into' of '_socket.socket' objects}
+      300    0.036    0.000    0.036    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+18750/17950    0.032    0.000    0.035    0.000 {method 'encode' of 'str' objects}
+      600    0.028    0.000    0.028    0.000 {method 'sendall' of '_socket.socket' objects}
+       50    0.025    0.001    1.363    0.027 C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py:104(optimized_get_incidents)
+86548/85948    0.014    0.000    0.025    0.000 {built-in method builtins.isinstance}
+      250    0.009    0.000    3.715    0.015 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+     1200    0.009    0.000    0.024    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:326(_decode_base64url_segment)
+
+

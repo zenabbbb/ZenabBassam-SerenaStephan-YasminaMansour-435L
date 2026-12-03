@@ -1,0 +1,25 @@
+Yasmina Mansour | Incidents service | timing profiling | before
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+{
+  "POST /incidents": {
+    "mean_ms": 28.81,
+    "median_ms": 21.59
+  },
+  "GET /incidents": {
+    "mean_ms": 27.0,
+    "median_ms": 26.17
+  },
+  "GET /incidents/{id}": {
+    "mean_ms": 4.84,
+    "median_ms": 4.4
+  },
+  "add note": {
+    "mean_ms": 28.23,
+    "median_ms": 22.71
+  },
+  "forbidden request (403)": {
+    "mean_ms": 17.94,
+    "median_ms": 11.24
+  }
+}

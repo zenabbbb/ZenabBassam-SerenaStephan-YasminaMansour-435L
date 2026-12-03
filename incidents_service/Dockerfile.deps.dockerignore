@@ -1,0 +1,9 @@
+*
+!common
+!users_service
+!audit_service
+!incidents_service
+**/__pycache__
+**/.env
+**/*.db
+**/*.db-*

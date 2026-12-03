@@ -1,0 +1,160 @@
+ Image sirm-incidents:2.0.0 Building 
+ Image sirm-incidents-deps:2.0.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.00kB done
+#1 DONE 0.0s
+
+#2 [users internal] load build definition from Dockerfile.deps
+#2 transferring dockerfile: 939B done
+#2 DONE 0.0s
+
+#3 [incidents internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.28kB done
+#3 DONE 0.0s
+
+#4 [incidents internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 1.3s
+
+#5 [users 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#5 DONE 0.0s
+
+#6 [users internal] load build context
+#6 transferring context: 33.49kB 0.1s done
+#6 DONE 0.1s
+
+#7 [users 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [incidents internal] load build context
+#8 ...
+
+#9 [users 3/9] COPY incidents_service/requirements.txt ./requirements.txt
+#9 DONE 0.0s
+
+#8 [incidents internal] load build context
+#8 transferring context: 7.82MB 0.9s done
+#8 DONE 0.9s
+
+#9 [incidents 3/9] COPY incidents_service/requirements.txt ./requirements.txt
+#9 DONE 0.0s
+
+#10 [incidents 4/9] RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+#10 1.523 Collecting gunicorn==23.0.0
+#10 1.802   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#10 1.877 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#10 1.935   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#10 2.012 Collecting PyJWT==2.15.1 (from -r requirements.txt (line 2))
+#10 2.068   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#10 2.148 Collecting requests==2.34.2 (from -r requirements.txt (line 3))
+#10 2.202   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#10 2.275 Collecting Werkzeug==3.1.9 (from -r requirements.txt (line 4))
+#10 2.328   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#10 2.391 Collecting packaging (from gunicorn==23.0.0)
+#10 2.453   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#10 2.509 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#10 2.567   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#10 2.632 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#10 2.687   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 2.744 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#10 2.797   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#10 2.859 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#10 2.924   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 3.054 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#10 3.107   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#10 3.334 Collecting charset_normalizer<4,>=2 (from requests==2.34.2->-r requirements.txt (line 3))
+#10 3.388   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#10 3.494 Collecting idna<4,>=2.5 (from requests==2.34.2->-r requirements.txt (line 3))
+#10 3.548   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#10 3.613 Collecting urllib3<3,>=1.26 (from requests==2.34.2->-r requirements.txt (line 3))
+#10 3.666   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#10 3.728 Collecting certifi>=2023.5.7 (from requests==2.34.2->-r requirements.txt (line 3))
+#10 3.780   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#10 3.841 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#10 3.942 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#10 4.048 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#10 4.104 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#10 4.165 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#10 4.311 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#10 4.365 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#10 4.477 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#10 4.583 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 4.644 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#10 4.703 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#10 4.758 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 4.820 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#10 4.875 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#10 4.937 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#10 4.971 Installing collected packages: urllib3, PyJWT, packaging, markupsafe, itsdangerous, idna, click, charset_normalizer, certifi, blinker, Werkzeug, requests, jinja2, gunicorn, Flask
+#10 5.485 Successfully installed Flask-3.1.3 PyJWT-2.15.1 Werkzeug-3.1.9 blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 gunicorn-23.0.0 idna-3.20 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 requests-2.34.2 urllib3-2.8.0
+#10 5.485 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 5.742 
+#10 5.742 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#10 5.742 [notice] To update, run: pip install --upgrade pip
+#10 DONE 5.8s
+
+#11 [incidents 5/9] COPY common ./common
+#11 DONE 0.0s
+
+#12 [incidents 3/7] COPY incidents_service/requirements.txt ./requirements.txt
+#12 CACHED
+
+#13 [incidents 4/7] RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+#13 CACHED
+
+#14 [incidents 5/7] COPY common ./common
+#14 CACHED
+
+#15 [users 6/9] COPY users_service/app.py users_service/models.py users_service/database.py ./users_service/
+#15 DONE 0.1s
+
+#16 [incidents 6/7] COPY incidents_service ./incidents_service
+#16 DONE 0.1s
+
+#17 [users 7/9] COPY audit_service/app.py audit_service/models.py audit_service/database.py ./audit_service/
+#17 DONE 0.1s
+
+#18 [users 8/9] COPY incidents_service/sprint2/config.py incidents_service/sprint2/dependency.py ./incidents_service/sprint2/
+#18 DONE 0.1s
+
+#19 [users 9/9] RUN useradd --create-home app && mkdir /data && chown app /data
+#19 ...
+
+#20 [incidents 7/7] RUN useradd --create-home app && mkdir /data && chown app /data
+#20 DONE 0.3s
+
+#21 [incidents] exporting to image
+#21 exporting layers
+#21 ...
+
+#19 [users 9/9] RUN useradd --create-home app && mkdir /data && chown app /data
+#19 DONE 0.4s
+
+#22 [users] exporting to image
+#22 exporting layers 0.3s done
+#22 exporting manifest sha256:49ef356a89dfa6cac6074100b86050589de72e1dd73d870f3b3a88247e0d833f 0.0s done
+#22 exporting config sha256:cf3033c10ec90bf3e03ad06f3ecb932aea5bb38d2ad29dcee5a238c2a370a9b8 0.0s done
+#22 exporting attestation manifest sha256:0a4e5b76411836f62a61f1233a6ea0e65ce16b029978286170ada05a75b7be50 0.0s done
+#22 exporting manifest list sha256:53794daf184565fdfe36d8eecd5944b4db4bbf907461be7193a47436bd0e8618 0.0s done
+#22 naming to docker.io/library/sirm-incidents-deps:2.0.0 done
+#22 unpacking to docker.io/library/sirm-incidents-deps:2.0.0
+#22 unpacking to docker.io/library/sirm-incidents-deps:2.0.0 0.2s done
+#22 DONE 0.7s
+
+#21 [incidents] exporting to image
+#21 exporting layers 0.5s done
+#21 exporting manifest sha256:20b07697a80a0c01456ae119a2b609ca2e4b57ef10e64b4018f6fb9a097e4dbe 0.0s done
+#21 exporting config sha256:ca9883bf9439b5544b81fa827c3140d985f39b39731ff9128a7f631a04852870 0.0s done
+#21 exporting attestation manifest sha256:977fa3f0f38f3cd6724daad0e0b452d80ea4e655373af2c1bab5678a4a6ad456 0.0s done
+#21 exporting manifest list sha256:78070b25dc8fc069a8ac64a4d5bb0ad16065390be702fe549fb66e45e86c6f60 0.0s done
+#21 naming to docker.io/library/sirm-incidents:2.0.0 0.0s done
+#21 unpacking to docker.io/library/sirm-incidents:2.0.0 0.3s done
+#21 DONE 1.0s
+
+#23 [users] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [incidents] resolving provenance for metadata file
+#24 DONE 0.0s
+ Image sirm-incidents:2.0.0 Built 
+ Image sirm-incidents-deps:2.0.0 Built 
