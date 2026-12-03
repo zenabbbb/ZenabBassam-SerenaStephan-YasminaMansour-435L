@@ -1,0 +1,93 @@
+(node:12724) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Incidents Service Sprint II - Yasmina Mansour
+
+Folder 7 Circuit breaker - Users stopped
+Sub-folder Yasmina Mansour - GET /incidents/circuit - closed before the failures (200)
+  GET http://localhost:5004/incidents/circuit [200 OK, 312B, 22ms]
+  Pass  status 200
+  Pass  circuit closed
+
+Sub-folder Yasmina Mansour - PUT assign - failure 1, Users stopped (503)
+  PUT http://localhost:5004/incidents/2/assign [503 SERVICE UNAVAILABLE, 224B, 4s]
+  Pass  status 503
+
+Sub-folder Yasmina Mansour - PUT assign - failure 2, Users stopped (503)
+  PUT http://localhost:5004/incidents/2/assign [503 SERVICE UNAVAILABLE, 224B, 3.1s]
+  Pass  status 503
+
+Sub-folder Yasmina Mansour - PUT assign - failure 3 opens the circuit (503)
+  PUT http://localhost:5004/incidents/2/assign [503 SERVICE UNAVAILABLE, 241B, 3.1s]
+  Pass  status 503
+
+Sub-folder Yasmina Mansour - PUT assign - rejected at once while open (503)
+  PUT http://localhost:5004/incidents/2/assign [503 SERVICE UNAVAILABLE, 241B, 7ms]
+  Pass  status 503
+  Pass  Retry-After
+
+Sub-folder Yasmina Mansour - GET /incidents/circuit - open (200)
+  GET http://localhost:5004/incidents/circuit [200 OK, 311B, 4ms]
+  Pass  status 200
+  Pass  circuit open
+
+Sub-folder Yasmina Mansour - GET /ready - degraded while Users is down (200)
+  GET http://localhost:5004/ready [200 OK, 267B, 3.1s]
+  Pass  status 200
+  Pass  degraded
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                 7 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                 7 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 7 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                11 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 14s                                         |
+-------------------------------------------------------------------
+| total data received: 665B (approx)                              |
+-------------------------------------------------------------------
+| average response time: 1933ms [min: 4ms, max: 4s, s.d.: 1687ms] |
+-------------------------------------------------------------------
+(node:4592) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Incidents Service Sprint II - Yasmina Mansour
+
+Folder 8 Circuit breaker - Users restarted
+Sub-folder Yasmina Mansour - PUT assign - half-open trial succeeds (200)
+  PUT http://localhost:5004/incidents/2/assign [200 OK, 548B, 34ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - GET /incidents/circuit - closed again (200)
+  GET http://localhost:5004/incidents/circuit [200 OK, 312B, 4ms]
+  Pass  status 200
+  Pass  circuit closed
+
+-----------------------------------------------------------------
+|                         |         executed |           failed |
+--------------------------+------------------+-------------------
+|              iterations |                1 |                0 |
+--------------------------+------------------+-------------------
+|                requests |                2 |                0 |
+--------------------------+------------------+-------------------
+|            test-scripts |                2 |                0 |
+--------------------------+------------------+-------------------
+|      prerequest-scripts |                2 |                0 |
+--------------------------+------------------+-------------------
+|              assertions |                3 |                0 |
+-----------------------------------------------------------------
+| total run duration: 211ms                                     |
+-----------------------------------------------------------------
+| total data received: 558B (approx)                            |
+-----------------------------------------------------------------
+| average response time: 19ms [min: 4ms, max: 34ms, s.d.: 15ms] |
+-----------------------------------------------------------------

@@ -1,0 +1,56 @@
+cd .. && python -m pytest incidents_service/tests -q -p no:cacheprovider --cov=incidents_service --cov=common --cov-config=incidents_service/.coveragerc --cov-report=term-missing --cov-report=html:incidents_service/reports/htmlcov
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+.................C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000015F6624CB80>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000015F6624C040>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000015F6624C7C0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000015F6624C9A0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000015F6624CC70>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000015F6624C6D0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+                                                        [100%]
+============================== warnings summary ===============================
+incidents_service/tests/test_sprint2.py::test_token_signed_with_source_code_key_is_refused[sprint1-path]
+incidents_service/tests/test_sprint2.py::test_token_signed_with_source_code_key_is_refused[optimized]
+  C:\435L\venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 25 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.2-final-0 _______________
+
+Name                                         Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------
+common\__init__.py                               0      0   100%
+common\auth.py                                  42      3    93%   71-72, 93
+common\db.py                                    20      1    95%   70
+incidents_service\app.py                       104      1    99%   184
+incidents_service\database.py                   13      2    85%   37, 40
+incidents_service\models.py                     75      0   100%
+incidents_service\sprint2\__init__.py            0      0   100%
+incidents_service\sprint2\analytics.py          37      0   100%
+incidents_service\sprint2\app.py                48      2    96%   76-78
+incidents_service\sprint2\base.py                8      0   100%
+incidents_service\sprint2\circuit.py            71      0   100%
+incidents_service\sprint2\config.py             40      0   100%
+incidents_service\sprint2\dependency.py         26      0   100%
+incidents_service\sprint2\errors.py             68      0   100%
+incidents_service\sprint2\health.py             33      0   100%
+incidents_service\sprint2\optimizations.py      79      4    95%   50-51, 62-63
+incidents_service\sprint2\wsgi.py                4      4     0%   5-11
+--------------------------------------------------------------------------
+TOTAL                                          668     17    97%
+Coverage HTML written to dir incidents_service/reports/htmlcov
+233 passed, 2 warnings in 48.22s

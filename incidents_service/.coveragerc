@@ -1,0 +1,9 @@
+[run]
+data_file = incidents_service/reports/.coverage
+omit =
+    */incidents_service/tests/*
+    */incidents_service/profiling/*
+    */incidents_service/build.py
+    */incidents_service/tools.py
+    */users_service/*
+    */audit_service/*

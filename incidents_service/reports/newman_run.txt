@@ -1,0 +1,154 @@
+(node:34152) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Incidents Service Sprint II - Yasmina Mansour
+
+Folder 1 Setup
+Sub-folder Yasmina Mansour - POST /users/register - bootstrap or existing administrator (201/409)
+  POST http://localhost:5001/users/register [409 CONFLICT, 215B, 91ms]
+  Pass  status 201/409
+
+Sub-folder Yasmina Mansour - POST /users/login - login token (200)
+  POST http://localhost:5001/users/login [200 OK, 432B, 94ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - POST /users/register - create security analyst (201)
+  POST http://localhost:5001/users/register [201 CREATED, 459B, 93ms]
+  Pass  status 201
+
+Sub-folder Yasmina Mansour - POST /users/login - login analystToken (200)
+  POST http://localhost:5001/users/login [200 OK, 432B, 89ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - POST /users/register - create regular user (201)
+  POST http://localhost:5001/users/register [201 CREATED, 446B, 87ms]
+  Pass  status 201
+
+Sub-folder Yasmina Mansour - POST /users/login - login userToken (200)
+  POST http://localhost:5001/users/login [200 OK, 418B, 88ms]
+  Pass  status 200
+
+Folder 2 Incident operations
+Sub-folder Yasmina Mansour - POST /incidents - report an incident (201)
+  POST http://localhost:5004/incidents [201 CREATED, 586B, 16ms]
+  Pass  status 201
+
+Sub-folder Yasmina Mansour - GET /incidents - list incidents (200)
+  GET http://localhost:5004/incidents [200 OK, 1.3kB, 4ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - PUT /incidents/{id}/assign - assign the analyst (200)
+  PUT http://localhost:5004/incidents/3/assign [200 OK, 595B, 17ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - PUT /incidents/{id}/status - start the investigation (200)
+  PUT http://localhost:5004/incidents/3/status [200 OK, 607B, 13ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - POST /incidents/{id}/notes - add an investigation note (201)
+  POST http://localhost:5004/incidents/3/notes [201 CREATED, 388B, 15ms]
+  Pass  status 201
+
+Sub-folder Yasmina Mansour - GET /incidents/{id} - incident with its notes (200)
+  GET http://localhost:5004/incidents/3 [200 OK, 771B, 4ms]
+  Pass  status 200
+
+Folder 3 HTTP status codes
+Sub-folder Yasmina Mansour - POST /incidents - invalid severity (400)
+  POST http://localhost:5004/incidents [400 BAD REQUEST, 245B, 3ms]
+  Pass  status 400
+
+Sub-folder Yasmina Mansour - POST /incidents - malformed JSON (400)
+  POST http://localhost:5004/incidents [400 BAD REQUEST, 231B, 2ms]
+  Pass  status 400
+
+Sub-folder Yasmina Mansour - PUT /incidents/{id}/status - skipping a lifecycle step (400)
+  PUT http://localhost:5004/incidents/3/status [400 BAD REQUEST, 275B, 3ms]
+  Pass  status 400
+
+Sub-folder Yasmina Mansour - PUT /incidents/{id}/assign - user is not an analyst (400)
+  PUT http://localhost:5004/incidents/3/assign [400 BAD REQUEST, 244B, 6ms]
+  Pass  status 400
+
+Sub-folder Yasmina Mansour - GET /incidents - no token (401)
+  GET http://localhost:5004/incidents [401 UNAUTHORIZED, 216B, 3ms]
+  Pass  status 401
+
+Sub-folder Yasmina Mansour - GET /incidents - regular user lists all incidents (403)
+  GET http://localhost:5004/incidents [403 FORBIDDEN, 244B, 6ms]
+  Pass  status 403
+
+Sub-folder Yasmina Mansour - GET /incidents/999999 - unknown incident (404)
+  GET http://localhost:5004/incidents/999999 [404 NOT FOUND, 207B, 4ms]
+  Pass  status 404
+
+Sub-folder Yasmina Mansour - PUT /incidents/{id}/assign - unknown analyst (404)
+  PUT http://localhost:5004/incidents/3/assign [404 NOT FOUND, 206B, 7ms]
+  Pass  status 404
+
+Sub-folder Yasmina Mansour - GET /incidents/_demo/fault - deliberate fault, no details leaked (500)
+  GET http://localhost:5014/incidents/_demo/fault [500 INTERNAL SERVER ERROR, 245B, 7ms]
+  Pass  status 500
+
+Sub-folder Yasmina Mansour - GET /incidents - database unavailable (503)
+  GET http://localhost:5014/incidents [503 SERVICE UNAVAILABLE, 230B, 5ms]
+  Pass  status 503
+
+Folder 4 Security data analytics
+Sub-folder Yasmina Mansour - GET /incidents/analytics - all incidents (200)
+  GET http://localhost:5004/incidents/analytics [200 OK, 703B, 5ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - GET /incidents/analytics?since=2999-01-01 - nothing in range (200)
+  GET http://localhost:5004/incidents/analytics?since=2999-01-01 [200 OK, 627B, 5ms]
+  Pass  status 200
+  Pass  empty
+
+Sub-folder Yasmina Mansour - GET /incidents/analytics?since=03-12-2026 - badly written date (400)
+  GET http://localhost:5004/incidents/analytics?since=03-12-2026 [400 BAD REQUEST, 226B, 5ms]
+  Pass  status 400
+
+Sub-folder Yasmina Mansour - GET /incidents/analytics - regular user (403)
+  GET http://localhost:5004/incidents/analytics [403 FORBIDDEN, 244B, 5ms]
+  Pass  status 403
+
+Folder 5 Health and readiness
+Sub-folder Yasmina Mansour - GET /health - liveness (200)
+  GET http://localhost:5004/health [200 OK, 191B, 4ms]
+  Pass  status 200
+
+Sub-folder Yasmina Mansour - GET /ready - ready (200)
+  GET http://localhost:5004/ready [200 OK, 264B, 6ms]
+  Pass  status 200
+  Pass  ready
+
+Sub-folder Yasmina Mansour - GET /ready - unready, database down (503)
+  GET http://localhost:5014/ready [503 SERVICE UNAVAILABLE, 285B, 8ms]
+  Pass  status 503
+  Pass  unready
+
+Folder 6 Secure configuration
+Sub-folder Yasmina Mansour - GET /incidents - token signed with the old source-code key is refused (401)
+  GET http://localhost:5004/incidents [401 UNAUTHORIZED, 205B, 4ms]
+  Pass  status 401
+
+-----------------------------------------------------------------
+|                         |         executed |           failed |
+--------------------------+------------------+-------------------
+|              iterations |                1 |                0 |
+--------------------------+------------------+-------------------
+|                requests |               30 |                0 |
+--------------------------+------------------+-------------------
+|            test-scripts |               30 |                0 |
+--------------------------+------------------+-------------------
+|      prerequest-scripts |               30 |                0 |
+--------------------------+------------------+-------------------
+|              assertions |               33 |                0 |
+-----------------------------------------------------------------
+| total run duration: 3.2s                                      |
+-----------------------------------------------------------------
+| total data received: 7.08kB (approx)                          |
+-----------------------------------------------------------------
+| average response time: 23ms [min: 2ms, max: 94ms, s.d.: 33ms] |
+-----------------------------------------------------------------

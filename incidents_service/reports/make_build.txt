@@ -1,0 +1,26 @@
+python tools.py clean
+Clean done
+python tools.py build
+Build OK: incidents_service and common compile
+python tools.py package
+incidents_service\app.py
+incidents_service\build.py
+incidents_service\database.py
+incidents_service\models.py
+incidents_service\requirements.txt
+incidents_service\tools.py
+incidents_service\sprint2\__init__.py
+incidents_service\sprint2\analytics.py
+incidents_service\sprint2\app.py
+incidents_service\sprint2\base.py
+incidents_service\sprint2\circuit.py
+incidents_service\sprint2\config.py
+incidents_service\sprint2\dependency.py
+incidents_service\sprint2\errors.py
+incidents_service\sprint2\health.py
+incidents_service\sprint2\optimizations.py
+incidents_service\sprint2\wsgi.py
+common\__init__.py
+common\auth.py
+common\db.py
+Package created: incidents_service\dist\incidents_service-2.0.0.zip (20 files, 22117 bytes)

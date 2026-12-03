@@ -1,0 +1,55 @@
+Yasmina Mansour | Incidents service | line profiling | after
+Python 3.14.2 on Windows 11 | 5000 incidents, 20000 notes, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.119608 s
+File: C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py
+Function: find_asset_id_indexed at line 79
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    79                                           def find_asset_id_indexed(affected_asset):
+    80                                               """Same result as Sprint I (lowest matching id) using two indexes."""
+    81        50         59.1      1.2     49.4      conn = common.db.get_connection()
+    82        50          0.0      0.0      0.0      try:
+    83       150         40.3      0.3     33.7          return conn.execute(
+    84        50          0.0      0.0      0.0              "SELECT MIN(id) FROM (SELECT id FROM assets WHERE name = ? "
+    85                                                       "UNION ALL SELECT id FROM assets WHERE id = ?)",
+    86       100          0.5      0.0      0.4              (affected_asset, asset_id_value(affected_asset))).fetchone()[0]
+    87                                               finally:
+    88        50         19.7      0.4     16.5          conn.close()
+
+Total time: 0.371564 s
+File: C:\435L\yasmina\project\incidents_service\sprint2\optimizations.py
+Function: list_incidents_json at line 91
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    91                                           def list_incidents_json():
+    92                                               """Return (count, JSON array text) built by SQLite, ordered by id."""
+    93        50          0.4      0.0      0.1      pairs = ", ".join(f"'{c}', {c}" for c in COLUMNS)
+    94        50         58.6      1.2     15.8      conn = common.db.get_connection()
+    95        50          0.0      0.0      0.0      try:
+    96       150        248.0      1.7     66.7          row = conn.execute(
+    97        50          0.1      0.0      0.0              f"SELECT COUNT(*), json_group_array(json_object({pairs})) "
+    98        50         35.0      0.7      9.4              "FROM (SELECT * FROM incidents ORDER BY id)").fetchone()
+    99        50          0.1      0.0      0.0          return row[0], row[1]
+   100                                               finally:
+   101        50         29.5      0.6      7.9          conn.close()
+
+Total time: 0.0624499 s
+File: C:\435L\yasmina\project\incidents_service\models.py
+Function: IncidentModel.get_notes at line 111
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   111                                               @staticmethod
+   112                                               def get_notes(incident_id):
+   113        50          8.6      0.2     13.8          conn = get_connection()
+   114       150         31.2      0.2     49.9          rows = conn.execute("SELECT * FROM investigation_notes "
+   115                                                                       "WHERE incident_id = ? ORDER BY id",
+   116       100          4.2      0.0      6.7                              (incident_id,)).fetchall()
+   117        50         17.5      0.4     28.1          conn.close()
+   118        50          0.9      0.0      1.5          return [dict(r) for r in rows]
+
