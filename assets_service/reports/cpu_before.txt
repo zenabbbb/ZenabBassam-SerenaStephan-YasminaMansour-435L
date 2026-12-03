@@ -1,0 +1,51 @@
+Zenab Bassam | Assets service | cpu profiling | before
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+=== Top 15 by cumulative time ===
+         484159 function calls (479423 primitive calls) in 3.011 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1027 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  201/151    0.001    0.000    2.730    0.018 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+  201/151    0.002    0.000    2.718    0.018 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  201/151    0.001    0.000    2.695    0.018 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  201/151    0.002    0.000    2.692    0.018 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  201/151    0.001    0.000    2.667    0.018 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  251/151    0.002    0.000    2.663    0.018 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  251/151    0.002    0.000    2.649    0.018 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  251/151    0.001    0.000    2.624    0.017 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  251/151    0.001    0.000    2.604    0.017 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  201/151    0.031    0.000    2.600    0.017 C:\435L\project\common\auth.py:83(wrapper)
+       50    0.000    0.000    1.284    0.026 C:\435L\project\assets_service\profiling\workload.py:98(<lambda>)
+       50    0.011    0.000    1.211    0.024 C:\435L\project\assets_service\app.py:82(get_all_assets)
+       50    0.001    0.000    1.184    0.024 C:\435L\venv\Lib\site-packages\requests\adapters.py:634(send)
+       50    0.001    0.000    1.140    0.023 C:\435L\venv\Lib\site-packages\urllib3\connectionpool.py:383(_make_request)
+       50    0.000    0.000    1.132    0.023 C:\435L\venv\Lib\site-packages\urllib3\connectionpool.py:598(urlopen)
+
+
+=== Top 15 by own time ===
+         484159 function calls (479423 primitive calls) in 3.011 seconds
+
+   Ordered by: internal time
+   List reduced from 1027 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    0.565    0.011    0.565    0.011 {method 'commit' of 'sqlite3.Connection' objects}
+      100    0.481    0.005    0.481    0.005 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      300    0.416    0.001    0.416    0.001 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+       50    0.374    0.007    0.374    0.007 {method 'connect' of '_socket.socket' objects}
+       50    0.238    0.005    0.754    0.015 C:\435L\project\assets_service\models.py:63(get_all)
+      200    0.188    0.001    0.188    0.001 {method 'close' of 'sqlite3.Connection' objects}
+   387/17    0.152    0.000    0.006    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+    165/4    0.045    0.000    0.002    0.001 {built-in method _sqlite3.connect}
+  201/151    0.031    0.000    2.600    0.017 C:\435L\project\common\auth.py:83(wrapper)
+      250    0.029    0.000    0.478    0.002 C:\435L\venv\Lib\site-packages\flask\json\provider.py:189(response)
+9950/9450    0.021    0.000    0.023    0.000 {method 'encode' of 'str' objects}
+      100    0.020    0.000    0.031    0.000 {method 'read' of '_io.BufferedReader' objects}
+  213/187    0.020    0.000    0.020    0.000 {method 'recv_into' of '_socket.socket' objects}
+    99/49    0.018    0.000    0.016    0.000 {built-in method select.select}
+       50    0.011    0.000    1.211    0.024 C:\435L\project\assets_service\app.py:82(get_all_assets)
+
+

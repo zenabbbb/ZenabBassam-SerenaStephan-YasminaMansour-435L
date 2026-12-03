@@ -1,0 +1,127 @@
+(node:13444) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Assets Service Sprint II - Zenab Bassam
+
+Folder 1 Setup
+Sub-folder Zenab Bassam - POST /users/register - bootstrap or existing administrator (201)
+  POST http://localhost:5001/users/register [201 CREATED, 431B, 110ms]
+  Pass  expected status
+
+Sub-folder Zenab Bassam - POST /users/login - login token (Users service) (200)
+  POST http://localhost:5001/users/login [200 OK, 437B, 80ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - POST /users/register - create regular user and owner (201)
+  POST http://localhost:5001/users/register [201 CREATED, 442B, 77ms]
+  Pass  status 201
+
+Sub-folder Zenab Bassam - POST /users/login - login userToken (Users service) (200)
+  POST http://localhost:5001/users/login [200 OK, 423B, 80ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - POST /assets - create asset (201)
+  POST http://localhost:5002/assets [201 CREATED, 533B, 15ms]
+  Pass  status 201
+
+Folder 2 HTTP status codes
+Sub-folder Zenab Bassam - POST /assets - invalid IP address (400)
+  POST http://localhost:5002/assets [400 BAD REQUEST, 216B, 4ms]
+  Pass  status 400
+
+Sub-folder Zenab Bassam - POST /assets - missing required field (400)
+  POST http://localhost:5002/assets [400 BAD REQUEST, 220B, 3ms]
+  Pass  status 400
+
+Sub-folder Zenab Bassam - POST /assets - malformed JSON (400)
+  POST http://localhost:5002/assets [400 BAD REQUEST, 231B, 3ms]
+  Pass  status 400
+
+Sub-folder Zenab Bassam - GET /assets - no token (401)
+  GET http://localhost:5002/assets [401 UNAUTHORIZED, 216B, 4ms]
+  Pass  status 401
+
+Sub-folder Zenab Bassam - GET /assets - regular user lists assets (403)
+  GET http://localhost:5002/assets [403 FORBIDDEN, 244B, 2ms]
+  Pass  status 403
+
+Sub-folder Zenab Bassam - GET /assets/999999 - unknown asset (404)
+  GET http://localhost:5002/assets/999999 [404 NOT FOUND, 204B, 4ms]
+  Pass  status 404
+
+Sub-folder Zenab Bassam - POST /assets - unknown owner (404)
+  POST http://localhost:5002/assets [404 NOT FOUND, 209B, 4ms]
+  Pass  status 404
+
+Sub-folder Zenab Bassam - GET /assets/_demo/fault - deliberate fault, no details leaked (500)
+  GET http://localhost:5012/assets/_demo/fault [500 INTERNAL SERVER ERROR, 245B, 7ms]
+  Pass  status 500
+  Pass  no internal detail
+
+Sub-folder Zenab Bassam - GET /assets - database unavailable (503)
+  GET http://localhost:5012/assets [503 SERVICE UNAVAILABLE, 230B, 4ms]
+  Pass  status 503
+
+Folder 3 Successful operations
+Sub-folder Zenab Bassam - GET /assets - list assets (200)
+  GET http://localhost:5002/assets [200 OK, 514B, 6ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /assets/search?type=Server&criticality=High - search (200)
+  GET http://localhost:5002/assets/search?type=Server&criticality=High [200 OK, 515B, 4ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /assets/{id} - one asset (200)
+  GET http://localhost:5002/assets/1 [200 OK, 502B, 3ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - PUT /assets/{id} - update asset (200)
+  PUT http://localhost:5002/assets/1 [200 OK, 543B, 7ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - DELETE /assets/{id} - delete asset (200)
+  DELETE http://localhost:5002/assets/1 [200 OK, 197B, 7ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /assets/{id} - deleted asset (404)
+  GET http://localhost:5002/assets/1 [404 NOT FOUND, 204B, 2ms]
+  Pass  status 404
+
+Folder 4 Health and readiness
+Sub-folder Zenab Bassam - GET /health - liveness (200)
+  GET http://localhost:5002/health [200 OK, 188B, 2ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /ready - ready (200)
+  GET http://localhost:5002/ready [200 OK, 217B, 5ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /ready - unready, database down (503)
+  GET http://localhost:5012/ready [503 SERVICE UNAVAILABLE, 238B, 4ms]
+  Pass  status 503
+
+Folder 5 Secure configuration
+Sub-folder Zenab Bassam - GET /assets - token signed with the old source-code key is refused (401)
+  GET http://localhost:5002/assets [401 UNAUTHORIZED, 205B, 3ms]
+  Pass  status 401
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                24 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                24 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                25 |                0 |
+------------------------------------------------------------------
+| total run duration: 2s                                         |
+------------------------------------------------------------------
+| total data received: 3.85kB (approx)                           |
+------------------------------------------------------------------
+| average response time: 18ms [min: 2ms, max: 110ms, s.d.: 31ms] |
+------------------------------------------------------------------

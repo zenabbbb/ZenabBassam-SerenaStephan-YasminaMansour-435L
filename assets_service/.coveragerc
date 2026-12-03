@@ -1,0 +1,7 @@
+[run]
+data_file = assets_service/reports/.coverage
+omit =
+    */assets_service/tests/*
+    */assets_service/profiling/*
+    */assets_service/build.py
+    */assets_service/tools.py

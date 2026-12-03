@@ -1,0 +1,51 @@
+Zenab Bassam | Assets service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+=== Top 15 by cumulative time ===
+         279671 function calls (276283 primitive calls) in 0.587 seconds
+
+   Ordered by: cumulative time
+   List reduced from 479 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    0.000    0.000    0.302    0.006 C:\435L\project\assets_service\profiling\workload.py:98(<lambda>)
+       50    0.016    0.000    0.258    0.005 C:\435L\project\assets_service\sprint2\optimizations.py:110(optimized_get_all_assets)
+       50    0.000    0.000    0.224    0.004 C:\435L\project\assets_service\sprint2\optimizations.py:97(list_assets_json)
+      151    0.205    0.001    0.205    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+       50    0.047    0.001    0.116    0.002 {method 'fetchall' of 'sqlite3.Cursor' objects}
+       50    0.000    0.000    0.039    0.001 C:\435L\project\assets_service\profiling\workload.py:100(<lambda>)
+      200    0.001    0.000    0.034    0.000 C:\435L\venv\Lib\site-packages\flask\testing.py:193(_request_from_builder_args)
+      200    0.001    0.000    0.034    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jwt.py:305(decode)
+      200    0.001    0.000    0.033    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jwt.py:176(decode_complete)
+      200    0.001    0.000    0.028    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:222(decode_complete)
+      150    0.000    0.000    0.028    0.000 C:\435L\venv\Lib\site-packages\flask\json\__init__.py:138(jsonify)
+      150    0.002    0.000    0.027    0.000 C:\435L\venv\Lib\site-packages\flask\json\provider.py:189(response)
+    152/7    0.000    0.000    0.024    0.003 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+    152/7    0.001    0.000    0.024    0.003 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+      400    0.001    0.000    0.023    0.000 C:\435L\venv\Lib\site-packages\werkzeug\wrappers\response.py:144(__init__)
+
+
+=== Top 15 by own time ===
+         279671 function calls (276283 primitive calls) in 0.587 seconds
+
+   Ordered by: internal time
+   List reduced from 479 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      151    0.205    0.001    0.205    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+     49/1    0.054    0.001    0.001    0.001 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py:1013(run)
+       50    0.047    0.001    0.116    0.002 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      100    0.023    0.000    0.023    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+      150    0.020    0.000    0.020    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+6500/6100    0.019    0.000    0.020    0.000 {method 'encode' of 'str' objects}
+       50    0.016    0.000    0.258    0.005 C:\435L\project\assets_service\sprint2\optimizations.py:110(optimized_get_all_assets)
+     40/5    0.011    0.000    0.018    0.004 C:\435L\project\assets_service\models.py:93(search)
+    151/4    0.007    0.000    0.014    0.003 C:\435L\project\common\auth.py:83(wrapper)
+      201    0.007    0.000    0.007    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       10    0.004    0.000    0.004    0.000 {method 'recv_into' of '_socket.socket' objects}
+    34037    0.004    0.000    0.006    0.000 {built-in method builtins.isinstance}
+      600    0.004    0.000    0.012    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:326(_decode_base64url_segment)
+       10    0.004    0.000    0.009    0.001 {method 'read' of '_io.BufferedReader' objects}
+    37300    0.003    0.000    0.003    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:341(<genexpr>)
+
+

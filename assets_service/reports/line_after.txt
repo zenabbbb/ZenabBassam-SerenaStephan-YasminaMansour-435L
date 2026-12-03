@@ -1,0 +1,71 @@
+Zenab Bassam | Assets service | line profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.0867611 s
+File: C:\435L\project\assets_service\models.py
+Function: AssetModel.search at line 93
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    93                                               @staticmethod
+    94                                               def search(name=None, asset_type=None, ip_address=None, department=None,
+    95                                                          criticality=None):
+    96                                                   """Filter assets. Only the filters that are provided are applied."""
+    97        50          0.0      0.0      0.1          sql, params = "SELECT * FROM assets WHERE 1=1", []
+    98        50          0.0      0.0      0.0          if name:
+    99                                                       sql += " AND name LIKE ?"
+   100                                                       params.append(f"%{name}%")
+   101        50          0.0      0.0      0.0          if asset_type:
+   102        50          0.0      0.0      0.0              sql += " AND asset_type=? COLLATE NOCASE"
+   103        50          0.0      0.0      0.0              params.append(asset_type)
+   104        50          0.0      0.0      0.0          if ip_address:
+   105                                                       sql += " AND ip_address LIKE ?"
+   106                                                       params.append(f"%{ip_address}%")
+   107        50          0.0      0.0      0.0          if department:
+   108                                                       sql += " AND department LIKE ?"
+   109                                                       params.append(f"%{department}%")
+   110        50          0.0      0.0      0.0          if criticality:
+   111        50          0.0      0.0      0.0              sql += " AND criticality=? COLLATE NOCASE"
+   112        50          0.0      0.0      0.0              params.append(criticality)
+   113        50          1.5      0.0      1.7          conn = get_connection()
+   114        50         76.6      1.5     88.3          rows = conn.execute(sql + " ORDER BY id", params).fetchall()
+   115        50          0.1      0.0      0.2          conn.close()
+   116        50          8.4      0.2      9.7          return [dict(r) for r in rows]
+
+Total time: 0.0017119 s
+File: C:\435L\project\assets_service\sprint2\optimizations.py
+Function: get_reused_connection at line 78
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    78                                           def get_reused_connection():
+    79                                               """Return this thread's connection to the current database."""
+    80       150          0.2      0.0     10.4      path = common.db.DB_PATH
+    81       150          0.1      0.0      7.7      if getattr(_local, "path", None) != path:
+    82         1          1.1      1.1     64.6          conn = sqlite3.connect(path, timeout=10, factory=ReusableConnection)
+    83         1          0.0      0.0      0.1          conn.row_factory = sqlite3.Row
+    84         1          0.0      0.0      1.1          conn.execute("PRAGMA foreign_keys = ON")
+    85         1          0.0      0.0      0.1          _local.conn, _local.path = conn, path
+    86       150          0.2      0.0     13.9      _local.conn.close()  # drop a transaction left by a failed request
+    87       150          0.0      0.0      2.1      return _local.conn
+
+Total time: 0.235616 s
+File: C:\435L\project\assets_service\sprint2\optimizations.py
+Function: list_assets_json at line 97
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    97                                           def list_assets_json():
+    98                                               """Return (count, JSON array text) built by SQLite, ordered by id."""
+    99        50          0.4      0.0      0.2      pairs = ", ".join(f"'{c}', {c}" for c in COLUMNS)
+   100        50          0.3      0.0      0.1      conn = models.get_connection()
+   101        50          0.0      0.0      0.0      try:
+   102       150        209.6      1.4     89.0          row = conn.execute(
+   103        50          0.0      0.0      0.0              f"SELECT COUNT(*), json_group_array(json_object({pairs})) "
+   104        50         25.1      0.5     10.6              "FROM (SELECT * FROM assets ORDER BY id)").fetchone()
+   105        50          0.1      0.0      0.0          return row[0], row[1]
+   106                                               finally:
+   107        50          0.2      0.0      0.1          conn.close()
+
