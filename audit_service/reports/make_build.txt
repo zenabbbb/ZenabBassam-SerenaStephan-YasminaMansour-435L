@@ -1,0 +1,22 @@
+python tools.py clean
+Clean done
+python tools.py build
+Build OK: audit_service and common compile
+python tools.py package
+audit_service\app.py
+audit_service\build.py
+audit_service\database.py
+audit_service\models.py
+audit_service\requirements.txt
+audit_service\tools.py
+audit_service\sprint2\__init__.py
+audit_service\sprint2\app.py
+audit_service\sprint2\config.py
+audit_service\sprint2\errors.py
+audit_service\sprint2\health.py
+audit_service\sprint2\optimizations.py
+audit_service\sprint2\wsgi.py
+common\__init__.py
+common\auth.py
+common\db.py
+Package created: audit_service\dist\audit_service-2.0.0.zip (16 files, 15271 bytes)
