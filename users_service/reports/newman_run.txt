@@ -1,0 +1,121 @@
+(node:17824) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Users Service Sprint II - Zenab Bassam
+
+□ 1 Setup
+└ Zenab Bassam - POST /users/register - bootstrap or existing administrator (201)
+  POST http://localhost:5001/users/register [201 CREATED, 431B, 127ms]
+  √  created or already there
+
+└ Zenab Bassam - POST /users/login - login token (200)
+  POST http://localhost:5001/users/login [200 OK, 437B, 72ms]
+  √  status 200
+
+└ Zenab Bassam - POST /users/register - create regular user (201)
+  POST http://localhost:5001/users/register [201 CREATED, 442B, 76ms]
+  √  status 201
+
+└ Zenab Bassam - POST /users/login - login userToken (200)
+  POST http://localhost:5001/users/login [200 OK, 423B, 75ms]
+  √  status 200
+
+□ 2 HTTP status codes
+└ Zenab Bassam - POST /users/register - bad email (400)
+  POST http://localhost:5001/users/register [400 BAD REQUEST, 211B, 2ms]
+  √  status 400
+
+└ Zenab Bassam - POST /users/login - missing password (400)
+  POST http://localhost:5001/users/login [400 BAD REQUEST, 224B, 3ms]
+  √  status 400
+
+└ Zenab Bassam - POST /users/login - malformed JSON (400)
+  POST http://localhost:5001/users/login [400 BAD REQUEST, 231B, 2ms]
+  √  status 400
+
+└ Zenab Bassam - GET /users - no token (401)
+  GET http://localhost:5001/users [401 UNAUTHORIZED, 216B, 3ms]
+  √  status 401
+
+└ Zenab Bassam - POST /users/login - wrong password (401)
+  POST http://localhost:5001/users/login [401 UNAUTHORIZED, 226B, 63ms]
+  √  status 401
+
+└ Zenab Bassam - GET /users - regular user lists users (403)
+  GET http://localhost:5001/users [403 FORBIDDEN, 244B, 3ms]
+  √  status 403
+
+└ Zenab Bassam - GET /users/ghost_user - unknown username (404)
+  GET http://localhost:5001/users/ghost_user [404 NOT FOUND, 203B, 3ms]
+  √  status 404
+
+└ Zenab Bassam - POST /users/register - duplicate username (409)
+  POST http://localhost:5001/users/register [409 CONFLICT, 220B, 64ms]
+  √  status 409
+
+└ Zenab Bassam - GET /users/_demo/fault - deliberate fault, no details leaked (500)
+  GET http://localhost:5011/users/_demo/fault [500 INTERNAL SERVER ERROR, 245B, 6ms]
+  √  status 500
+
+└ Zenab Bassam - POST /users/login - database unavailable (503)
+  POST http://localhost:5011/users/login [503 SERVICE UNAVAILABLE, 230B, 3ms]
+  √  status 503
+
+□ 3 Health and readiness
+└ Zenab Bassam - GET /health - liveness (200)
+  GET http://localhost:5001/health [200 OK, 187B, 2ms]
+  √  status 200
+
+└ Zenab Bassam - GET /ready - ready (200)
+  GET http://localhost:5001/ready [200 OK, 217B, 5ms]
+  √  status 200
+
+└ Zenab Bassam - GET /ready - unready, database down (503)
+  GET http://localhost:5011/ready [503 SERVICE UNAVAILABLE, 238B, 7ms]
+  √  status 503
+
+□ 4 Secure configuration
+└ Zenab Bassam - GET /users - token signed with the old source-code key is refused (401)
+  GET http://localhost:5001/users [401 UNAUTHORIZED, 205B, 3ms]
+  √  status 401
+
+□ 5 Rate limiting
+└ Zenab Bassam - GET /health - permitted request (200)
+  GET http://localhost:5001/health [200 OK, 187B, 3ms]
+  √  status 200
+
+└ Zenab Bassam - POST /users/login - login blocked after the limit (429)
+  POST http://localhost:5001/users/login [401 UNAUTHORIZED, 226B, 5ms]
+  POST http://localhost:5001/users/login [401 UNAUTHORIZED, 226B, 3ms]
+  POST http://localhost:5001/users/login [401 UNAUTHORIZED, 226B, 3ms]
+  POST http://localhost:5001/users/login [401 UNAUTHORIZED, 226B, 4ms]
+  POST http://localhost:5001/users/login [401 UNAUTHORIZED, 226B, 4ms]
+  POST http://localhost:5001/users/login [429 TOO MANY REQUESTS, 256B, 3ms]
+  POST http://localhost:5001/users/login [429 TOO MANY REQUESTS, 256B, 2ms]
+  POST http://localhost:5001/users/login [429 TOO MANY REQUESTS, 256B, 3ms]
+  POST http://localhost:5001/users/login [429 TOO MANY REQUESTS, 256B, 3ms]
+  POST http://localhost:5001/users/login [429 TOO MANY REQUESTS, 256B, 2ms]
+  POST http://localhost:5001/users/login [429 TOO MANY REQUESTS, 256B, 3ms]
+  √  status 429
+  √  Retry-After header
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                30 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                20 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                21 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2.2s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 2.8kB (approx)                            │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 18ms [min: 2ms, max: 127ms, s.d.: 32ms] │
+└────────────────────────────────────────────────────────────────┘

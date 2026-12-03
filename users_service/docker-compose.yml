@@ -1,0 +1,72 @@
+# Users service and its dependency (Audit). Author: Zenab Bassam
+# Run from users_service/:  docker compose up -d --build
+name: sirm-users
+
+x-common: &common
+  image: sirm-users:2.0.0
+  restart: unless-stopped
+  networks: [sirm-net]
+  volumes:
+    - sirm-data:/data
+
+x-env: &env
+  JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required, see .env.example}
+  SERVICE_KEY: ${SERVICE_KEY:?SERVICE_KEY is required, see .env.example}
+  DB_PATH: /data/security.db
+
+services:
+  users:
+    <<: *common
+    build:
+      context: ..
+      dockerfile: users_service/Dockerfile
+    container_name: sirm-users
+    ports:
+      - "5001:5001"
+    environment:
+      <<: *env
+      AUDIT_URL: http://audit:5003
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-10/60}
+      REGISTER_RATE_LIMIT: ${REGISTER_RATE_LIMIT:-10/60}
+      OPTIMIZED: ${OPTIMIZED:-1}
+      FAULT_DEMO: ${FAULT_DEMO:-0}
+    depends_on:
+      audit:
+        condition: service_healthy
+
+  audit:
+    <<: *common
+    container_name: sirm-audit
+    ports:
+      - "5003:5003"
+    environment:
+      <<: *env
+    command: ["gunicorn", "--bind", "0.0.0.0:5003", "--access-logfile", "-",
+              "users_service.sprint2.audit_wsgi:app"]
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5003/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Demo only (docker compose --profile demo up -d): broken database path
+  # and the deliberate fault route, to show 503 and 500 without harming data.
+  users-faults:
+    <<: *common
+    profiles: [demo]
+    container_name: sirm-users-faults
+    ports:
+      - "5011:5001"
+    environment:
+      <<: *env
+      DB_PATH: /missing/security.db
+      AUDIT_URL: http://audit:5003
+      FAULT_DEMO: "1"
+
+networks:
+  sirm-net:
+    driver: bridge
+
+volumes:
+  sirm-data:

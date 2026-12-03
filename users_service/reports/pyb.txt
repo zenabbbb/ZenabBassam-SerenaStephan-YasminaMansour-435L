@@ -1,0 +1,71 @@
+Build OK: users_service and common compile
+........................................................................ [ 64%]
+.......................................                                  [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.2-final-0 _______________
+
+Name                                     Stmts   Miss  Cover
+------------------------------------------------------------
+common\__init__.py                           0      0   100%
+common\auth.py                              42      3    93%
+common\db.py                                20      1    95%
+users_service\app.py                       120      5    96%
+users_service\database.py                    3      0   100%
+users_service\models.py                     78      1    99%
+users_service\sprint2\__init__.py            0      0   100%
+users_service\sprint2\app.py                55      2    96%
+users_service\sprint2\audit_app.py          20      1    95%
+users_service\sprint2\audit_wsgi.py          2      2     0%
+users_service\sprint2\config.py             34      0   100%
+users_service\sprint2\errors.py             51      2    96%
+users_service\sprint2\health.py             29      0   100%
+users_service\sprint2\optimizations.py      80      2    98%
+users_service\sprint2\ratelimit.py          22      0   100%
+users_service\sprint2\wsgi.py                4      4     0%
+------------------------------------------------------------
+TOTAL                                      560     23    96%
+Required test coverage of 85% reached. Total coverage: 95.89%
+111 passed in 33.61s
+users_service\app.py
+users_service\build.py
+users_service\database.py
+users_service\models.py
+users_service\requirements.txt
+users_service\tools.py
+users_service\sprint2\__init__.py
+users_service\sprint2\app.py
+users_service\sprint2\audit_app.py
+users_service\sprint2\audit_wsgi.py
+users_service\sprint2\config.py
+users_service\sprint2\errors.py
+users_service\sprint2\health.py
+users_service\sprint2\optimizations.py
+users_service\sprint2\ratelimit.py
+users_service\sprint2\wsgi.py
+common\__init__.py
+common\auth.py
+common\db.py
+audit_service\app.py
+audit_service\database.py
+audit_service\models.py
+Package created: users_service\dist\users_service-2.0.0.zip (22 files, 21919 bytes)
+PyBuilder version 0.13.25
+Build started at 2026-12-03 13:23:39
+------------------------------------------------------------
+[INFO]  Building users_service version 2.0.0
+[INFO]  Executing build in c:\435l\project\users_service
+[INFO]  Going to execute task package_service
+[INFO]  Running: tools.py build
+[INFO]  Running: -m pytest users_service/tests -q -p no:cacheprovider --cov=users_service --cov=common --cov-config=users_service/.coveragerc --cov-fail-under=85
+[INFO]  Running: tools.py package
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: users_service
+             Version: 2.0.0
+      Base directory: c:\435l\project\users_service
+        Environments: 
+               Tasks: compile_service [206 ms] test_service [34633 ms] package_service [159 ms]
+Build finished at 2026-12-03 13:24:16
+Build took 36 seconds (36665 ms)

@@ -1,0 +1,16 @@
+Zenab Bassam | Users service | memory profiling | before
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 57.7,
+    "peak": 91.6
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "login by email": 1530.0,
+    "failed login": 10327.8,
+    "GET /users": 2342.7,
+    "forbidden/invalid token": 13.6,
+    "building the data for 2000 users": 2066.3
+  }
+}

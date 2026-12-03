@@ -1,0 +1,28 @@
+cd .. && python -m pytest users_service/tests -q -p no:cacheprovider --cov=users_service --cov=common --cov-config=users_service/.coveragerc --cov-report=term-missing --cov-report=html:users_service/reports/htmlcov
+........................................................................ [ 64%]
+.......................................                                  [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.2-final-0 _______________
+
+Name                                     Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------
+common\__init__.py                           0      0   100%
+common\auth.py                              42      3    93%   71-72, 93
+common\db.py                                20      1    95%   70
+users_service\app.py                       120      5    96%   34-35, 151, 199-200
+users_service\database.py                    3      0   100%
+users_service\models.py                     78      1    99%   35
+users_service\sprint2\__init__.py            0      0   100%
+users_service\sprint2\app.py                55      2    96%   85-87
+users_service\sprint2\audit_app.py          20      1    95%   36
+users_service\sprint2\audit_wsgi.py          2      2     0%   5-7
+users_service\sprint2\config.py             34      0   100%
+users_service\sprint2\errors.py             51      2    96%   33-34
+users_service\sprint2\health.py             29      0   100%
+users_service\sprint2\optimizations.py      80      2    98%   44-45
+users_service\sprint2\ratelimit.py          22      0   100%
+users_service\sprint2\wsgi.py                4      4     0%   5-11
+----------------------------------------------------------------------
+TOTAL                                      560     23    96%
+Coverage HTML written to dir users_service/reports/htmlcov
+111 passed in 33.98s

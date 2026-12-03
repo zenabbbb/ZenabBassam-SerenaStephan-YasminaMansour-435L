@@ -1,0 +1,7 @@
+[run]
+data_file = users_service/reports/.coverage
+omit =
+    */users_service/tests/*
+    */users_service/profiling/*
+    */users_service/build.py
+    */users_service/tools.py

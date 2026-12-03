@@ -1,0 +1,51 @@
+Zenab Bassam | Users service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+=== Top 15 by cumulative time ===
+         640781 function calls (635761 primitive calls) in 5.306 seconds
+
+   Ordered by: cumulative time
+   List reduced from 861 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  202/200    0.002    0.000    5.549    0.028 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  202/200    0.002    0.000    5.514    0.028 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  202/200    0.002    0.000    5.507    0.028 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  202/200    0.002    0.000    5.480    0.027 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  102/100    0.001    0.000    5.363    0.054 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1168(post)
+  300/120    0.002    0.000    5.348    0.045 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  300/120    0.002    0.000    5.345    0.045 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  300/120    0.002    0.000    5.328    0.044 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  300/120    0.001    0.000    5.312    0.044 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+       50    0.000    0.000    5.298    0.106 C:\435L\project\users_service\profiling\workload.py:83(<lambda>)
+  101/100    0.002    0.000    5.272    0.053 C:\435L\project\users_service\sprint2\optimizations.py:79(optimized_login)
+       50    0.000    0.000    4.940    0.099 C:\435L\project\users_service\models.py:121(check_password)
+       50    0.001    0.000    4.939    0.099 C:\435L\venv\Lib\site-packages\werkzeug\security.py:127(check_password_hash)
+       50    0.001    0.000    4.911    0.098 C:\435L\venv\Lib\site-packages\werkzeug\security.py:36(_hash_internal)
+       50    2.933    0.059    4.834    0.097 {built-in method _hashlib.scrypt}
+
+
+=== Top 15 by own time ===
+         640781 function calls (635761 primitive calls) in 5.306 seconds
+
+   Ordered by: internal time
+   List reduced from 861 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    2.933    0.059    4.834    0.097 {built-in method _hashlib.scrypt}
+  696/520    0.479    0.001    0.393    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      148    0.435    0.003    0.435    0.003 {method 'commit' of 'sqlite3.Connection' objects}
+       98    0.373    0.004    0.373    0.004 {method 'connect' of '_socket.socket' objects}
+  298/296    0.255    0.001    0.255    0.001 {method 'close' of 'sqlite3.Connection' objects}
+  298/275    0.140    0.000    0.145    0.001 {built-in method _sqlite3.connect}
+      196    0.048    0.000    0.081    0.000 {method 'read' of '_io.BufferedReader' objects}
+  410/344    0.041    0.000    0.040    0.000 {method 'recv_into' of '_socket.socket' objects}
+   196/98    0.029    0.000    0.043    0.000 {built-in method select.select}
+      392    0.016    0.000    0.039    0.000 {method 'sendall' of '_socket.socket' objects}
+13287/12690    0.010    0.000    0.012    0.000 {method 'encode' of 'str' objects}
+54241/53849    0.009    0.000    0.016    0.000 {built-in method builtins.isinstance}
+      250    0.008    0.000    0.008    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+      547    0.007    0.000    0.007    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+       50    0.006    0.000    0.124    0.002 C:\435L\project\users_service\sprint2\optimizations.py:116(optimized_get_all_users)
+
+

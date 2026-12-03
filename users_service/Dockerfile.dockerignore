@@ -1,0 +1,13 @@
+*
+!common
+!audit_service
+!users_service
+**/__pycache__
+**/.env
+**/*.db
+**/*.db-*
+users_service/tests
+users_service/profiling
+users_service/reports
+users_service/dist
+users_service/target

@@ -1,0 +1,329 @@
+cd .. && python -m users_service.profiling.workload timing before
+Zenab Bassam | Users service | timing profiling | before
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+{
+  "login by email": {
+    "mean_ms": 117.57,
+    "median_ms": 109.12
+  },
+  "failed login": {
+    "mean_ms": 25.61,
+    "median_ms": 22.5
+  },
+  "GET /users": {
+    "mean_ms": 9.22,
+    "median_ms": 8.96
+  },
+  "forbidden/invalid token": {
+    "mean_ms": 0.29,
+    "median_ms": 0.26
+  }
+}
+cd .. && python -m users_service.profiling.workload timing after
+Zenab Bassam | Users service | timing profiling | after
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+{
+  "login by email": {
+    "mean_ms": 95.78,
+    "median_ms": 90.82
+  },
+  "failed login": {
+    "mean_ms": 2.47,
+    "median_ms": 2.06
+  },
+  "GET /users": {
+    "mean_ms": 7.57,
+    "median_ms": 3.34
+  },
+  "forbidden/invalid token": {
+    "mean_ms": 0.28,
+    "median_ms": 0.26
+  }
+}
+cd .. && python -m users_service.profiling.workload cpu before
+Zenab Bassam | Users service | cpu profiling | before
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+=== Top 15 by cumulative time ===
+         846742 function calls (842399 primitive calls) in 8.114 seconds
+
+   Ordered by: cumulative time
+   List reduced from 854 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.002    0.000   10.453    0.052 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+      200    0.001    0.000   10.417    0.052 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+      200    0.001    0.000   10.408    0.052 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+      200    0.002    0.000   10.389    0.052 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  300/200    0.002    0.000   10.371    0.052 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  300/200    0.002    0.000   10.369    0.052 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  300/200    0.001    0.000   10.319    0.052 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  300/200    0.002    0.000   10.305    0.052 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+      2/1    0.002    0.001    8.115    8.115 C:\435L\project\users_service\profiling\workload.py:93(run)
+      100    0.000    0.000    8.112    0.081 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+       50    0.000    0.000    8.085    0.162 C:\435L\project\users_service\profiling\workload.py:87(<lambda>)
+      100    0.033    0.000    7.503    0.075 C:\435L\project\common\auth.py:83(wrapper)
+       50    0.000    0.000    4.086    0.082 C:\435L\project\users_service\models.py:121(check_password)
+       50    0.000    0.000    4.085    0.082 C:\435L\venv\Lib\site-packages\werkzeug\security.py:127(check_password_hash)
+       50    0.001    0.000    4.085    0.082 C:\435L\venv\Lib\site-packages\werkzeug\security.py:36(_hash_internal)
+
+
+=== Top 15 by own time ===
+         846742 function calls (842399 primitive calls) in 8.114 seconds
+
+   Ordered by: internal time
+   List reduced from 854 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    4.084    0.082    4.084    0.082 {built-in method _hashlib.scrypt}
+      150    1.170    0.008    1.170    0.008 {method 'commit' of 'sqlite3.Connection' objects}
+      100    0.689    0.007    0.689    0.007 {method 'connect' of '_socket.socket' objects}
+      150    0.433    0.003    0.433    0.003 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      400    0.347    0.001    0.347    0.001 {method 'close' of 'sqlite3.Connection' objects}
+      800    0.283    0.000    0.994    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      400    0.177    0.000    1.957    0.005 {built-in method _sqlite3.connect}
+      600    0.101    0.000    0.101    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+   100000    0.082    0.000    0.091    0.000 C:\435L\project\users_service\models.py:31(to_dict)
+   199/99    0.038    0.000    0.033    0.000 {built-in method select.select}
+      100    0.033    0.000    7.503    0.075 C:\435L\project\common\auth.py:83(wrapper)
+      200    0.032    0.000    0.049    0.000 {method 'read' of '_io.BufferedReader' objects}
+  430/354    0.029    0.000    0.029    0.000 {method 'recv_into' of '_socket.socket' objects}
+      150    0.028    0.000    1.609    0.011 C:\435L\project\users_service\models.py:81(get_all)
+      400    0.020    0.000    0.020    0.000 {method 'sendall' of '_socket.socket' objects}
+
+
+
+cd .. && python -m users_service.profiling.workload cpu after
+Zenab Bassam | Users service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+=== Top 15 by cumulative time ===
+         642083 function calls (636850 primitive calls) in 5.032 seconds
+
+   Ordered by: cumulative time
+   List reduced from 861 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  202/200    0.001    0.000    5.391    0.027 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  202/200    0.001    0.000    5.352    0.027 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  202/200    0.002    0.000    5.243    0.026 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  202/200    0.002    0.000    5.216    0.026 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  102/100    0.001    0.000    5.195    0.052 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1168(post)
+       50    0.000    0.000    5.127    0.103 C:\435L\project\users_service\profiling\workload.py:83(<lambda>)
+  300/101    0.002    0.000    5.054    0.050 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  300/101    0.002    0.000    4.950    0.049 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  300/101    0.002    0.000    4.932    0.049 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  299/101    0.001    0.000    4.918    0.049 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  101/100    0.002    0.000    4.896    0.049 C:\435L\project\users_service\sprint2\optimizations.py:79(optimized_login)
+       50    0.000    0.000    4.728    0.095 C:\435L\project\users_service\models.py:121(check_password)
+       50    0.000    0.000    4.728    0.095 C:\435L\venv\Lib\site-packages\werkzeug\security.py:127(check_password_hash)
+       50    0.001    0.000    4.707    0.094 C:\435L\venv\Lib\site-packages\werkzeug\security.py:36(_hash_internal)
+       50    3.003    0.060    4.559    0.091 {built-in method _hashlib.scrypt}
+
+
+=== Top 15 by own time ===
+         642083 function calls (636850 primitive calls) in 5.032 seconds
+
+   Ordered by: internal time
+   List reduced from 861 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    3.003    0.060    4.559    0.091 {built-in method _hashlib.scrypt}
+  696/496    0.478    0.001    0.333    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      148    0.412    0.003    0.412    0.003 {method 'commit' of 'sqlite3.Connection' objects}
+      298    0.236    0.001    0.236    0.001 {method 'close' of 'sqlite3.Connection' objects}
+       98    0.148    0.002    0.150    0.002 {method 'connect' of '_socket.socket' objects}
+  298/275    0.133    0.000    0.138    0.001 {built-in method _sqlite3.connect}
+      195    0.030    0.000    0.054    0.000 {method 'read' of '_io.BufferedReader' objects}
+   196/98    0.028    0.000    0.025    0.000 {built-in method select.select}
+  394/320    0.027    0.000    0.026    0.000 {method 'recv_into' of '_socket.socket' objects}
+      392    0.015    0.000    0.015    0.000 {method 'sendall' of '_socket.socket' objects}
+13287/12690    0.009    0.000    0.011    0.000 {method 'encode' of 'str' objects}
+54241/53849    0.008    0.000    0.015    0.000 {built-in method builtins.isinstance}
+      250    0.008    0.000    0.008    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+      547    0.007    0.000    0.007    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+      198    0.005    0.000    0.010    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py:1869(getproxies_environment)
+
+
+
+cd .. && python -m users_service.profiling.workload line before
+Zenab Bassam | Users service | line profiling | before
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 7.61407 s
+File: C:\435L\project\users_service\app.py
+Function: login at line 81
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    81                                           @app.route("/users/login", methods=["POST"])
+    82                                           def login():
+    83                                               """Authenticate a user and return a JWT. Route owner: Zenab Bassam."""
+    84       100          0.4      0.0      0.0      data = request.get_json(silent=True) or {}
+    85       100          0.0      0.0      0.0      login_id = str(data.get("username", "")).strip()
+    86       100          0.0      0.0      0.0      password = data.get("password", "")
+    87       100        181.8      1.8      2.4      user = UserModel.get_by_username(login_id)
+    88       100          0.0      0.0      0.0      if user is None:  # allow login by email too
+    89    200050        458.8      0.0      6.0          for row in UserModel.get_all():
+    90    200000         38.5      0.0      0.5              if row["email"] == login_id:
+    91        50          0.0      0.0      0.0                  user = row
+    92        50          7.6      0.2      0.1                  break
+    93                                           
+    94       100       4061.5     40.6     53.3      if user is None or not UserModel.check_password(user, password):
+    95       100       1294.9     12.9     17.0          audit(user["id"] if user else None, login_id or "unknown",
+    96        50          0.1      0.0      0.0                "LOGIN_FAILED", f"Failed login attempt for '{login_id}'",
+    97        50          0.0      0.0      0.0                "Warning")
+    98        50          3.2      0.1      0.0          return error("Invalid username/email or password", 401)
+    99        50          0.2      0.0      0.0      if user["status"] != "Active":
+   100                                                   audit(user["id"], user["username"], "LOGIN_BLOCKED",
+   101                                                         f"Login blocked: account is {user['status']}", "Warning")
+   102                                                   return error(f"Account is {user['status']}", 403)
+   103                                           
+   104        50        453.5      9.1      6.0      UserModel.touch_login(user["id"])
+   105       100       1102.2     11.0     14.5      audit(user["id"], user["username"], "LOGIN_SUCCESS",
+   106        50          0.0      0.0      0.0            "User logged in successfully")
+   107        50          8.6      0.2      0.1      token = create_token(user["id"], user["username"], user["role"])
+   108       150          2.7      0.0      0.0      return jsonify({"status": "success", "message": "Login successful",
+   109       100          0.0      0.0      0.0                      "token": token, "role": user["role"]}), 200
+
+Total time: 0.693225 s
+File: C:\435L\project\users_service\models.py
+Function: UserModel.get_all at line 81
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    81                                               @staticmethod
+    82                                               def get_all():
+    83                                                   """Return all users."""
+    84       150         66.8      0.4      9.6          conn = get_connection()
+    85       150        553.8      3.7     79.9          rows = conn.execute("SELECT * FROM users").fetchall()
+    86       150         72.5      0.5     10.5          conn.close()
+    87       150          0.3      0.0      0.0          return rows
+
+Total time: 0.135539 s
+File: C:\435L\project\users_service\models.py
+Function: UserModel.to_dict at line 31
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    31                                               @staticmethod
+    32                                               def to_dict(row):
+    33                                                   """Convert a row to a dict without the password hash."""
+    34    100000         17.7      0.0     13.0          if row is None:
+    35                                                       return None
+    36    100000         81.5      0.0     60.1          data = dict(row)
+    37    100000         20.6      0.0     15.2          data.pop("password_hash", None)
+    38    100000         15.8      0.0     11.6          return data
+
+
+cd .. && python -m users_service.profiling.workload line after
+Zenab Bassam | Users service | line profiling | after
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 5.30843 s
+File: C:\435L\project\users_service\sprint2\optimizations.py
+Function: optimized_login at line 79
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    79                                           def optimized_login():
+    80                                               """Same behaviour as Sprint I login. Route owner: Zenab Bassam."""
+    81       100          0.4      0.0      0.0      data = sprint1.request.get_json(silent=True) or {}
+    82       100          0.0      0.0      0.0      login_id = str(data.get("username", "")).strip()
+    83       100        479.6      4.8      9.0      user = find_by_login(login_id)
+    84                                           
+    85       150       4148.6     27.7     78.2      if user is None or not UserModel.check_password(user,
+    86        50          0.1      0.0      0.0                                                      data.get("password", "")):
+    87       100          1.2      0.0      0.0          sprint1.audit(user["id"] if user else None, login_id or "unknown",
+    88        50          0.0      0.0      0.0                        "LOGIN_FAILED", f"Failed login attempt for '{login_id}'",
+    89        50          0.0      0.0      0.0                        "Warning")
+    90        50          4.3      0.1      0.1          return sprint1.error("Invalid username/email or password", 401)
+    91        50          0.2      0.0      0.0      if user["status"] != "Active":
+    92                                                   sprint1.audit(user["id"], user["username"], "LOGIN_BLOCKED",
+    93                                                                 f"Login blocked: account is {user['status']}", "Warning")
+    94                                                   return sprint1.error(f"Account is {user['status']}", 403)
+    95                                           
+    96        50        656.2     13.1     12.4      UserModel.touch_login(user["id"])
+    97       100          2.2      0.0      0.0      sprint1.audit(user["id"], user["username"], "LOGIN_SUCCESS",
+    98        50          0.0      0.0      0.0                    "User logged in successfully")
+    99        50         11.3      0.2      0.2      token = sprint1.create_token(user["id"], user["username"], user["role"])
+   100       150          4.1      0.0      0.1      return jsonify({"status": "success", "message": "Login successful",
+   101       100          0.0      0.0      0.0                      "token": token, "role": user["role"]}), 200
+
+Total time: 0.478788 s
+File: C:\435L\project\users_service\sprint2\optimizations.py
+Function: find_by_login at line 65
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    65                                           def find_by_login(login_id):
+    66                                               """Find a user by username, then by email, using the unique indexes."""
+    67       100         41.1      0.4      8.6      conn = get_connection()
+    68       100          0.0      0.0      0.0      try:
+    69       300        361.7      1.2     75.5          row = conn.execute("SELECT * FROM users WHERE username=?",
+    70       200          0.3      0.0      0.1                             (login_id,)).fetchone()
+    71       100          0.0      0.0      0.0          if row is None:
+    72       300          4.1      0.0      0.9              row = conn.execute("SELECT * FROM users WHERE email=?",
+    73       200          0.5      0.0      0.1                                 (login_id,)).fetchone()
+    74       100          0.0      0.0      0.0          return row
+    75                                               finally:
+    76       100         71.0      0.7     14.8          conn.close()
+
+Total time: 0.194052 s
+File: C:\435L\project\users_service\sprint2\optimizations.py
+Function: list_public_users_json at line 104
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   104                                           def list_public_users_json():
+   105                                               """Return (count, JSON array text) built by SQLite, without hashes."""
+   106        50          0.3      0.0      0.1      pairs = ", ".join(f"'{c}', {c}" for c in PUBLIC_COLUMNS)
+   107        50         26.8      0.5     13.8      conn = get_connection()
+   108        50          0.0      0.0      0.0      try:
+   109       150        116.6      0.8     60.1          row = conn.execute(f"SELECT COUNT(*), json_group_array("
+   110       100          8.2      0.1      4.2                             f"json_object({pairs})) FROM users").fetchone()
+   111        50          0.1      0.0      0.0          return row[0], row[1]
+   112                                               finally:
+   113        50         42.1      0.8     21.7          conn.close()
+
+
+cd .. && python -m users_service.profiling.workload memory before
+Zenab Bassam | Users service | memory profiling | before
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 59.0,
+    "peak": 92.8
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "login by email": 10331.0,
+    "failed login": 10328.3,
+    "GET /users": 2342.1,
+    "forbidden/invalid token": 13.6,
+    "building the data for 2000 users": 2066.3
+  }
+}
+cd .. && python -m users_service.profiling.workload memory after
+Zenab Bassam | Users service | memory profiling | after
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 57.2,
+    "peak": 98.9
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "login by email": 74.7,
+    "failed login": 74.0,
+    "GET /users": 1167.7,
+    "forbidden/invalid token": 13.6,
+    "building the data for 2000 users": 389.8
+  }
+}

@@ -1,0 +1,28 @@
+python tools.py clean
+Clean done
+python tools.py build
+Build OK: users_service and common compile
+python tools.py package
+users_service\app.py
+users_service\build.py
+users_service\database.py
+users_service\models.py
+users_service\requirements.txt
+users_service\tools.py
+users_service\sprint2\__init__.py
+users_service\sprint2\app.py
+users_service\sprint2\audit_app.py
+users_service\sprint2\audit_wsgi.py
+users_service\sprint2\config.py
+users_service\sprint2\errors.py
+users_service\sprint2\health.py
+users_service\sprint2\optimizations.py
+users_service\sprint2\ratelimit.py
+users_service\sprint2\wsgi.py
+common\__init__.py
+common\auth.py
+common\db.py
+audit_service\app.py
+audit_service\database.py
+audit_service\models.py
+Package created: users_service\dist\users_service-2.0.0.zip (22 files, 21919 bytes)

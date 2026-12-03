@@ -1,0 +1,608 @@
+{
+  "info": {
+    "name": "Users Service Sprint II - Zenab Bassam",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 Setup",
+      "item": [
+        {
+          "name": "Zenab Bassam - POST /users/register - bootstrap or existing administrator (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Zenab Bassam. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Zenab Bassam zb_admin\",\n  \"username\": \"zb_admin\",\n  \"email\": \"zb_admin@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"IT\",\n  \"role\": \"Security Administrator\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('created or already there', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - login token (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_admin\",\n  \"password\": \"TestPass123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/register - create regular user (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Zenab Bassam. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Zenab Bassam zb_user_{{run}}\",\n  \"username\": \"zb_user_{{run}}\",\n  \"email\": \"zb_user_{{run}}@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"IT\",\n  \"role\": \"Regular User\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('userId', pm.response.json().user.id);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set('run', Date.now().toString().slice(-7));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - login userToken (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_user_{{run}}\",\n  \"password\": \"TestPass123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('userToken', pm.response.json().token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 HTTP status codes",
+      "item": [
+        {
+          "name": "Zenab Bassam - POST /users/register - bad email (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Zenab Bassam. Expected status 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Zenab Bassam bad\",\n  \"username\": \"bad\",\n  \"email\": \"nope\",\n  \"password\": \"TestPass123\",\n  \"department\": \"IT\",\n  \"role\": \"Regular User\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - missing password (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_admin\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - malformed JSON (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": "
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /users - no token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{usersUrl}}/users",
+            "description": "Owner: Zenab Bassam. Expected status 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - wrong password (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 401.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_admin\",\n  \"password\": \"Wrong12345\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /users - regular user lists users (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{usersUrl}}/users",
+            "description": "Owner: Zenab Bassam. Expected status 403."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 403', () => pm.response.to.have.status(403));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /users/ghost_user - unknown username (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{usersUrl}}/users/ghost_user",
+            "description": "Owner: Zenab Bassam. Expected status 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/register - duplicate username (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Zenab Bassam. Expected status 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Zenab Bassam zb_admin\",\n  \"username\": \"zb_admin\",\n  \"email\": \"zb_admin@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"IT\",\n  \"role\": \"Regular User\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 409', () => pm.response.to.have.status(409));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /users/_demo/fault - deliberate fault, no details leaked (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{faultUrl}}/users/_demo/fault",
+            "description": "Owner: Zenab Bassam. Expected status 500."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 500', () => pm.response.to.have.status(500));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - database unavailable (503)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{faultUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 503.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_admin\",\n  \"password\": \"TestPass123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 503', () => pm.response.to.have.status(503));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 Health and readiness",
+      "item": [
+        {
+          "name": "Zenab Bassam - GET /health - liveness (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{usersUrl}}/health",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /ready - ready (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{usersUrl}}/ready",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /ready - unready, database down (503)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{faultUrl}}/ready",
+            "description": "Owner: Zenab Bassam. Expected status 503."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 503', () => pm.response.to.have.status(503));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 Secure configuration",
+      "item": [
+        {
+          "name": "Zenab Bassam - GET /users - token signed with the old source-code key is refused (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{oldKeyToken}}"
+              }
+            ],
+            "url": "{{usersUrl}}/users",
+            "description": "Owner: Zenab Bassam. Expected status 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 Rate limiting",
+      "item": [
+        {
+          "name": "Zenab Bassam - GET /health - permitted request (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{usersUrl}}/health",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - login blocked after the limit (429)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 429.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"nobody\",\n  \"password\": \"Wrong12345\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status 429', () => pm.response.to.have.status(429));",
+                  "pm.test('Retry-After header', () => pm.response.to.have.header('Retry-After'));"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const url = pm.collectionVariables.get('usersUrl') + '/users/login';",
+                  "const send = n => { if (n === 0) return; pm.sendRequest({url: url, method: 'POST',",
+                  "  header: {'Content-Type': 'application/json'},",
+                  "  body: {mode: 'raw', raw: JSON.stringify({username: 'nobody', password: 'Wrong12345'})}},",
+                  "  () => send(n - 1)); };",
+                  "send(10);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "faultUrl",
+      "value": "http://localhost:5011"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "run",
+      "value": ""
+    },
+    {
+      "key": "oldKeyToken",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjogMSwgInVzZXJuYW1lIjogInpiX2FkbWluIiwgInJvbGUiOiAiU2VjdXJpdHkgQWRtaW5pc3RyYXRvciIsICJleHAiOiA0MTAyNDQ0ODAwfQ.1t8ooGExgs1vwJ7FFSGotMh9GajdDpP750Abz2T0Xsk"
+    }
+  ]
+}
