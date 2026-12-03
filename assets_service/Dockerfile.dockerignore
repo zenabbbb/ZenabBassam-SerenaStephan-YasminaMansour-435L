@@ -1,0 +1,12 @@
+*
+!common
+!assets_service
+**/__pycache__
+**/.env
+**/*.db
+**/*.db-*
+assets_service/tests
+assets_service/profiling
+assets_service/reports
+assets_service/dist
+assets_service/target

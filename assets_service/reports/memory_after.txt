@@ -1,0 +1,16 @@
+Zenab Bassam | Assets service | memory profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 56.1,
+    "peak": 61.4
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "search type+criticality": 389.9,
+    "GET /assets": 4319.6,
+    "GET /assets/{id}": 16.9,
+    "forbidden request (403)": 12.7,
+    "building the data for 5000 assets": 1437.8
+  }
+}

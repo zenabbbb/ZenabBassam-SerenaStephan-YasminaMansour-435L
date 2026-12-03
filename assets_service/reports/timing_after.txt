@@ -1,0 +1,21 @@
+Zenab Bassam | Assets service | timing profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+{
+  "search type+criticality": {
+    "mean_ms": 2.57,
+    "median_ms": 2.51
+  },
+  "GET /assets": {
+    "mean_ms": 6.0,
+    "median_ms": 6.03
+  },
+  "GET /assets/{id}": {
+    "mean_ms": 0.42,
+    "median_ms": 0.4
+  },
+  "forbidden request (403)": {
+    "mean_ms": 0.25,
+    "median_ms": 0.24
+  }
+}

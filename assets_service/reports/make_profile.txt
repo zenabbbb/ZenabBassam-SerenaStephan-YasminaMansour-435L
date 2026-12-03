@@ -1,0 +1,322 @@
+cd .. && python -m assets_service.profiling.workload timing before
+Zenab Bassam | Assets service | timing profiling | before
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+{
+  "search type+criticality": {
+    "mean_ms": 4.12,
+    "median_ms": 4.08
+  },
+  "GET /assets": {
+    "mean_ms": 24.07,
+    "median_ms": 23.39
+  },
+  "GET /assets/{id}": {
+    "mean_ms": 1.96,
+    "median_ms": 1.91
+  },
+  "forbidden request (403)": {
+    "mean_ms": 37.85,
+    "median_ms": 22.6
+  }
+}
+cd .. && python -m assets_service.profiling.workload timing after
+Zenab Bassam | Assets service | timing profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+{
+  "search type+criticality": {
+    "mean_ms": 2.56,
+    "median_ms": 2.53
+  },
+  "GET /assets": {
+    "mean_ms": 5.55,
+    "median_ms": 5.5
+  },
+  "GET /assets/{id}": {
+    "mean_ms": 0.39,
+    "median_ms": 0.38
+  },
+  "forbidden request (403)": {
+    "mean_ms": 0.27,
+    "median_ms": 0.24
+  }
+}
+cd .. && python -m assets_service.profiling.workload cpu before
+Zenab Bassam | Assets service | cpu profiling | before
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+=== Top 15 by cumulative time ===
+         484303 function calls (479560 primitive calls) in 2.760 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1024 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  201/151    0.001    0.000    2.509    0.017 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+  201/151    0.002    0.000    2.498    0.017 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  201/151    0.001    0.000    2.477    0.016 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  201/151    0.002    0.000    2.474    0.016 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  201/151    0.001    0.000    2.452    0.016 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  251/151    0.002    0.000    2.448    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  251/151    0.002    0.000    2.433    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  251/151    0.001    0.000    2.409    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  251/151    0.001    0.000    2.388    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  201/151    0.030    0.000    2.385    0.016 C:\435L\project\common\auth.py:83(wrapper)
+       50    0.000    0.000    1.234    0.025 C:\435L\project\assets_service\profiling\workload.py:98(<lambda>)
+       50    0.009    0.000    1.164    0.023 C:\435L\project\assets_service\app.py:82(get_all_assets)
+       50    0.001    0.000    1.013    0.020 C:\435L\venv\Lib\site-packages\requests\adapters.py:634(send)
+       50    0.001    0.000    0.790    0.016 C:\435L\venv\Lib\site-packages\urllib3\connectionpool.py:598(urlopen)
+       50    0.001    0.000    0.787    0.016 C:\435L\venv\Lib\site-packages\urllib3\connectionpool.py:383(_make_request)
+
+
+=== Top 15 by own time ===
+         484303 function calls (479560 primitive calls) in 2.760 seconds
+
+   Ordered by: internal time
+   List reduced from 1024 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      100    0.465    0.005    0.465    0.005 {method 'fetchall' of 'sqlite3.Cursor' objects}
+       50    0.439    0.009    0.439    0.009 {method 'connect' of '_socket.socket' objects}
+      300    0.406    0.001    0.406    0.001 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+       50    0.344    0.007    0.344    0.007 {method 'commit' of 'sqlite3.Connection' objects}
+       50    0.225    0.004    0.717    0.014 C:\435L\project\assets_service\models.py:63(get_all)
+      200    0.176    0.001    0.176    0.001 {method 'close' of 'sqlite3.Connection' objects}
+    390/9    0.140    0.000    0.003    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+    161/8    0.043    0.000    0.003    0.000 {built-in method _sqlite3.connect}
+  201/151    0.030    0.000    2.385    0.016 C:\435L\project\common\auth.py:83(wrapper)
+      250    0.029    0.000    0.468    0.002 C:\435L\venv\Lib\site-packages\flask\json\provider.py:189(response)
+9950/9450    0.023    0.000    0.024    0.000 {method 'encode' of 'str' objects}
+    99/49    0.021    0.000    0.018    0.000 {built-in method select.select}
+  223/189    0.016    0.000    0.015    0.000 {method 'recv_into' of '_socket.socket' objects}
+      100    0.015    0.000    0.024    0.000 {method 'read' of '_io.BufferedReader' objects}
+      200    0.012    0.000    0.012    0.000 {method 'sendall' of '_socket.socket' objects}
+
+
+
+cd .. && python -m assets_service.profiling.workload cpu after
+Zenab Bassam | Assets service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+=== Top 15 by cumulative time ===
+         279692 function calls (276301 primitive calls) in 0.584 seconds
+
+   Ordered by: cumulative time
+   List reduced from 479 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    0.000    0.000    0.307    0.006 C:\435L\project\assets_service\profiling\workload.py:98(<lambda>)
+       50    0.017    0.000    0.263    0.005 C:\435L\project\assets_service\sprint2\optimizations.py:110(optimized_get_all_assets)
+       50    0.000    0.000    0.227    0.005 C:\435L\project\assets_service\sprint2\optimizations.py:97(list_assets_json)
+      151    0.205    0.001    0.210    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+       50    0.044    0.001    0.108    0.002 {method 'fetchall' of 'sqlite3.Cursor' objects}
+       50    0.000    0.000    0.040    0.001 C:\435L\project\assets_service\profiling\workload.py:100(<lambda>)
+      200    0.001    0.000    0.033    0.000 C:\435L\venv\Lib\site-packages\flask\testing.py:193(_request_from_builder_args)
+      200    0.001    0.000    0.032    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jwt.py:305(decode)
+      200    0.001    0.000    0.032    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jwt.py:176(decode_complete)
+      200    0.001    0.000    0.027    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:222(decode_complete)
+      150    0.000    0.000    0.026    0.000 C:\435L\venv\Lib\site-packages\flask\json\__init__.py:138(jsonify)
+      150    0.001    0.000    0.025    0.000 C:\435L\venv\Lib\site-packages\flask\json\provider.py:189(response)
+      400    0.001    0.000    0.025    0.000 C:\435L\venv\Lib\site-packages\werkzeug\wrappers\response.py:144(__init__)
+      100    0.024    0.000    0.024    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+    152/7    0.000    0.000    0.023    0.003 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+
+
+=== Top 15 by own time ===
+         279692 function calls (276301 primitive calls) in 0.584 seconds
+
+   Ordered by: internal time
+   List reduced from 479 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      151    0.205    0.001    0.210    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+     49/1    0.055    0.001    0.001    0.001 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py:1013(run)
+       50    0.044    0.001    0.108    0.002 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      100    0.024    0.000    0.024    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+6500/6100    0.020    0.000    0.022    0.000 {method 'encode' of 'str' objects}
+      150    0.018    0.000    0.018    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+       50    0.017    0.000    0.263    0.005 C:\435L\project\assets_service\sprint2\optimizations.py:110(optimized_get_all_assets)
+     37/2    0.009    0.000    0.008    0.004 C:\435L\project\assets_service\models.py:93(search)
+    151/4    0.007    0.000    0.013    0.003 C:\435L\project\common\auth.py:83(wrapper)
+      201    0.007    0.000    0.007    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       13    0.006    0.000    0.006    0.000 {method 'recv_into' of '_socket.socket' objects}
+    34037    0.004    0.000    0.006    0.000 {built-in method builtins.isinstance}
+      600    0.004    0.000    0.012    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:326(_decode_base64url_segment)
+       13    0.004    0.000    0.010    0.001 {method 'read' of '_io.BufferedReader' objects}
+    37300    0.003    0.000    0.003    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:341(<genexpr>)
+
+
+
+cd .. && python -m assets_service.profiling.workload line before
+Zenab Bassam | Assets service | line profiling | before
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.169766 s
+File: C:\435L\project\assets_service\models.py
+Function: AssetModel.search at line 93
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    93                                               @staticmethod
+    94                                               def search(name=None, asset_type=None, ip_address=None, department=None,
+    95                                                          criticality=None):
+    96                                                   """Filter assets. Only the filters that are provided are applied."""
+    97        50          0.1      0.0      0.0          sql, params = "SELECT * FROM assets WHERE 1=1", []
+    98        50          0.0      0.0      0.0          if name:
+    99                                                       sql += " AND name LIKE ?"
+   100                                                       params.append(f"%{name}%")
+   101        50          0.0      0.0      0.0          if asset_type:
+   102        50          0.0      0.0      0.0              sql += " AND asset_type=? COLLATE NOCASE"
+   103        50          0.0      0.0      0.0              params.append(asset_type)
+   104        50          0.0      0.0      0.0          if ip_address:
+   105                                                       sql += " AND ip_address LIKE ?"
+   106                                                       params.append(f"%{ip_address}%")
+   107        50          0.0      0.0      0.0          if department:
+   108                                                       sql += " AND department LIKE ?"
+   109                                                       params.append(f"%{department}%")
+   110        50          0.0      0.0      0.0          if criticality:
+   111        50          0.0      0.0      0.0              sql += " AND criticality=? COLLATE NOCASE"
+   112        50          0.0      0.0      0.0              params.append(criticality)
+   113        50         50.9      1.0     30.0          conn = get_connection()
+   114        50         85.6      1.7     50.4          rows = conn.execute(sql + " ORDER BY id", params).fetchall()
+   115        50         22.6      0.5     13.3          conn.close()
+   116        50         10.5      0.2      6.2          return [dict(r) for r in rows]
+
+Total time: 0.100261 s
+File: C:\435L\project\common\db.py
+Function: get_connection at line 48
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    48                                           def get_connection():
+    49                                               """Return a connection to the shared database with foreign keys enforced."""
+    50       200         96.7      0.5     96.4      conn = sqlite3.connect(DB_PATH, timeout=10)
+    51       200          0.1      0.0      0.1      conn.row_factory = sqlite3.Row
+    52       200          3.4      0.0      3.4      conn.execute("PRAGMA foreign_keys = ON")  # SQLite ignores FKs without this
+    53       200          0.1      0.0      0.1      return conn
+
+Total time: 0.730796 s
+File: C:\435L\project\assets_service\models.py
+Function: AssetModel.get_all at line 63
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    63                                               @staticmethod
+    64                                               def get_all():
+    65                                                   """Return all assets."""
+    66        50         13.3      0.3      1.8          conn = get_connection()
+    67        50        476.3      9.5     65.2          rows = conn.execute("SELECT * FROM assets ORDER BY id").fetchall()
+    68        50         31.7      0.6      4.3          conn.close()
+    69        50        209.5      4.2     28.7          return [dict(r) for r in rows]
+
+
+cd .. && python -m assets_service.profiling.workload line after
+Zenab Bassam | Assets service | line profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.0862143 s
+File: C:\435L\project\assets_service\models.py
+Function: AssetModel.search at line 93
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    93                                               @staticmethod
+    94                                               def search(name=None, asset_type=None, ip_address=None, department=None,
+    95                                                          criticality=None):
+    96                                                   """Filter assets. Only the filters that are provided are applied."""
+    97        50          0.0      0.0      0.1          sql, params = "SELECT * FROM assets WHERE 1=1", []
+    98        50          0.0      0.0      0.0          if name:
+    99                                                       sql += " AND name LIKE ?"
+   100                                                       params.append(f"%{name}%")
+   101        50          0.0      0.0      0.0          if asset_type:
+   102        50          0.0      0.0      0.0              sql += " AND asset_type=? COLLATE NOCASE"
+   103        50          0.1      0.0      0.1              params.append(asset_type)
+   104        50          0.0      0.0      0.0          if ip_address:
+   105                                                       sql += " AND ip_address LIKE ?"
+   106                                                       params.append(f"%{ip_address}%")
+   107        50          0.0      0.0      0.0          if department:
+   108                                                       sql += " AND department LIKE ?"
+   109                                                       params.append(f"%{department}%")
+   110        50          0.0      0.0      0.0          if criticality:
+   111        50          0.0      0.0      0.0              sql += " AND criticality=? COLLATE NOCASE"
+   112        50          0.0      0.0      0.0              params.append(criticality)
+   113        50          1.2      0.0      1.4          conn = get_connection()
+   114        50         76.0      1.5     88.2          rows = conn.execute(sql + " ORDER BY id", params).fetchall()
+   115        50          0.1      0.0      0.2          conn.close()
+   116        50          8.6      0.2     10.0          return [dict(r) for r in rows]
+
+Total time: 0.0014181 s
+File: C:\435L\project\assets_service\sprint2\optimizations.py
+Function: get_reused_connection at line 78
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    78                                           def get_reused_connection():
+    79                                               """Return this thread's connection to the current database."""
+    80       150          0.2      0.0     11.2      path = common.db.DB_PATH
+    81       150          0.1      0.0      8.1      if getattr(_local, "path", None) != path:
+    82         1          0.9      0.9     61.2          conn = sqlite3.connect(path, timeout=10, factory=ReusableConnection)
+    83         1          0.0      0.0      0.1          conn.row_factory = sqlite3.Row
+    84         1          0.0      0.0      1.2          conn.execute("PRAGMA foreign_keys = ON")
+    85         1          0.0      0.0      0.1          _local.conn, _local.path = conn, path
+    86       150          0.2      0.0     15.6      _local.conn.close()  # drop a transaction left by a failed request
+    87       150          0.0      0.0      2.5      return _local.conn
+
+Total time: 0.214148 s
+File: C:\435L\project\assets_service\sprint2\optimizations.py
+Function: list_assets_json at line 97
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    97                                           def list_assets_json():
+    98                                               """Return (count, JSON array text) built by SQLite, ordered by id."""
+    99        50          0.3      0.0      0.2      pairs = ", ".join(f"'{c}', {c}" for c in COLUMNS)
+   100        50          0.2      0.0      0.1      conn = models.get_connection()
+   101        50          0.0      0.0      0.0      try:
+   102       150        191.5      1.3     89.4          row = conn.execute(
+   103        50          0.0      0.0      0.0              f"SELECT COUNT(*), json_group_array(json_object({pairs})) "
+   104        50         21.9      0.4     10.2              "FROM (SELECT * FROM assets ORDER BY id)").fetchone()
+   105        50          0.1      0.0      0.0          return row[0], row[1]
+   106                                               finally:
+   107        50          0.1      0.0      0.1          conn.close()
+
+
+cd .. && python -m assets_service.profiling.workload memory before
+Zenab Bassam | Assets service | memory profiling | before
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 61.2,
+    "peak": 67.5
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "search type+criticality": 390.5,
+    "GET /assets": 8345.1,
+    "GET /assets/{id}": 16.8,
+    "forbidden request (403)": 10075.1,
+    "building the data for 5000 assets": 6183.0
+  }
+}
+cd .. && python -m assets_service.profiling.workload memory after
+Zenab Bassam | Assets service | memory profiling | after
+Python 3.14.2 on Windows 11 | 5000 assets, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 57.8,
+    "peak": 65.4
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "search type+criticality": 390.0,
+    "GET /assets": 4319.7,
+    "GET /assets/{id}": 16.8,
+    "forbidden request (403)": 12.7,
+    "building the data for 5000 assets": 1437.8
+  }
+}
