@@ -1,0 +1,71 @@
+Zenab Bassam | Users service | line profiling | after
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 5.01924 s
+File: C:\435L\project\users_service\sprint2\optimizations.py
+Function: optimized_login at line 79
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    79                                           def optimized_login():
+    80                                               """Same behaviour as Sprint I login. Route owner: Zenab Bassam."""
+    81       100          0.4      0.0      0.0      data = sprint1.request.get_json(silent=True) or {}
+    82       100          0.1      0.0      0.0      login_id = str(data.get("username", "")).strip()
+    83       100        498.0      5.0      9.9      user = find_by_login(login_id)
+    84                                           
+    85       150       4317.0     28.8     86.0      if user is None or not UserModel.check_password(user,
+    86        50          0.1      0.0      0.0                                                      data.get("password", "")):
+    87       100          1.0      0.0      0.0          sprint1.audit(user["id"] if user else None, login_id or "unknown",
+    88        50          0.0      0.0      0.0                        "LOGIN_FAILED", f"Failed login attempt for '{login_id}'",
+    89        50          0.0      0.0      0.0                        "Warning")
+    90        50          4.1      0.1      0.1          return sprint1.error("Invalid username/email or password", 401)
+    91        50          0.2      0.0      0.0      if user["status"] != "Active":
+    92                                                   sprint1.audit(user["id"], user["username"], "LOGIN_BLOCKED",
+    93                                                                 f"Login blocked: account is {user['status']}", "Warning")
+    94                                                   return sprint1.error(f"Account is {user['status']}", 403)
+    95                                           
+    96        50        179.2      3.6      3.6      UserModel.touch_login(user["id"])
+    97       100          2.2      0.0      0.0      sprint1.audit(user["id"], user["username"], "LOGIN_SUCCESS",
+    98        50          0.0      0.0      0.0                    "User logged in successfully")
+    99        50         12.1      0.2      0.2      token = sprint1.create_token(user["id"], user["username"], user["role"])
+   100       150          4.9      0.0      0.1      return jsonify({"status": "success", "message": "Login successful",
+   101       100          0.0      0.0      0.0                      "token": token, "role": user["role"]}), 200
+
+Total time: 0.496836 s
+File: C:\435L\project\users_service\sprint2\optimizations.py
+Function: find_by_login at line 65
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    65                                           def find_by_login(login_id):
+    66                                               """Find a user by username, then by email, using the unique indexes."""
+    67       100         47.4      0.5      9.5      conn = get_connection()
+    68       100          0.0      0.0      0.0      try:
+    69       300        356.7      1.2     71.8          row = conn.execute("SELECT * FROM users WHERE username=?",
+    70       200          0.4      0.0      0.1                             (login_id,)).fetchone()
+    71       100          0.0      0.0      0.0          if row is None:
+    72       300         11.0      0.0      2.2              row = conn.execute("SELECT * FROM users WHERE email=?",
+    73       200          0.5      0.0      0.1                                 (login_id,)).fetchone()
+    74       100          0.0      0.0      0.0          return row
+    75                                               finally:
+    76       100         80.9      0.8     16.3          conn.close()
+
+Total time: 0.202597 s
+File: C:\435L\project\users_service\sprint2\optimizations.py
+Function: list_public_users_json at line 104
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   104                                           def list_public_users_json():
+   105                                               """Return (count, JSON array text) built by SQLite, without hashes."""
+   106        50          0.3      0.0      0.1      pairs = ", ".join(f"'{c}', {c}" for c in PUBLIC_COLUMNS)
+   107        50         24.4      0.5     12.0      conn = get_connection()
+   108        50          0.0      0.0      0.0      try:
+   109       150        147.8      1.0     73.0          row = conn.execute(f"SELECT COUNT(*), json_group_array("
+   110       100          9.3      0.1      4.6                             f"json_object({pairs})) FROM users").fetchone()
+   111        50          0.1      0.0      0.0          return row[0], row[1]
+   112                                               finally:
+   113        50         20.8      0.4     10.2          conn.close()
+

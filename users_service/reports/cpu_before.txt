@@ -1,0 +1,51 @@
+Zenab Bassam | Users service | cpu profiling | before
+Python 3.14.2 on Windows 11 | 2000 users, 50 rounds
+
+=== Top 15 by cumulative time ===
+         845337 function calls (841026 primitive calls) in 8.102 seconds
+
+   Ordered by: cumulative time
+   List reduced from 854 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.002    0.000   10.350    0.052 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+      200    0.001    0.000   10.312    0.052 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+      200    0.001    0.000   10.303    0.052 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+      200    0.002    0.000   10.284    0.051 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  300/200    0.002    0.000   10.266    0.051 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  300/200    0.003    0.000   10.265    0.051 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  300/200    0.002    0.000   10.212    0.051 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  300/200    0.002    0.000   10.198    0.051 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+      2/1    0.003    0.002    8.102    8.102 C:\435L\project\users_service\profiling\workload.py:93(run)
+      100    0.000    0.000    8.098    0.081 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+       50    0.000    0.000    8.070    0.161 C:\435L\project\users_service\profiling\workload.py:87(<lambda>)
+      100    0.033    0.000    7.933    0.079 C:\435L\project\common\auth.py:83(wrapper)
+       50    0.000    0.000    4.263    0.085 C:\435L\project\users_service\models.py:121(check_password)
+       50    0.000    0.000    4.262    0.085 C:\435L\venv\Lib\site-packages\werkzeug\security.py:127(check_password_hash)
+       50    0.001    0.000    4.262    0.085 C:\435L\venv\Lib\site-packages\werkzeug\security.py:36(_hash_internal)
+
+
+=== Top 15 by own time ===
+         845337 function calls (841026 primitive calls) in 8.102 seconds
+
+   Ordered by: internal time
+   List reduced from 854 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    4.261    0.085    4.261    0.085 {built-in method _hashlib.scrypt}
+      150    0.957    0.006    0.957    0.006 {method 'commit' of 'sqlite3.Connection' objects}
+      100    0.607    0.006    0.607    0.006 {method 'connect' of '_socket.socket' objects}
+      150    0.454    0.003    0.454    0.003 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      400    0.382    0.001    0.382    0.001 {method 'close' of 'sqlite3.Connection' objects}
+      800    0.320    0.000    0.792    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      400    0.137    0.000    2.132    0.005 {built-in method _sqlite3.connect}
+      600    0.111    0.000    0.111    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+   100000    0.086    0.000    0.094    0.000 C:\435L\project\users_service\models.py:31(to_dict)
+  429/364    0.038    0.000    0.037    0.000 {method 'recv_into' of '_socket.socket' objects}
+   199/99    0.036    0.000    0.031    0.000 {built-in method select.select}
+      200    0.035    0.000    0.058    0.000 {method 'read' of '_io.BufferedReader' objects}
+      100    0.033    0.000    7.933    0.079 C:\435L\project\common\auth.py:83(wrapper)
+      150    0.029    0.000    1.804    0.012 C:\435L\project\users_service\models.py:81(get_all)
+       50    0.019    0.000    1.587    0.032 C:\435L\project\users_service\app.py:171(get_all_users)
+
+
