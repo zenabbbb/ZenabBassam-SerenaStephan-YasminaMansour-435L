@@ -1,0 +1,25 @@
+Zenab Bassam | Audit service | timing profiling | after
+Python 3.14.2 on Windows 11 | 10000 logs, 50 rounds
+
+{
+  "write log (internal)": {
+    "mean_ms": 1.28,
+    "median_ms": 1.22
+  },
+  "GET /logs": {
+    "mean_ms": 7.88,
+    "median_ms": 7.79
+  },
+  "GET /logs/{id}": {
+    "mean_ms": 0.39,
+    "median_ms": 0.39
+  },
+  "search severity+service": {
+    "mean_ms": 2.81,
+    "median_ms": 2.6
+  },
+  "forbidden request (403)": {
+    "mean_ms": 1.39,
+    "median_ms": 1.36
+  }
+}
