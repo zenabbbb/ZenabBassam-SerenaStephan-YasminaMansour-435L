@@ -1,0 +1,25 @@
+python tools.py env
+.env created with random secrets (values not shown)
+python tools.py clean
+Clean done
+python tools.py build
+Build OK: vulnerabilities_service and common compile
+python tools.py package
+vulnerabilities_service\app.py
+vulnerabilities_service\build.py
+vulnerabilities_service\database.py
+vulnerabilities_service\models.py
+vulnerabilities_service\requirements.txt
+vulnerabilities_service\tools.py
+vulnerabilities_service\sprint2\__init__.py
+vulnerabilities_service\sprint2\app.py
+vulnerabilities_service\sprint2\base.py
+vulnerabilities_service\sprint2\config.py
+vulnerabilities_service\sprint2\dependency.py
+vulnerabilities_service\sprint2\errors.py
+vulnerabilities_service\sprint2\optimizations.py
+vulnerabilities_service\sprint2\wsgi.py
+common\__init__.py
+common\auth.py
+common\db.py
+Package created: vulnerabilities_service\dist\vulnerabilities_service-2.0.0.zip (17 files, 18503 bytes)

@@ -1,0 +1,9 @@
+[run]
+data_file = vulnerabilities_service/reports/.coverage
+omit =
+    */vulnerabilities_service/tests/*
+    */vulnerabilities_service/profiling/*
+    */vulnerabilities_service/build.py
+    */vulnerabilities_service/tools.py
+    */users_service/*
+    */audit_service/*

@@ -1,0 +1,18 @@
+# Sprint I Users and Audit services, used as dependencies only.
+# Author of this file: Yasmina Mansour
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+
+COPY vulnerabilities_service/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+
+COPY common ./common
+COPY users_service/app.py users_service/models.py users_service/database.py ./users_service/
+COPY audit_service/app.py audit_service/models.py audit_service/database.py ./audit_service/
+COPY vulnerabilities_service/sprint2/config.py vulnerabilities_service/sprint2/dependency.py ./vulnerabilities_service/sprint2/
+
+RUN useradd --create-home app && mkdir /data && chown app /data
+USER app
+ENV DB_PATH=/data/security.db

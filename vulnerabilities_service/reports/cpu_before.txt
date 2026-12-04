@@ -1,0 +1,51 @@
+Yasmina Mansour | Vulnerabilities service | cpu profiling | before
+Python 3.14.2 on Windows 11 | 5000 vulnerabilities and assets, 50 rounds
+
+=== Top 15 by cumulative time ===
+         1017913 function calls (1011718 primitive calls) in 5.268 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1048 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  251/250    0.002    0.000    8.016    0.032 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  251/250    0.002    0.000    7.992    0.032 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  251/250    0.003    0.000    7.967    0.032 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  251/250    0.002    0.000    7.920    0.032 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  401/250    0.005    0.000    7.914    0.032 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  401/250    0.004    0.000    7.884    0.032 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  401/250    0.002    0.000    7.855    0.031 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  401/250    0.002    0.000    7.785    0.031 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  251/250    0.030    0.000    7.778    0.031 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+      150    0.001    0.000    6.252    0.042 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+       50    0.000    0.000    4.993    0.100 C:\435L\yasmina\project\vulnerabilities_service\profiling\workload.py:108(<lambda>)
+       50    0.010    0.000    4.897    0.098 C:\435L\yasmina\project\vulnerabilities_service\app.py:61(get_vulnerabilities)
+      550    0.003    0.000    2.785    0.005 C:\435L\yasmina\project\common\db.py:48(get_connection)
+       50    0.001    0.000    2.668    0.053 C:\435L\yasmina\project\vulnerabilities_service\models.py:61(create)
+  151/150    0.003    0.000    2.618    0.017 C:\435L\yasmina\project\common\auth.py:50(log_event)
+
+
+=== Top 15 by own time ===
+         1017913 function calls (1011718 primitive calls) in 5.268 seconds
+
+   Ordered by: internal time
+   List reduced from 1048 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      150    0.955    0.006    0.955    0.006 {method 'connect' of '_socket.socket' objects}
+      250    0.914    0.004    0.914    0.004 {method 'commit' of 'sqlite3.Connection' objects}
+      550    0.535    0.001    0.535    0.001 {method 'close' of 'sqlite3.Connection' objects}
+      100    0.461    0.005    0.483    0.005 {method 'fetchall' of 'sqlite3.Cursor' objects}
+     1100    0.433    0.000    0.963    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      650    0.422    0.001    0.422    0.001 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+      550    0.235    0.000    1.047    0.002 {built-in method _sqlite3.connect}
+       50    0.213    0.004    1.609    0.032 C:\435L\yasmina\project\vulnerabilities_service\models.py:85(get_all)
+      300    0.051    0.000    0.082    0.000 {method 'read' of '_io.BufferedReader' objects}
+  298/149    0.050    0.000    0.047    0.000 {built-in method select.select}
+  646/551    0.043    0.000    0.042    0.000 {method 'recv_into' of '_socket.socket' objects}
+      400    0.032    0.000    0.493    0.001 C:\435L\venv\Lib\site-packages\flask\json\provider.py:189(response)
+  251/250    0.030    0.000    7.778    0.031 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+      600    0.028    0.000    0.034    0.000 {method 'sendall' of '_socket.socket' objects}
+18750/17950    0.024    0.000    0.028    0.000 {method 'encode' of 'str' objects}
+
+

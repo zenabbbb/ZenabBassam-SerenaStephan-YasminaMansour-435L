@@ -1,0 +1,61 @@
+Yasmina Mansour | Vulnerabilities service | line profiling | before
+Python 3.14.2 on Windows 11 | 5000 vulnerabilities and assets, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.14281 s
+File: C:\435L\yasmina\project\vulnerabilities_service\models.py
+Function: VulnerabilityModel.find_asset_id at line 51
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    51                                               @staticmethod
+    52                                               def find_asset_id(affected_asset):
+    53                                                   """Return the id of the asset matching this name or id, or None."""
+    54        50         56.5      1.1     39.6          conn = get_connection()
+    55       150         64.1      0.4     44.9          row = conn.execute("SELECT id FROM assets WHERE name = ? "
+    56                                                                      "OR CAST(id AS TEXT) = ?",
+    57       100          0.4      0.0      0.3                             (affected_asset, affected_asset)).fetchone()
+    58        50         21.7      0.4     15.2          conn.close()
+    59        50          0.2      0.0      0.1          return row["id"] if row else None
+
+Total time: 0.757229 s
+File: C:\435L\yasmina\project\vulnerabilities_service\models.py
+Function: VulnerabilityModel.get_all at line 85
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    85                                               @staticmethod
+    86                                               def get_all():
+    87        50         55.0      1.1      7.3          conn = get_connection()
+    88        50        482.0      9.6     63.7          rows = conn.execute("SELECT * FROM vulnerabilities ORDER BY id").fetchall()
+    89        50         27.7      0.6      3.7          conn.close()
+    90        50        192.6      3.9     25.4          return [dict(r) for r in rows]
+
+Total time: 0.150081 s
+File: C:\435L\yasmina\project\vulnerabilities_service\models.py
+Function: VulnerabilityModel.search at line 92
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    92                                               @staticmethod
+    93                                               def search(cve=None, severity=None, asset=None, status=None):
+    94        50          0.1      0.0      0.0          query = "SELECT * FROM vulnerabilities WHERE 1=1"
+    95        50          0.0      0.0      0.0          params = []
+    96        50          0.0      0.0      0.0          if cve:
+    97                                                       query += " AND cve_id LIKE ?"
+    98                                                       params.append(f"%{cve}%")
+    99        50          0.0      0.0      0.0          if severity:
+   100        50          0.0      0.0      0.0              query += " AND severity = ?"
+   101        50          0.0      0.0      0.0              params.append(severity)
+   102        50          0.0      0.0      0.0          if asset:
+   103                                                       query += " AND affected_asset LIKE ?"
+   104                                                       params.append(f"%{asset}%")
+   105        50          0.0      0.0      0.0          if status:
+   106        50          0.0      0.0      0.0              query += " AND status = ?"
+   107        50          0.0      0.0      0.0              params.append(status)
+   108        50         22.1      0.4     14.7          conn = get_connection()
+   109        50         95.3      1.9     63.5          rows = conn.execute(query + " ORDER BY id", params).fetchall()
+   110        50         21.7      0.4     14.5          conn.close()
+   111        50         10.8      0.2      7.2          return [dict(r) for r in rows]
+

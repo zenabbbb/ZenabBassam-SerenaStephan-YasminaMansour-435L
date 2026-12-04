@@ -1,0 +1,34 @@
+cd .. && python -m pytest vulnerabilities_service/tests -q -p no:cacheprovider --cov=vulnerabilities_service --cov=common --cov-config=vulnerabilities_service/.coveragerc --cov-report=term-missing --cov-report=html:vulnerabilities_service/reports/htmlcov
+........................................................................ [ 37%]
+........................................................................ [ 74%]
+.................................................                        [100%]
+============================== warnings summary ===============================
+vulnerabilities_service/tests/test_sprint2.py::test_token_signed_with_source_code_key_is_refused[sprint1-path]
+vulnerabilities_service/tests/test_sprint2.py::test_token_signed_with_source_code_key_is_refused[optimized]
+  C:\435L\venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 25 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.2-final-0 _______________
+
+Name                                               Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------
+common\__init__.py                                     0      0   100%
+common\auth.py                                        42      3    93%   71-72, 93
+common\db.py                                          20      1    95%   70
+vulnerabilities_service\app.py                       114      1    99%   192
+vulnerabilities_service\database.py                   10      0   100%
+vulnerabilities_service\models.py                     98      0   100%
+vulnerabilities_service\sprint2\__init__.py            0      0   100%
+vulnerabilities_service\sprint2\app.py                40      2    95%   64-66
+vulnerabilities_service\sprint2\base.py                8      0   100%
+vulnerabilities_service\sprint2\config.py             29      0   100%
+vulnerabilities_service\sprint2\dependency.py         26      0   100%
+vulnerabilities_service\sprint2\errors.py             64      0   100%
+vulnerabilities_service\sprint2\optimizations.py      98      0   100%
+vulnerabilities_service\sprint2\wsgi.py                4      4     0%   5-11
+--------------------------------------------------------------------------------
+TOTAL                                                553     11    98%
+Coverage HTML written to dir vulnerabilities_service/reports/htmlcov
+193 passed, 2 warnings in 8.72s
