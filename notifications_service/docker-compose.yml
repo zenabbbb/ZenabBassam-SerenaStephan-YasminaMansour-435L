@@ -1,0 +1,104 @@
+# Notifications service and its dependencies. Author: Yasmina Mansour
+# Run from notifications_service/:  docker compose up -d --build
+# Users issues the login tokens and confirms recipients; Audit stores events.
+name: sirm-notifications
+
+x-env: &env
+  JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required, see .env.example}
+  SERVICE_KEY: ${SERVICE_KEY:?SERVICE_KEY is required, see .env.example}
+  DB_PATH: /data/security.db
+
+x-common: &common
+  restart: unless-stopped
+  networks: [sirm-net]
+  volumes:
+    - sirm-data:/data
+
+x-healthcheck: &healthcheck
+  interval: 5s
+  timeout: 3s
+  retries: 5
+
+x-notifications-env: &notifications-env
+  <<: *env
+  USERS_URL: http://users:5001
+  AUDIT_URL: http://audit:5003
+  OPTIMIZED: ${OPTIMIZED:-1}
+
+services:
+  notifications:
+    <<: *common
+    image: sirm-notifications:2.0.0
+    build:
+      context: ..
+      dockerfile: notifications_service/Dockerfile
+    container_name: sirm-notifications
+    ports:
+      - "5008:5008"
+    environment:
+      <<: *notifications-env
+      FAULT_DEMO: ${FAULT_DEMO:-0}
+    depends_on:
+      users:
+        condition: service_healthy
+
+  users:
+    <<: *common
+    image: sirm-notifications-deps:2.0.0
+    build:
+      context: ..
+      dockerfile: notifications_service/Dockerfile.deps
+    container_name: sirm-notifications-users
+    ports:
+      - "5001:5001"
+    environment:
+      <<: *env
+      DEPENDENCY: users
+      AUDIT_URL: http://audit:5003
+    command: ["gunicorn", "--bind", "0.0.0.0:5001", "--access-logfile", "-",
+              "notifications_service.sprint2.dependency:create_app()"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health')"]
+    depends_on:
+      audit:
+        condition: service_healthy
+
+  audit:
+    <<: *common
+    image: sirm-notifications-deps:2.0.0
+    container_name: sirm-notifications-audit
+    ports:
+      - "5003:5003"
+    environment:
+      <<: *env
+      DEPENDENCY: audit
+    command: ["gunicorn", "--bind", "0.0.0.0:5003", "--access-logfile", "-",
+              "notifications_service.sprint2.dependency:create_app()"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5003/health')"]
+
+  # Demo only (docker compose --profile demo up -d): broken database path,
+  # unreachable Users address and the fault route, to show 503 and 500.
+  notifications-faults:
+    <<: *common
+    image: sirm-notifications:2.0.0
+    profiles: [demo]
+    container_name: sirm-notifications-faults
+    ports:
+      - "5018:5008"
+    environment:
+      <<: *notifications-env
+      DB_PATH: /missing/security.db
+      USERS_URL: http://users.invalid:5001
+      FAULT_DEMO: "1"
+
+networks:
+  sirm-net:
+    driver: bridge
+
+volumes:
+  sirm-data:

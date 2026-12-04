@@ -1,0 +1,51 @@
+Yasmina Mansour | Notifications service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+=== Top 15 by cumulative time ===
+         1318216 function calls (1302661 primitive calls) in 5.221 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1069 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  452/398    0.004    0.000    5.467    0.014 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  452/398    0.004    0.000    5.426    0.014 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  452/398    0.003    0.000    5.369    0.013 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  451/398    0.003    0.000    5.300    0.013 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  252/250    0.002    0.000    5.295    0.021 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  252/250    0.002    0.000    5.264    0.021 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  252/250    0.003    0.000    5.195    0.021 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  252/250    0.002    0.000    4.067    0.016 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  301/250    0.004    0.000    3.919    0.016 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+    51/50    0.000    0.000    3.737    0.075 C:\435L\yasmina\project\notifications_service\profiling\workload.py:107(create)
+    51/50    0.000    0.000    3.734    0.075 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1168(post)
+      200    0.005    0.000    3.085    0.015 C:\435L\venv\Lib\site-packages\requests\api.py:24(request)
+      200    0.008    0.000    3.077    0.015 C:\435L\venv\Lib\site-packages\requests\sessions.py:557(request)
+      200    0.003    0.000    3.066    0.015 C:\435L\venv\Lib\site-packages\requests\sessions.py:752(send)
+      200    0.002    0.000    2.933    0.015 C:\435L\venv\Lib\site-packages\requests\adapters.py:634(send)
+
+
+=== Top 15 by own time ===
+         1318216 function calls (1302661 primitive calls) in 5.221 seconds
+
+   Ordered by: internal time
+   List reduced from 1069 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    1.170    0.006    1.172    0.006 {method 'connect' of '_socket.socket' objects}
+      250    1.121    0.004    2.379    0.010 {method 'commit' of 'sqlite3.Connection' objects}
+      600    0.657    0.001    0.657    0.001 {method 'close' of 'sqlite3.Connection' objects}
+     1200    0.635    0.001    1.837    0.002 {method 'execute' of 'sqlite3.Connection' objects}
+      600    0.292    0.000    0.838    0.001 {built-in method _sqlite3.connect}
+      550    0.089    0.000    0.728    0.001 {method 'read' of '_io.BufferedReader' objects}
+  818/667    0.061    0.000    0.059    0.000 {method 'recv_into' of '_socket.socket' objects}
+    397/0    0.059    0.000    0.000          {built-in method select.select}
+      750    0.030    0.000    0.034    0.000 {method 'sendall' of '_socket.socket' objects}
+      550    0.017    0.000    0.017    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+102251/101451    0.017    0.000    0.030    0.000 {built-in method builtins.isinstance}
+       50    0.016    0.000    0.016    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}
+22100/21200    0.016    0.000    0.019    0.000 {method 'encode' of 'str' objects}
+      300    0.013    0.000    0.013    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+     1650    0.012    0.000    0.034    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:326(_decode_base64url_segment)
+
+

@@ -1,0 +1,109 @@
+ Image sirm-notifications:2.0.0 Building 
+ Image sirm-notifications-deps:2.0.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [notifications internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.30kB 0.0s done
+#2 DONE 0.0s
+
+#3 [users internal] load build definition from Dockerfile.deps
+#3 transferring dockerfile: 959B 0.0s done
+#3 DONE 0.1s
+
+#4 [notifications internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 2.4s
+
+#5 [notifications 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#5 DONE 0.0s
+
+#6 [users internal] load build context
+#6 transferring context: 4.64kB done
+#6 DONE 0.0s
+
+#7 [users 3/9] COPY notifications_service/requirements.txt ./requirements.txt
+#7 CACHED
+
+#8 [users 5/9] COPY common ./common
+#8 CACHED
+
+#9 [users 6/9] COPY users_service/app.py users_service/models.py users_service/database.py ./users_service/
+#9 CACHED
+
+#10 [users 2/7] WORKDIR /app
+#10 CACHED
+
+#11 [users 4/9] RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+#11 CACHED
+
+#12 [users 7/9] COPY audit_service/app.py audit_service/models.py audit_service/database.py ./audit_service/
+#12 CACHED
+
+#13 [notifications internal] load build context
+#13 ...
+
+#14 [users 8/9] COPY notifications_service/sprint2/config.py notifications_service/sprint2/dependency.py ./notifications_service/sprint2/
+#14 DONE 0.1s
+
+#13 [notifications internal] load build context
+#13 transferring context: 7.80MB 0.8s done
+#13 DONE 0.8s
+
+#8 [users 5/9] COPY common ./common
+#8 CACHED
+
+#15 [notifications 5/7] COPY common ./common
+#15 CACHED
+
+#10 [notifications 2/7] WORKDIR /app
+#10 CACHED
+
+#16 [notifications 3/7] COPY notifications_service/requirements.txt ./requirements.txt
+#16 CACHED
+
+#17 [notifications 4/7] RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+#17 CACHED
+
+#18 [users 9/9] RUN useradd --create-home app && mkdir /data && chown app /data
+#18 DONE 0.8s
+
+#19 [notifications 6/7] COPY notifications_service ./notifications_service
+#19 DONE 0.1s
+
+#20 [users] exporting to image
+#20 exporting layers
+#20 exporting layers 0.2s done
+#20 exporting manifest sha256:188bae7eaedcf4b27f1377442af5b22d70f09f8358ff1a619913670b6315e471 0.0s done
+#20 exporting config sha256:57ac7e490eb6216b0fbc36a3d10381b8ad28f3b3e5b03a71bf04cb28b244ddff 0.0s done
+#20 exporting attestation manifest sha256:1d1c7cc7565425f52b2a1a2177ccbc7bdd1ddbec2b2dd92ff962beefe7c8188d 0.0s done
+#20 exporting manifest list sha256:5ccb1b1a151c161f496487201b967b9d9891a3809d24bdd95713bbddfa97df84 0.0s done
+#20 naming to docker.io/library/sirm-notifications-deps:2.0.0
+#20 naming to docker.io/library/sirm-notifications-deps:2.0.0 done
+#20 unpacking to docker.io/library/sirm-notifications-deps:2.0.0 0.1s done
+#20 DONE 0.4s
+
+#21 [notifications 7/7] RUN useradd --create-home app && mkdir /data && chown app /data
+#21 DONE 0.4s
+
+#22 [notifications] exporting to image
+#22 ...
+
+#23 [users] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#22 [notifications] exporting to image
+#22 exporting layers 0.3s done
+#22 exporting manifest sha256:4526183ae36f50d758fa30bd3a76985662e74bd1002b674d6feb18e1ef4a7d41 0.0s done
+#22 exporting config sha256:c59bc027a168bf4ca73cd8269aa58e30145b69dd29d65c954274a8d52854db3d 0.0s done
+#22 exporting attestation manifest sha256:1cafc88db182bdbc17d5506e9f435f836755e0b23e5ba366dabb540327207381 0.0s done
+#22 exporting manifest list sha256:21ddfa677f7bd387744280a89668b5f325052c2c9f76ea2b50a057b9eb091d01 0.0s done
+#22 naming to docker.io/library/sirm-notifications:2.0.0 done
+#22 unpacking to docker.io/library/sirm-notifications:2.0.0 0.1s done
+#22 DONE 0.6s
+
+#24 [notifications] resolving provenance for metadata file
+#24 DONE 0.0s
+ Image sirm-notifications:2.0.0 Built 
+ Image sirm-notifications-deps:2.0.0 Built 

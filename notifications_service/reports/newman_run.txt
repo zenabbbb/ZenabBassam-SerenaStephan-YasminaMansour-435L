@@ -1,0 +1,138 @@
+(node:4288) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Notifications Service Sprint II - Yasmina Mansour
+
+□ 1 Setup
+└ Yasmina Mansour - POST /users/register - bootstrap or existing administrator (201/409)
+  POST http://localhost:5001/users/register [201 CREATED, 435B, 128ms]
+  √  status 201/409
+
+└ Yasmina Mansour - POST /users/login - login token (200)
+  POST http://localhost:5001/users/login [200 OK, 432B, 95ms]
+  √  status 200
+
+└ Yasmina Mansour - POST /users/register - create security analyst (201)
+  POST http://localhost:5001/users/register [201 CREATED, 459B, 95ms]
+  √  status 201
+
+└ Yasmina Mansour - POST /users/login - login analystToken (200)
+  POST http://localhost:5001/users/login [200 OK, 432B, 101ms]
+  √  status 200
+
+└ Yasmina Mansour - POST /users/register - create regular user (201)
+  POST http://localhost:5001/users/register [201 CREATED, 446B, 101ms]
+  √  status 201
+
+└ Yasmina Mansour - POST /users/login - login userToken (200)
+  POST http://localhost:5001/users/login [200 OK, 418B, 99ms]
+  √  status 200
+
+□ 2 Notification operations
+└ Yasmina Mansour - POST /notifications - notify the user (201)
+  POST http://localhost:5008/notifications [201 CREATED, 453B, 30ms]
+  √  status 201
+
+└ Yasmina Mansour - GET /notifications/user/{id} - the user reads their list (200)
+  GET http://localhost:5008/notifications/user/3 [200 OK, 439B, 4ms]
+  √  status 200
+
+└ Yasmina Mansour - GET /notifications/{id} - one notification (200)
+  GET http://localhost:5008/notifications/1 [200 OK, 415B, 4ms]
+  √  status 200
+
+└ Yasmina Mansour - GET /notifications/search - by severity and status (200)
+  GET http://localhost:5008/notifications/search?severity=high&status=unread [200 OK, 427B, 4ms]
+  √  status 200
+
+└ Yasmina Mansour - PUT /notifications/{id}/read - mark as read (200)
+  PUT http://localhost:5008/notifications/1/read [200 OK, 470B, 20ms]
+  √  status 200
+  √  Read
+
+□ 3 HTTP status codes
+└ Yasmina Mansour - POST /notifications - invalid severity (400)
+  POST http://localhost:5008/notifications [400 BAD REQUEST, 245B, 2ms]
+  √  status 400
+
+└ Yasmina Mansour - POST /notifications - malformed JSON (400)
+  POST http://localhost:5008/notifications [400 BAD REQUEST, 231B, 3ms]
+  √  status 400
+
+└ Yasmina Mansour - GET /notifications/search - invalid status filter (400)
+  GET http://localhost:5008/notifications/search?status=lost [400 BAD REQUEST, 226B, 3ms]
+  √  status 400
+
+└ Yasmina Mansour - GET /notifications/{id} - no token (401)
+  GET http://localhost:5008/notifications/1 [401 UNAUTHORIZED, 216B, 3ms]
+  √  status 401
+
+└ Yasmina Mansour - POST /notifications - regular user may not create (403)
+  POST http://localhost:5008/notifications [403 FORBIDDEN, 244B, 2ms]
+  √  status 403
+
+└ Yasmina Mansour - GET /notifications/user/{id} - another user's list (403)
+  GET http://localhost:5008/notifications/user/3 [403 FORBIDDEN, 231B, 2ms]
+  √  status 403
+
+└ Yasmina Mansour - GET /notifications/999999 - unknown notification (404)
+  GET http://localhost:5008/notifications/999999 [404 NOT FOUND, 211B, 3ms]
+  √  status 404
+
+└ Yasmina Mansour - POST /notifications - unknown recipient (404)
+  POST http://localhost:5008/notifications [404 NOT FOUND, 203B, 5ms]
+  √  status 404
+
+└ Yasmina Mansour - GET /notifications/_demo/fault - deliberate fault, no details leaked (500)
+  GET http://localhost:5018/notifications/_demo/fault [500 INTERNAL SERVER ERROR, 245B, 8ms]
+  √  status 500
+
+└ Yasmina Mansour - GET /notifications/{id} - database unavailable (503)
+  GET http://localhost:5018/notifications/1 [503 SERVICE UNAVAILABLE, 230B, 3ms]
+  √  status 503
+
+└ Yasmina Mansour - POST /notifications - Users service unavailable (503)
+  POST http://localhost:5018/notifications [503 SERVICE UNAVAILABLE, 224B, 339ms]
+  √  status 503
+
+└ Yasmina Mansour - GET /health - service is alive (200)
+  GET http://localhost:5008/health [200 OK, 195B, 2ms]
+  √  status 200
+
+└ Yasmina Mansour - DELETE /notifications/{id} - delete the notification (200)
+  DELETE http://localhost:5008/notifications/1 [200 OK, 206B, 22ms]
+  √  status 200
+
+└ Yasmina Mansour - GET /notifications/{id} - deleted notification (404)
+  GET http://localhost:5008/notifications/1 [404 NOT FOUND, 211B, 4ms]
+  √  status 404
+
+□ 4 Secure configuration
+└ Yasmina Mansour - GET /notifications/search - token signed with the old source-code key is refused (401)
+  ┌
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+  GET http://localhost:5008/notifications/search [401 UNAUTHORIZED, 205B, 3ms]
+  √  status 401
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                26 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                26 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                27 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                27 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2.7s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 4.11kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 41ms [min: 2ms, max: 339ms, s.d.: 72ms] │
+└────────────────────────────────────────────────────────────────┘

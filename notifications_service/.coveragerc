@@ -1,0 +1,9 @@
+[run]
+data_file = notifications_service/reports/.coverage
+omit =
+    */notifications_service/tests/*
+    */notifications_service/profiling/*
+    */notifications_service/build.py
+    */notifications_service/tools.py
+    */users_service/*
+    */audit_service/*

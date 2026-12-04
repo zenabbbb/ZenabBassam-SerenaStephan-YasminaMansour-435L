@@ -1,0 +1,35 @@
+Yasmina Mansour | Notifications service | line profiling | after
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.391394 s
+File: C:\435L\yasmina\project\notifications_service\sprint2\optimizations.py
+Function: notifications_json at line 70
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    70                                           def notifications_json(user_id=None, notification_type=None, severity=None,
+    71                                                                  status=None):
+    72                                               """Return (count, JSON array text) built by SQLite, ordered by id.
+    73                                           
+    74                                               Applies the same filters as Sprint I NotificationModel.search.
+    75                                               """
+    76       100          0.1      0.0      0.0      clauses, params = ["1=1"], []
+    77       600          0.1      0.0      0.0      for column, value in (("user_id", user_id),
+    78       100          0.0      0.0      0.0                            ("notification_type", notification_type),
+    79       100          0.0      0.0      0.0                            ("severity", severity), ("status", status)):
+    80       400          0.1      0.0      0.0          if value is not None and value != "":
+    81       150          0.0      0.0      0.0              clauses.append(f"{column} = ?")
+    82       150          0.0      0.0      0.0              params.append(value)
+    83       100          0.5      0.0      0.1      pairs = ", ".join(f"'{c}', {c}" for c in COLUMNS)
+    84       100         62.3      0.6     15.9      conn = common.db.get_connection()
+    85       100          0.0      0.0      0.0      try:
+    86       300        264.3      0.9     67.5          row = conn.execute(
+    87       200          0.1      0.0      0.0              f"SELECT COUNT(*), json_group_array(json_object({pairs})) "
+    88                                                       "FROM (SELECT * FROM notifications WHERE "
+    89       300         11.1      0.0      2.8              f"{' AND '.join(clauses)} ORDER BY id)", params).fetchone()
+    90       100          0.1      0.0      0.0          return row[0], row[1]
+    91                                               finally:
+    92       100         52.6      0.5     13.4          conn.close()
+
