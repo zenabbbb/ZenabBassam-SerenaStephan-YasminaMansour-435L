@@ -1,0 +1,29 @@
+Timer unit: 0.001 s
+
+Total time: 0.305504 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\threats_service\sprint2\optimizations.py
+Function: OptimizedThreatModel.create at line 73
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    73                                               @staticmethod
+    74                                               def create(threat_type, threat_value, description, severity, source):
+    75       500          3.4      0.0      1.1          conn = connection()
+    76      1000        254.9      0.3     83.4          with conn:  # commits, or rolls back on error (e.g. IntegrityError)
+    77      1500         28.3      0.0      9.3              rows = conn.execute(
+    78       500          0.2      0.0      0.1                  "INSERT INTO threats (threat_type, threat_value, description, "
+    79                                                           "severity, source, date_added) VALUES (?, ?, ?, ?, ?, ?) RETURNING *",
+    80      1000          0.4      0.0      0.1                  (threat_type, threat_value, description, severity, source,
+    81      1000         13.8      0.0      4.5                   base.now())).fetchall()                                  # O3
+    82       500          4.5      0.0      1.5          return dict(rows[0])
+
+Total time: 0.0216128 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\threats_service\sprint2\optimizations.py
+Function: OptimizedThreatModel.get_by_id at line 84
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    84                                               @staticmethod
+    85                                               def get_by_id(threat_id):
+    86       700         21.6      0.0    100.0          return _one("SELECT * FROM threats WHERE id = ?", (threat_id,))
+

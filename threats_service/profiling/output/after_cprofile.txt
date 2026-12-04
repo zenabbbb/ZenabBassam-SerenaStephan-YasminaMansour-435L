@@ -1,0 +1,37 @@
+         4513884 function calls (4489315 primitive calls) in 5.137 seconds
+
+   Ordered by: internal time
+   List reduced from 788 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2200    0.954    0.000    0.954    0.000 {method '__exit__' of 'sqlite3.Connection' objects}
+     2520    0.233    0.000    0.233    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}
+     5224    0.162    0.000    0.162    0.000 encoder.py:205(iterencode)
+     3221    0.158    0.000    0.158    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+    11282    0.101    0.000    0.114    0.000 decoder.py:351(raw_decode)
+   507254    0.094    0.000    0.117    0.000 {built-in method builtins.isinstance}
+    12080    0.080    0.000    0.151    0.000 {built-in method builtins.any}
+   569700    0.067    0.000    0.067    0.000 api_jws.py:341(<genexpr>)
+       20    0.054    0.003    0.138    0.007 optimizations.py:93(get_all)
+     3020    0.051    0.000    0.223    0.000 test.py:667(get_environ)
+    39260    0.043    0.000    0.067    0.000 parse.py:205(_hostinfo)
+75604/69564    0.042    0.000    0.066    0.000 {method 'decode' of 'bytes' objects}
+
+
+         4513884 function calls (4489315 primitive calls) in 5.137 seconds
+
+   Ordered by: cumulative time
+   List reduced from 788 to 34 due to restriction <'(app|models|optimizations)\\.py'>
+   List reduced from 34 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     3020    0.013    0.000    3.601    0.001 app.py:1529(__call__)
+     3020    0.014    0.000    3.587    0.001 app.py:1479(wsgi_app)
+     3020    0.010    0.000    3.073    0.001 app.py:904(full_dispatch_request)
+     3020    0.009    0.000    2.969    0.001 app.py:879(dispatch_request)
+     2000    0.039    0.000    1.393    0.001 optimizations.py:136(_optimized_add_threat)
+     2000    0.022    0.000    1.024    0.001 optimizations.py:73(create)
+      300    0.004    0.000    0.283    0.001 app.py:92(search_threats)
+       20    0.003    0.000    0.236    0.012 app.py:69(get_threats)
+
+

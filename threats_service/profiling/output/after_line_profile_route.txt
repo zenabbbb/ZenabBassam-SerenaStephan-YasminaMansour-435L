@@ -1,0 +1,44 @@
+Timer unit: 0.001 s
+
+Total time: 0.410796 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\threats_service\sprint2\optimizations.py
+Function: _optimized_add_threat at line 136
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   136                                           def _optimized_add_threat():
+   137                                               """POST /threats with the same validation and responses as Sprint I (O2)."""
+   138       500          1.3      0.0      0.3      import threats_service.app as sprint1
+   139       500         55.9      0.1     13.6      data = request.get_json(silent=True)
+   140       500          0.3      0.0      0.1      if not isinstance(data, dict) or not data:
+   141                                                   return sprint1.error("Request body must be a non-empty JSON object", 400)
+   142       500          0.3      0.0      0.1      required = ["threat_type", "threat_value", "description", "severity", "source"]
+   143      3000          1.2      0.0      0.3      missing = [f for f in required
+   144      2500          1.4      0.0      0.3                 if data.get(f) is None or str(data.get(f)).strip() == ""]
+   145       500          0.2      0.0      0.0      if missing:
+   146                                                   return sprint1.error(f"Missing required fields: {', '.join(missing)}", 400)
+   147       500          0.6      0.0      0.1      not_text = [f for f in required if not isinstance(data[f], str)]
+   148       500          0.2      0.0      0.0      if not_text:
+   149                                                   return sprint1.error(f"These fields must be text: {', '.join(not_text)}", 400)
+   150       500          2.1      0.0      0.5      threat_type = base.match_choice(data["threat_type"], base.TYPES)
+   151       500          0.2      0.0      0.0      if not threat_type:
+   152                                                   return sprint1.error(f"Invalid threat type. Allowed: {', '.join(base.TYPES)}", 400)
+   153       500          2.0      0.0      0.5      severity = base.match_choice(data["severity"], base.SEVERITIES)
+   154       500          0.2      0.0      0.0      if not severity:
+   155                                                   return sprint1.error(f"Invalid severity. Allowed: {', '.join(base.SEVERITIES)}", 400)
+   156       500          8.0      0.0      1.9      value, problem = base.clean_value(threat_type, data["threat_value"])
+   157       500          0.2      0.0      0.0      if problem:
+   158                                                   return sprint1.error(problem, 400)
+   159       500          0.2      0.0      0.0      try:
+   160      1000        274.0      0.3     66.7          threat = OptimizedThreatModel.create(threat_type, value, data["description"].strip(),
+   161       500          0.2      0.0      0.1                                               severity, data["source"].strip())
+   162                                               except sqlite3.IntegrityError:                     # UNIQUE(threat_type, threat_value)
+   163                                                   existing = OptimizedThreatModel.find_duplicate(threat_type, value)
+   164                                                   if existing:
+   165                                                       return sprint1.error(f"This threat indicator already exists (ID {existing['id']})", 409)
+   166                                                   return sprint1.error("This threat indicator already exists", 409)
+   167      1000          9.8      0.0      2.4      sprint1.audit("THREAT_CREATED",
+   168       500          1.0      0.0      0.2                    f"Threat {threat['id']} ({threat_type}: {value}, {severity}) added")
+   169      1500         51.3      0.0     12.5      return jsonify({"status": "success", "message": "Threat indicator added",
+   170      1000          0.4      0.0      0.1                      "threat": threat}), 201
+

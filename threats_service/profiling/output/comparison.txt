@@ -1,0 +1,15 @@
+Metric                             Before (Sprint I)  After (Sprint II)     Change
+----------------------------------------------------------------------------------
+seed (POST x2000) (s)                         33.287              3.240     -90.3%
+list (GET all x20) (s)                         0.772              0.364     -52.9%
+search (GET x300) (s)                          2.755              0.601     -78.2%
+get by id (GET x500) (s)                       3.494              0.535     -84.7%
+update (PUT x200) (s)                          3.527              0.376     -89.3%
+TOTAL workload (s)                            43.835              5.115     -88.3%
+cProfile function calls                    4,651,697          4,513,884      -3.0%
+cProfile total time (s)                       43.858              5.137     -88.3%
+memory baseline (MiB)                          73.28              73.54       0.4%
+memory peak (MiB)                              78.49              78.45      -0.1%
+memory growth (MiB)                             5.21               4.91      -5.8%
+----------------------------------------------------------------------------------
+Overall speed-up of the workload: 8.6x

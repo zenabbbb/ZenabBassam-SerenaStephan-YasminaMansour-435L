@@ -1,0 +1,5 @@
+seed (POST x2000)	3.2397
+list (GET all x20)	0.3637
+search (GET x300)	0.6008
+get by id (GET x500)	0.5346
+update (PUT x200)	0.3762

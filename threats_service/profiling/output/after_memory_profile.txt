@@ -1,0 +1,37 @@
+[after] model=threats_service.sprint2.optimizations.OptimizedThreatModel
+memory_usage over full workload (2000 threats, 49 samples):
+  baseline    73.54 MiB   peak    78.45 MiB   growth    4.91 MiB
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\threats_service\sprint2\optimizations.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    93    77.39 MiB    77.39 MiB           1       @staticmethod
+    94                                             def get_all():
+    95    77.41 MiB     0.02 MiB           1           rows = connection().execute("SELECT * FROM threats ORDER BY id").fetchall()
+    96    77.70 MiB     0.29 MiB        2001           return [dict(r) for r in rows]
+
+
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\threats_service\sprint2\optimizations.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    98    77.67 MiB    77.67 MiB           1       @staticmethod
+    99                                             def search(threat_type=None, value=None, severity=None, source=None):
+   100    77.67 MiB     0.00 MiB           1           query = "SELECT * FROM threats WHERE 1=1"
+   101    77.67 MiB     0.00 MiB           1           params = []
+   102    77.67 MiB     0.00 MiB           1           if threat_type:
+   103                                                     query += " AND threat_type = ?"
+   104                                                     params.append(threat_type)
+   105    77.67 MiB     0.00 MiB           1           if value:
+   106    77.67 MiB     0.00 MiB           1               query += " AND LOWER(threat_value) LIKE LOWER(?) ESCAPE '\\'"
+   107    77.67 MiB     0.00 MiB           1               params.append(base.like_pattern(value))
+   108    77.67 MiB     0.00 MiB           1           if severity:
+   109                                                     query += " AND severity = ?"
+   110                                                     params.append(severity)
+   111    77.67 MiB     0.00 MiB           1           if source:
+   112                                                     query += " AND LOWER(source) LIKE LOWER(?) ESCAPE '\\'"
+   113                                                     params.append(base.like_pattern(source))
+   114    77.67 MiB     0.00 MiB           1           rows = connection().execute(query + " ORDER BY id", params).fetchall()
+   115    77.67 MiB     0.00 MiB         149           return [dict(r) for r in rows]
+
+

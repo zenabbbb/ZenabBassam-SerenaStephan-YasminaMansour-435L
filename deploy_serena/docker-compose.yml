@@ -1,0 +1,59 @@
+# Docker Compose deployment for Serena Stephan's services (Sprint II)
+#   threats    Threat Intelligence service   (container 5005 -> host 8005)
+#   mock-feed  local mock external threat-intelligence feed (internal only)
+#
+# Usage (from deploy_serena/):
+#   copy .env.example .env   and put real random values in .env (never commit .env)
+#   docker compose up -d --build
+#
+# Secrets are injected from .env at run time; the ${VAR:?} form makes Compose
+# refuse to start if a secret is missing instead of silently using a default.
+
+name: serena-sprint2
+
+services:
+  threats:
+    build:
+      context: ..
+      dockerfile: threats_service/Dockerfile
+    image: serena-stephan/threats-service:2.0.0
+    container_name: threats-service
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in deploy_serena/.env}
+      SERVICE_KEY: ${SERVICE_KEY:?SERVICE_KEY must be set in deploy_serena/.env}
+      AUDIT_URL: ${AUDIT_URL:-http://host.docker.internal:5003}
+      DB_PATH: /data/security.db
+      FEED_URL: http://mock-feed:8099
+      FEED_API_KEY: ${FEED_API_KEY:?FEED_API_KEY must be set in deploy_serena/.env}
+      FEED_TIMEOUT: ${FEED_TIMEOUT:-2}
+    ports:
+      - "${THREATS_HOST_PORT:-8005}:5005"
+    volumes:
+      - security-data:/data
+    networks:
+      - serena-net
+    depends_on:
+      - mock-feed
+    restart: unless-stopped
+
+  mock-feed:
+    image: serena-stephan/threats-service:2.0.0   # same image, different command
+    container_name: mock-threat-feed
+    command: ["python", "-m", "threats_service.sprint2.mock_feed"]
+    environment:
+      FEED_API_KEY: ${FEED_API_KEY:?FEED_API_KEY must be set in deploy_serena/.env}
+      MOCK_FEED_PORT: "8099"
+    expose:
+      - "8099"            # reachable only inside serena-net, not published on the host
+    networks:
+      - serena-net
+    restart: unless-stopped
+
+networks:
+  serena-net:
+    name: serena-net
+    driver: bridge
+
+volumes:
+  security-data:
+    name: serena-security-data

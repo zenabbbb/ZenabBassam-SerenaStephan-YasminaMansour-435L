@@ -1,0 +1,37 @@
+         4651697 function calls (4627128 primitive calls) in 43.858 seconds
+
+   Ordered by: internal time
+   List reduced from 789 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     7420   18.379    0.002   18.379    0.002 {method 'close' of 'sqlite3.Connection' objects}
+    14840   11.133    0.001   11.133    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+     2200    3.831    0.002    3.831    0.002 {method 'commit' of 'sqlite3.Connection' objects}
+     7420    2.182    0.000    2.448    0.000 {built-in method _sqlite3.connect}
+      320    0.456    0.001    0.456    0.001 {method 'fetchall' of 'sqlite3.Cursor' objects}
+     5224    0.329    0.000    0.329    0.000 encoder.py:205(iterencode)
+   514673    0.183    0.000    0.230    0.000 {built-in method builtins.isinstance}
+    11282    0.179    0.000    0.207    0.000 decoder.py:351(raw_decode)
+    12080    0.147    0.000    0.279    0.000 {built-in method builtins.any}
+       20    0.134    0.007    0.387    0.019 models.py:94(get_all)
+   569700    0.126    0.000    0.126    0.000 api_jws.py:341(<genexpr>)
+    93752    0.099    0.000    0.099    0.000 {built-in method builtins.getattr}
+
+
+         4651697 function calls (4627128 primitive calls) in 43.858 seconds
+
+   Ordered by: cumulative time
+   List reduced from 789 to 33 due to restriction <'(app|models|optimizations)\\.py'>
+   List reduced from 33 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     3020    0.032    0.000   40.954    0.014 app.py:1529(__call__)
+     3020    0.030    0.000   40.922    0.014 app.py:1479(wsgi_app)
+     3020    0.022    0.000   39.901    0.013 app.py:904(full_dispatch_request)
+     3020    0.020    0.000   39.677    0.013 app.py:879(dispatch_request)
+     2000    0.087    0.000   29.691    0.015 app.py:26(add_threat)
+     2000    0.040    0.000   20.828    0.010 models.py:65(create)
+     2900    0.068    0.000   11.849    0.004 models.py:77(get_by_id)
+     2000    0.019    0.000    8.089    0.004 models.py:85(find_duplicate)
+
+

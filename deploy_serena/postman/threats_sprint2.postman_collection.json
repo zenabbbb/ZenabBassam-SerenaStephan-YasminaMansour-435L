@@ -1,0 +1,1253 @@
+{
+  "info": {
+    "name": "Threats Service - Sprint II (Serena Stephan)",
+    "_postman_id": "5e7e2a00-5e7e-4a00-9000-000000000005",
+    "description": "Sprint II evidence for the Threat Intelligence service (Serena Stephan): Requirement 5 HTTP status codes and the External Threat-Intelligence Feed enhancement. Tokens are passed at run time with --env-var (signed with deploy_serena/.env JWT_SECRET).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Req 5 - HTTP status codes",
+      "item": [
+        {
+          "name": "200 OK - list threats as Security Analyst",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "Baseline successful request for comparison."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Success body with count\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"success\"); pm.expect(b.count).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Bad Request - invalid IP address value",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "Invalid input: the value is not a valid IPv4/IPv6 address.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"999.10.10.10\",\n  \"description\": \"Bad IP\",\n  \"severity\": \"High\",\n  \"source\": \"Analyst\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the validation error\", () => pm.expect(pm.response.json().message).to.eql(\"Invalid IP address format\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Bad Request - missing required fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"missing-fields.example.com\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Lists the missing fields\", () => pm.expect(pm.response.json().message).to.include(\"description, severity, source\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Bad Request - malformed JSON body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"threat_type\": \"Domain\", "
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Unauthorized - no token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Asks for a valid token\", () => pm.expect(pm.response.json().message).to.eql(\"Missing or invalid token\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Unauthorized - invalid token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer not.a.valid.jwt"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Rejects the token\", () => pm.expect(pm.response.json().message).to.eql(\"Invalid token\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Forbidden - Security Analyst tries to add a threat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "Authenticated, but only the Security Administrator may add threats.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"forbidden.example.com\",\n  \"description\": \"d\",\n  \"severity\": \"Low\",\n  \"source\": \"s\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the permission problem\", () => pm.expect(pm.response.json().message).to.include(\"does not have permission\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Forbidden - Auditor tries to search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/search?type=Domain",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "Domain"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Not Found - threat id does not exist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/987654",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "987654"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Says the threat was not found\", () => pm.expect(pm.response.json().message).to.eql(\"Threat indicator not found\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Not Found - unknown endpoint",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threat-feeds",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threat-feeds"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "500 Internal Server Error - id beyond SQLite integer range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/99999999999999999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "99999999999999999999"
+              ]
+            },
+            "description": "Unexpected server-side error (OverflowError inside sqlite3) handled by the generic 500 handler."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"No internal details leaked\", () => { const t = pm.response.text(); [\"Traceback\", \"OverflowError\", \"sqlite3\", \"File \\\"\"].forEach(s => pm.expect(t).to.not.include(s)); });",
+                  "pm.test(\"Returns an incident id for support\", () => pm.expect(pm.response.json().incident_id).to.match(/^[0-9a-f]{12}$/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat slow.example.com exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"slow.example.com\",\n  \"description\": \"Demo indicator slow.example.com\",\n  \"severity\": \"High\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"slow_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "503 Service Unavailable - threat feed timed out",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{slow_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{slow_id}}",
+                "enrichment"
+              ]
+            },
+            "description": "The required external feed did not answer within FEED_TIMEOUT."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the timeout\", () => pm.expect(pm.response.json().message).to.include(\"timed out\"));",
+                  "pm.test(\"Answers within the client timeout\", () => pm.expect(pm.response.responseTime).to.be.below(4000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat broken.example.com exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"broken.example.com\",\n  \"description\": \"Demo indicator broken.example.com\",\n  \"severity\": \"High\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"broken_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "503 Service Unavailable - threat feed failing (HTTP 500)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{broken_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{broken_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the feed failure\", () => pm.expect(pm.response.json().message).to.include(\"returned HTTP 500\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enhancement - External Threat-Intelligence Feed",
+      "item": [
+        {
+          "name": "Setup - ensure threat 203.0.113.45 exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"203.0.113.45\",\n  \"description\": \"Demo indicator 203.0.113.45\",\n  \"severity\": \"High\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"c2_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Enrichment - malicious C2 IP (normalised and sanitised)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{c2_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{c2_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Found in the feed\", () => pm.expect(b.found).to.eql(true));",
+                  "pm.test(\"Verdict and confidence normalised\", () => { pm.expect(b.enrichment.verdict).to.eql(\"malicious\"); pm.expect(b.enrichment.confidence).to.eql(87); });",
+                  "pm.test(\"Unsafe tag dropped, tags lower-cased and de-duplicated\", () => { pm.expect(b.enrichment.tags).to.eql([\"c2\", \"emotet\", \"botnet\"]); pm.expect(b.enrichment.dropped_tags).to.eql(1); });",
+                  "pm.test(\"HTML escaped and control characters removed\", () => pm.expect(b.enrichment.description).to.eql(\"Command-and-control node &lt;b&gt;active&lt;/b&gt; in phishing wave\"));",
+                  "pm.test(\"Timestamps normalised to UTC\", () => pm.expect(b.enrichment.first_seen).to.eql(\"2026-11-02T08:15:00Z\"));",
+                  "pm.test(\"Unknown feed fields are not echoed\", () => pm.expect(pm.response.text()).to.not.include(\"internal_analyst_notes\"));",
+                  "pm.test(\"Source attribution present\", () => { pm.expect(b.source.name).to.eql(\"MockIntel Threat Feed\"); pm.expect(b.source.retrieved_at).to.match(/Z$/); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat evil-login.example.com exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"evil-login.example.com\",\n  \"description\": \"Demo indicator evil-login.example.com\",\n  \"severity\": \"Critical\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"phish_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Enrichment - suspicious domain (confidence clamped, bad date dropped)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{phish_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{phish_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Confidence 140 clamped to 100\", () => pm.expect(b.enrichment.confidence).to.eql(100));",
+                  "pm.test(\"Invalid first_seen becomes null\", () => pm.expect(b.enrichment.first_seen).to.eql(null));",
+                  "pm.test(\"Comma separated tags normalised\", () => pm.expect(b.enrichment.tags).to.eql([\"phishing\", \"credential-theft\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat 198.51.100.77 exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"198.51.100.77\",\n  \"description\": \"Demo indicator 198.51.100.77\",\n  \"severity\": \"Low\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"unknown_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Enrichment - indicator unknown to the feed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{unknown_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{unknown_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"found=false, no enrichment\", () => { const b = pm.response.json(); pm.expect(b.found).to.eql(false); pm.expect(b.enrichment).to.eql(null); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat garbage.example.com exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"garbage.example.com\",\n  \"description\": \"Demo indicator garbage.example.com\",\n  \"severity\": \"High\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"garbage_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "502 Bad Gateway - feed returned HTML instead of JSON",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{garbage_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{garbage_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 502\", () => pm.response.to.have.status(502));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Rejected as invalid\", () => pm.expect(pm.response.json().message).to.include(\"not valid JSON\"));",
+                  "pm.test(\"Feed HTML not echoed\", () => pm.expect(pm.response.text()).to.not.include(\"<html>\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat huge.example.com exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"huge.example.com\",\n  \"description\": \"Demo indicator huge.example.com\",\n  \"severity\": \"High\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"huge_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "502 Bad Gateway - feed response over the size limit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{huge_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{huge_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 502\", () => pm.response.to.have.status(502));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Size limit enforced\", () => pm.expect(pm.response.json().message).to.include(\"exceeds 64 KiB\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat spoofed.example.com exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"spoofed.example.com\",\n  \"description\": \"Demo indicator spoofed.example.com\",\n  \"severity\": \"High\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"spoof_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "502 Bad Gateway - feed record for a different indicator",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{spoof_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{spoof_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 502\", () => pm.response.to.have.status(502));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Mismatch detected\", () => pm.expect(pm.response.json().message).to.include(\"different indicator\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup - ensure threat slow.example.com exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"slow.example.com\",\n  \"description\": \"Demo indicator slow.example.com\",\n  \"severity\": \"High\",\n  \"source\": \"Sprint II demo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "const b = pm.response.json();",
+                  "const id = pm.response.code === 201 ? b.threat.id : Number(/ID (\\d+)/.exec(b.message)[1]);",
+                  "pm.collectionVariables.set(\"slow_id\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "503 Service Unavailable - feed timeout during enrichment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{slow_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{slow_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Timeout reported with attribution\", () => { const b = pm.response.json(); pm.expect(b.message).to.include(\"timed out after 2 s\"); pm.expect(b.source.name).to.eql(\"MockIntel Threat Feed\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Not Found - enrichment for a missing threat",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/987654/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "987654",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Forbidden - Auditor cannot call enrichment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/threats/{{c2_id}}/enrichment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "threats",
+                "{{c2_id}}",
+                "enrichment"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8005"
+    }
+  ]
+}
