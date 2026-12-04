@@ -2,10 +2,13 @@
 #   threats    Threat Intelligence service   (container 5005 -> host 8005)
 #   mock-feed  local mock external threat-intelligence feed (internal only)
 #   playbooks  Playbooks service             (container 5006 -> host 8006)
+#   reports    Reports service               (container 5009 -> host 8009)
 #
 # Usage (from deploy_serena/):
 #   copy .env.example .env   and put real random values in .env (never commit .env)
 #   docker compose up -d --build
+#   Reports reads tables of other services; create them and add demo data once:
+#   Get-Content seed_reports_data.py | docker exec -i reports-service python -
 #
 # Secrets are injected from .env at run time; the ${VAR:?} form makes Compose
 # refuse to start if a secret is missing instead of silently using a default.
@@ -52,6 +55,27 @@ services:
       - "${PLAYBOOKS_HOST_PORT:-8006}:5006"
     volumes:
       - security-data:/data          # same shared database volume as threats
+    networks:
+      - serena-net
+    restart: unless-stopped
+
+  reports:
+    build:
+      context: ..
+      dockerfile: reports_service/Dockerfile
+    image: serena-stephan/reports-service:2.0.0
+    container_name: reports-service
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in deploy_serena/.env}
+      SERVICE_KEY: ${SERVICE_KEY:?SERVICE_KEY must be set in deploy_serena/.env}
+      AUDIT_URL: ${AUDIT_URL:-http://host.docker.internal:5003}
+      DB_PATH: /data/security.db
+      # time zone in which the Incidents service writes created_at/resolved_at
+      REPORTS_LOCAL_TZ: ${REPORTS_LOCAL_TZ:-Asia/Beirut}
+    ports:
+      - "${REPORTS_HOST_PORT:-8009}:5009"
+    volumes:
+      - security-data:/data          # same shared database volume as threats and playbooks
     networks:
       - serena-net
     restart: unless-stopped

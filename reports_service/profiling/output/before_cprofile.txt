@@ -1,0 +1,37 @@
+         1679249 function calls (1669466 primitive calls) in 19.956 seconds
+
+   Ordered by: internal time
+   List reduced from 713 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10800    9.457    0.001    9.457    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+     5400    7.677    0.001    7.677    0.001 {method 'close' of 'sqlite3.Connection' objects}
+     5400    0.898    0.000    1.024    0.000 {built-in method _sqlite3.connect}
+     2200    0.186    0.000    0.186    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}
+    55972    0.043    0.000    0.043    0.000 {built-in method builtins.getattr}
+   188258    0.041    0.000    0.053    0.000 {built-in method builtins.isinstance}
+     1200    0.038    0.000    0.038    0.000 {method 'strftime' of 'datetime.date' objects}
+     5425    0.037    0.000    0.085    0.000 functools.py:36(update_wrapper)
+     2200    0.034    0.000    8.146    0.004 models.py:29(rows)
+     1202    0.032    0.000    0.032    0.000 encoder.py:205(iterencode)
+     4800    0.029    0.000    0.055    0.000 {built-in method builtins.any}
+   207600    0.024    0.000    0.024    0.000 api_jws.py:341(<genexpr>)
+
+
+         1679249 function calls (1669466 primitive calls) in 19.956 seconds
+
+   Ordered by: cumulative time
+   List reduced from 713 to 34 due to restriction <'(app|models|corrections|optimizations)\\.py'>
+   List reduced from 34 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1200    0.005    0.000   19.362    0.016 app.py:1529(__call__)
+     1200    0.007    0.000   19.357    0.016 app.py:1479(wsgi_app)
+     1200    0.005    0.000   19.121    0.016 app.py:904(full_dispatch_request)
+     1200    0.005    0.000   19.067    0.016 app.py:879(dispatch_request)
+     1200    0.008    0.000   18.676    0.016 app.py:21(run_report)
+     3200    0.021    0.000   10.289    0.003 models.py:21(scalar)
+     2200    0.034    0.000    8.146    0.004 models.py:29(rows)
+      200    0.001    0.000    5.781    0.029 app.py:68(activity_report)
+
+

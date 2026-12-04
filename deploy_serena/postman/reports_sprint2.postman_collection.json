@@ -1,0 +1,561 @@
+{
+  "info": {
+    "name": "Reports Service - Sprint II (Serena Stephan)",
+    "_postman_id": "5e7e2a00-5e7e-4a00-9000-000000000009",
+    "description": "Sprint II evidence for the Reports service (Serena Stephan): Requirement 5 HTTP status codes and the Security Data Analytics enhancement. Tokens come from the 'Serena local tokens' environment (or --env-var with Newman), signed with deploy_serena/.env JWT_SECRET.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Req 5 - HTTP status codes",
+      "item": [
+        {
+          "name": "400 Bad Request - analytics days parameter out of range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/incidents?days=400",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "incidents"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "400"
+                }
+              ]
+            },
+            "description": "The analytics window may cover 1 to 365 days. days=400 is rejected by the Sprint II parameter validation before any query runs."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Message names the parameter and its range\", () => pm.expect(pm.response.json().message).to.eql(\"days must be a whole number from 1 to 365\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Unauthorized - no token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/summary",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "description": "No Authorization header: rejected by common.auth.roles_required before the report is built."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Message says the token is missing\", () => pm.expect(pm.response.json().message).to.eql(\"Missing or invalid token\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Forbidden - Security Analyst requests the summary report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/summary",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            },
+            "description": "Reports are restricted to Security Administrator and Auditor. The analyst's valid token is refused and the attempt is logged as UNAUTHORIZED_ACCESS."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Message says the role is not allowed\", () => pm.expect(pm.response.json().message).to.include(\"does not have permission\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Not Found - analytics for an asset that does not exist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/assets/999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "assets",
+                "999999"
+              ]
+            },
+            "description": "The per-asset analytics endpoint looks the asset up first; asset 999999 does not exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Message says the asset was not found\", () => pm.expect(pm.response.json().message).to.eql(\"Asset not found\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "500 Internal Server Error - legacy asset record that is not valid UTF-8",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/assets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "assets"
+              ]
+            },
+            "description": "Genuine data fault. First run in deploy_serena: Get-Content import_legacy_asset.py | docker exec -i reports-service python -  (imports an asset whose type was stored in Windows-1252). Python's sqlite3 cannot decode the value, so the asset report fails with a generic 500 and an incident id; details only in the container log. Afterwards remove it: Get-Content import_legacy_asset.py | docker exec -i reports-service python - remove"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Has a 12-character incident_id\", () => pm.expect(pm.response.json().incident_id).to.match(/^[0-9a-f]{12}$/));",
+                  "pm.test(\"No internal details leaked\", () => { const t = pm.response.text(); [\"Traceback\", \"OperationalError\", \"UTF-8\", \"database is locked\", \"sqlite3\", \"decode\"].forEach(s => pm.expect(t).to.not.include(s)); });",
+                  "pm.test(\"Not presented as a temporary failure (no Retry-After)\", () => pm.expect(pm.response.headers.has(\"Retry-After\")).to.be.false);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "503 Service Unavailable - source tables not created yet (fresh deployment)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{fresh_base_url}}/reports/vulnerabilities",
+              "host": [
+                "{{fresh_base_url}}"
+              ],
+              "path": [
+                "reports",
+                "vulnerabilities"
+              ]
+            },
+            "description": "Genuine temporary failure. First run in deploy_serena: .\\start_fresh_reports.ps1  (starts a second Reports instance from the same image on an empty database, port 8019). The tables Reports reads are created by the services that own them; until they have started, the query fails with 'no such table', so the service answers 503 with Retry-After. Stop it afterwards with .\\start_fresh_reports.ps1 -Stop"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Has a 12-character incident_id\", () => pm.expect(pm.response.json().incident_id).to.match(/^[0-9a-f]{12}$/));",
+                  "pm.test(\"Retry-After header tells the client when to retry\", () => pm.expect(pm.response.headers.get(\"Retry-After\")).to.eql(\"5\"));",
+                  "pm.test(\"Message explains that the data is not available yet\", () => pm.expect(pm.response.json().message).to.include(\"has not been created yet\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "One request per status code. The 500 and 503 requests need the command in their description to be run first; the 503 request is sent to a second, freshly started instance on port 8019."
+    },
+    {
+      "name": "Enhancement - Security Data Analytics",
+      "item": [
+        {
+          "name": "Incident analytics - last 30 days",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/incidents?days=30",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "incidents"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"Window is in UTC and covers 30 days\", () => { pm.expect(d.window.timezone).to.eql(\"UTC\"); pm.expect(d.window.days).to.eql(30); });",
+                  "pm.test(\"Severity distribution adds up to the incidents opened\", () => pm.expect(Object.values(d.severity_distribution).reduce((a, b) => a + b, 0)).to.eql(d.incidents_opened));",
+                  "pm.test(\"Time to resolve is reported\", () => pm.expect(d.time_to_resolve).to.have.all.keys(\"resolved_count\", \"mean_hours\", \"median_hours\", \"mean_hours_by_severity\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Daily trend - last 14 days (UTC days)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/trends?days=14",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "trends"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "14"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"One row per UTC day\", () => pm.expect(d.daily.length).to.be.within(14, 15));",
+                  "pm.test(\"Totals equal the sum of the daily rows\", () => [\"incidents_opened\", \"failed_logins\", \"blocked_logins\", \"successful_logins\"].forEach(k => pm.expect(d.daily.reduce((a, r) => a + r[k], 0)).to.eql(d.totals[k])));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Most affected assets - top 3 in the last 45 days",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/assets?days=45&limit=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "assets"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "45"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const a = pm.response.json().data.most_affected_assets;",
+                  "pm.test(\"At most 3 assets\", () => pm.expect(a.length).to.be.at.most(3));",
+                  "pm.test(\"Ranked by number of incidents\", () => { for (let i = 1; i < a.length; i++) pm.expect(a[i - 1].incidents).to.be.at.least(a[i].incidents); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Single asset analytics - asset 1, last 45 days",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/assets/1?days=45",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "assets",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "45"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"Asset and its incident analysis\", () => { pm.expect(d.asset.id).to.eql(1); pm.expect(d).to.have.property(\"severity_distribution\"); pm.expect(d).to.have.property(\"open_vulnerabilities\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Activity report - blocked logins are no longer counted as successful",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/activity",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "activity"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"Blocked attempts reported separately\", () => pm.expect(d.blocked_login_attempts).to.be.a(\"number\"));",
+                  "pm.test(\"Successful + failed + blocked do not exceed the attempts\", () => pm.expect(d.successful_logins + d.failed_login_attempts + d.blocked_login_attempts).to.be.at.most(d.login_attempts));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - unknown parameter is rejected (day instead of days)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/trends?day=7",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "trends"
+              ],
+              "query": [
+                {
+                  "key": "day",
+                  "value": "7"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Message names the unknown parameter\", () => pm.expect(pm.response.json().message).to.include(\"Unknown parameter(s): day\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - from date after to date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/analytics/incidents?from=2026-03-10&to=2026-03-01",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "analytics",
+                "incidents"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-03-10"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-03-01"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Message explains the range\", () => pm.expect(pm.response.json().message).to.eql(\"to must not be earlier than from\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8009"
+    },
+    {
+      "key": "fresh_base_url",
+      "value": "http://localhost:8019"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+         1639266 function calls (1629483 primitive calls) in 3.486 seconds
+
+   Ordered by: internal time
+   List reduced from 725 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1801    1.903    0.001    1.903    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+     1600    0.357    0.000    0.357    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}
+   182859    0.032    0.000    0.041    0.000 {built-in method builtins.isinstance}
+     4800    0.029    0.000    0.054    0.000 {built-in method builtins.any}
+     1202    0.025    0.000    0.025    0.000 encoder.py:205(iterencode)
+   207600    0.024    0.000    0.024    0.000 api_jws.py:341(<genexpr>)
+     1200    0.023    0.000    0.023    0.000 {method 'strftime' of 'datetime.date' objects}
+     1600    0.021    0.000    2.082    0.001 optimizations.py:70(_all)
+     1200    0.018    0.000    0.081    0.000 test.py:667(get_environ)
+    89260    0.018    0.000    0.018    0.000 {method 'get' of 'dict' objects}
+    15600    0.016    0.000    0.026    0.000 parse.py:205(_hostinfo)
+     7200    0.016    0.000    0.033    0.000 urls.py:37(_unquote_partial)
+
+
+         1639266 function calls (1629483 primitive calls) in 3.486 seconds
+
+   Ordered by: cumulative time
+   List reduced from 725 to 44 due to restriction <'(app|models|corrections|optimizations)\\.py'>
+   List reduced from 44 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1200    0.003    0.000    2.989    0.002 app.py:1529(__call__)
+     1200    0.005    0.000    2.986    0.002 app.py:1479(wsgi_app)
+     1200    0.004    0.000    2.798    0.002 app.py:904(full_dispatch_request)
+     1200    0.004    0.000    2.760    0.002 app.py:879(dispatch_request)
+     1200    0.005    0.000    2.458    0.002 corrections.py:94(run_report)
+     1600    0.021    0.000    2.082    0.001 optimizations.py:70(_all)
+      200    0.001    0.000    1.263    0.006 app.py:68(activity_report)
+      200    0.004    0.000    1.231    0.006 optimizations.py:146(activity)
+
+

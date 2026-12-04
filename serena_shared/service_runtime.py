@@ -61,8 +61,12 @@ def error_response(message, code, **extra):
 
 
 def register_error_handlers(app, service_name):
-    """Attach JSON error handlers that never expose internal details."""
+    """Attach JSON error handlers that never expose internal details.
+    Idempotent: Flask accepts handlers only before the first request."""
     app.config["PROPAGATE_EXCEPTIONS"] = False
+    if app.config.get("SERENA_ERROR_HANDLERS"):
+        return app
+    app.config["SERENA_ERROR_HANDLERS"] = True
 
     @app.errorhandler(HTTPException)
     def http_error(exc):
@@ -83,11 +87,16 @@ def register_error_handlers(app, service_name):
     def unexpected_error(exc):
         if isinstance(exc, HTTPException):
             return http_error(exc)
-        incident = uuid.uuid4().hex[:12]
-        app.logger.exception("[%s] 500 incident %s: unhandled %s",
-                             service_name, incident, type(exc).__name__)
-        return error_response("An unexpected internal error occurred. The incident has "
-                              "been logged; quote the incident_id when reporting it.",
-                              500, incident_id=incident)
+        return internal_error_response(app, service_name, exc)
 
     return app
+
+
+def internal_error_response(app, service_name, exc):
+    """Generic 500: incident id for the client, traceback only in the server log."""
+    incident = uuid.uuid4().hex[:12]
+    app.logger.error("[%s] 500 incident %s: unhandled %s", service_name, incident,
+                     type(exc).__name__, exc_info=(type(exc), exc, exc.__traceback__))
+    return error_response("An unexpected internal error occurred. The incident has "
+                          "been logged; quote the incident_id when reporting it.",
+                          500, incident_id=incident)

@@ -1,0 +1,49 @@
+Timer unit: 0.001 s
+
+Total time: 1.98005 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\models.py
+Function: ReportModel.summary at line 49
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    49                                               @staticmethod
+    50                                               def summary():
+    51       100          0.2      0.0      0.0          return {
+    52       100        274.5      2.7     13.9              "users": scalar("SELECT COUNT(*) FROM users"),
+    53       100        254.0      2.5     12.8              "assets": scalar("SELECT COUNT(*) FROM assets"),
+    54       100        295.2      3.0     14.9              "total_incidents": scalar("SELECT COUNT(*) FROM incidents"),
+    55       200        357.1      1.8     18.0              "open_incidents": scalar(
+    56       100          0.1      0.0      0.0                  "SELECT COUNT(*) FROM incidents WHERE status NOT IN (?, ?)", DONE),
+    57       100        252.9      2.5     12.8              "total_threats": scalar("SELECT COUNT(*) FROM threats"),
+    58       200        254.5      1.3     12.9              "critical_threats": scalar(
+    59       100          0.1      0.0      0.0                  "SELECT COUNT(*) FROM threats WHERE severity = 'Critical'"),
+    60       200        291.4      1.5     14.7              "open_vulnerabilities": scalar(
+    61       100          0.1      0.0      0.0                  "SELECT COUNT(*) FROM vulnerabilities WHERE status NOT IN (?, ?)", DONE),
+    62                                                   }
+
+Total time: 5.23111 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\models.py
+Function: scalar at line 21
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    21                                           def scalar(sql, params=()):
+    22      1600        354.5      0.2      6.8      conn = get_connection()
+    23      1600          0.5      0.0      0.0      try:
+    24      1600       2561.5      1.6     49.0          return conn.execute(sql, params).fetchone()[0]
+    25                                               finally:
+    26      1600       2314.6      1.4     44.2          conn.close()
+
+Total time: 4.10297 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\models.py
+Function: rows at line 29
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    29                                           def rows(sql, params=()):
+    30      1100        221.0      0.2      5.4      conn = get_connection()
+    31      1100          0.4      0.0      0.0      try:
+    32      1100       2303.3      2.1     56.1          return [dict(r) for r in conn.execute(sql, params).fetchall()]
+    33                                               finally:
+    34      1100       1578.3      1.4     38.5          conn.close()
+

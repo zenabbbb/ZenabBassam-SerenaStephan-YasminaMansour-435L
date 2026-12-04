@@ -1,0 +1,58 @@
+Timer unit: 0.001 s
+
+Total time: 0.112879 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\sprint2\optimizations.py
+Function: OptimizedReportModel.summary at line 96
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    96                                               @staticmethod
+    97                                               def summary():
+    98       200        112.8      0.6     99.9          return _one(
+    99       100          0.0      0.0      0.0              "SELECT (SELECT COUNT(*) FROM users) AS users, "
+   100                                                       "(SELECT COUNT(*) FROM assets) AS assets, "
+   101                                                       "(SELECT COUNT(*) FROM incidents) AS total_incidents, "
+   102                                                       "(SELECT COUNT(*) FROM incidents WHERE status NOT IN (?, ?)) AS open_incidents, "
+   103                                                       "(SELECT COUNT(*) FROM threats) AS total_threats, "
+   104                                                       "(SELECT COUNT(*) FROM threats WHERE severity = 'Critical') AS critical_threats, "
+   105                                                       "(SELECT COUNT(*) FROM vulnerabilities WHERE status NOT IN (?, ?)) "
+   106       100          0.1      0.0      0.1              "AS open_vulnerabilities", base.DONE + base.DONE)
+
+Total time: 0.0031503 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\sprint2\optimizations.py
+Function: connection at line 44
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    44                                           def connection():
+    45                                               """O1: one long-lived connection per (process, thread, database path)."""
+    46       900          1.0      0.0     32.5      key = (os.getpid(), shared_db.DB_PATH)
+    47       900          0.8      0.0     26.5      conn = getattr(_local, "conn", None)
+    48       900          0.6      0.0     20.1      if conn is None or getattr(_local, "key", None) != key:
+    49         1          0.0      0.0      0.0          if conn is not None:
+    50                                                       try:
+    51                                                           conn.close()
+    52                                                       except sqlite3.Error:
+    53                                                           pass
+    54         1          0.3      0.3     10.3          conn = shared_db.get_connection()
+    55         1          0.0      0.0      0.1          _local.conn, _local.key = conn, key
+    56       900          0.3      0.0     10.5      return conn
+
+Total time: 0.112526 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\sprint2\optimizations.py
+Function: _one at line 66
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    66                                           def _one(sql, params=()):
+    67       100        112.5      1.1    100.0      return dict(connection().execute(sql, params).fetchone())
+
+Total time: 0.996672 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\sprint2\optimizations.py
+Function: _all at line 70
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    70                                           def _all(sql, params=()):
+    71       800        996.7      1.2    100.0      return [dict(r) for r in connection().execute(sql, params).fetchall()]
+

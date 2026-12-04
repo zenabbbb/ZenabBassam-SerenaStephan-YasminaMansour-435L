@@ -1,0 +1,6 @@
+GET /reports/summary x200	0.3926
+GET /reports/incidents x200	0.6882
+GET /reports/assets x200	0.2190
+GET /reports/threats x200	0.2866
+GET /reports/vulnerabilities x200	0.4119
+GET /reports/activity x200	1.4556

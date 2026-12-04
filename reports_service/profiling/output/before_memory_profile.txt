@@ -1,0 +1,45 @@
+[before] model=reports_service.models.ReportModel
+memory_usage over full workload (6 reports x 200 requests, 320 samples):
+  baseline    79.22 MiB   peak    81.77 MiB   growth    2.55 MiB
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\models.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   106    81.14 MiB    81.14 MiB           1       @staticmethod
+   107                                             def activity():
+   108    81.14 MiB     0.00 MiB           1           attempts = scalar("SELECT COUNT(*) FROM logs WHERE action LIKE 'LOGIN%'")
+   109    81.14 MiB     0.00 MiB           1           failed = scalar("SELECT COUNT(*) FROM logs "
+   110                                                                 "WHERE action LIKE 'LOGIN%' AND action LIKE '%FAIL%'")
+   111    80.63 MiB     0.00 MiB           1           return {
+   112    81.14 MiB     0.00 MiB           1               "total_activities": scalar("SELECT COUNT(*) FROM logs"),
+   113    81.14 MiB     0.00 MiB           1               "login_attempts": attempts,
+   114    81.14 MiB     0.00 MiB           1               "failed_login_attempts": failed,
+   115    81.14 MiB     0.00 MiB           1               "successful_logins": attempts - failed,
+   116    81.14 MiB    -0.51 MiB           2               "most_performed_actions": rows(
+   117    81.14 MiB     0.00 MiB           1                   "SELECT action, COUNT(*) AS count FROM logs "
+   118                                                         "GROUP BY action ORDER BY count DESC, action LIMIT 5"),
+   119    80.63 MiB    -0.51 MiB           2               "recent_activities": rows(
+   120    80.63 MiB     0.00 MiB           1                   "SELECT timestamp, username, action, description, service "
+   121                                                         "FROM logs ORDER BY id DESC LIMIT 5"),
+   122                                                 }
+
+
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\models.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    92    80.63 MiB    80.63 MiB           1       @staticmethod
+    93                                             def vulnerabilities():
+    94    80.63 MiB     0.00 MiB           1           return {
+    95    80.63 MiB     0.00 MiB           1               "total_vulnerabilities": scalar("SELECT COUNT(*) FROM vulnerabilities"),
+    96    80.63 MiB     0.00 MiB           1               "by_severity": group_counts("vulnerabilities", "severity", SEVERITIES),
+    97    80.63 MiB     0.00 MiB           1               "by_status": group_counts("vulnerabilities", "status", VULN_STATUSES),
+    98    80.63 MiB     0.00 MiB           2               "critical_count": scalar(
+    99    80.63 MiB     0.00 MiB           1                   "SELECT COUNT(*) FROM vulnerabilities WHERE severity = 'Critical'"),
+   100    80.63 MiB     0.00 MiB           2               "critical_vulnerabilities": rows(
+   101    80.63 MiB     0.00 MiB           1                   "SELECT id, title, cve_id, cvss_score, affected_asset, status "
+   102                                                         "FROM vulnerabilities WHERE severity = 'Critical' "
+   103                                                         "ORDER BY cvss_score DESC LIMIT 10"),
+   104                                                 }
+
+

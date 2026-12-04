@@ -1,0 +1,15 @@
+# Build-context whitelist for reports_service/Dockerfile (context = repository root).
+# Everything is excluded, then only the files the service needs at run time
+# are allowed back in. security.db, venv/ and tests never enter the image; of
+# the other services only the four database.py schema modules are included.
+**
+!common/*.py
+!serena_shared/*.py
+!reports_service/sprint2/*.py
+!reports_service/*.py
+!reports_service/requirements.txt
+!incidents_service/database.py
+!vulnerabilities_service/database.py
+!audit_service/database.py
+!threats_service/database.py
+reports_service/build.py

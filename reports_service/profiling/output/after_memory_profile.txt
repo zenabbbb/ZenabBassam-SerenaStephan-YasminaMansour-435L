@@ -1,0 +1,48 @@
+[after] model=reports_service.sprint2.optimizations.OptimizedReportModel
+memory_usage over full workload (6 reports x 200 requests, 50 samples):
+  baseline    78.37 MiB   peak    82.18 MiB   growth    3.80 MiB
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\sprint2\optimizations.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   146    81.53 MiB    81.53 MiB           1       @staticmethod
+   147                                             def activity():
+   148                                                 """O2: one GROUP BY action gives every counter and the top-5 list."""
+   149    81.91 MiB     0.38 MiB           1           per_action = _all("SELECT action, COUNT(*) AS count FROM logs GROUP BY action")
+   150    81.91 MiB     0.00 MiB          10           logins = [r for r in per_action if _ascii_lower(r["action"]).startswith("login")]
+   151    81.91 MiB     0.00 MiB          19           top = sorted(per_action, key=lambda r: (-r["count"], r["action"]))[:5]
+   152    81.91 MiB     0.00 MiB           1           return {
+   153    81.91 MiB     0.00 MiB          21               "total_activities": sum(r["count"] for r in per_action),
+   154    81.91 MiB     0.00 MiB           9               "login_attempts": sum(r["count"] for r in logins),
+   155    81.91 MiB     0.00 MiB          10               "failed_login_attempts": sum(r["count"] for r in logins
+   156    81.91 MiB     0.00 MiB           3                                            if "fail" in _ascii_lower(r["action"])),
+   157    81.91 MiB     0.00 MiB          10               "blocked_login_attempts": sum(r["count"] for r in logins
+   158    81.91 MiB     0.00 MiB           3                                             if r["action"] == "LOGIN_BLOCKED"),
+   159    81.91 MiB     0.00 MiB          10               "successful_logins": sum(r["count"] for r in logins
+   160    81.91 MiB     0.00 MiB           3                                        if r["action"] == "LOGIN_SUCCESS"),
+   161    81.91 MiB     0.00 MiB           1               "most_performed_actions": top,
+   162    81.91 MiB     0.00 MiB           2               "recent_activities": _all(
+   163    81.91 MiB     0.00 MiB           1                   "SELECT timestamp, username, action, description, service "
+   164                                                         "FROM logs ORDER BY id DESC LIMIT 5"),
+   165                                                 }
+
+
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\reports_service\sprint2\optimizations.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   132    81.91 MiB    81.91 MiB           1       @staticmethod
+   133                                             def vulnerabilities():
+   134    81.91 MiB     0.00 MiB           2           total, by_severity, by_status = _fold(
+   135    81.91 MiB     0.00 MiB           1               _crosstab("vulnerabilities", "severity", "status"),
+   136    81.91 MiB     0.00 MiB           1               base.SEVERITIES, base.VULN_STATUSES)
+   137    81.91 MiB     0.00 MiB           1           return {
+   138    81.91 MiB     0.00 MiB           1               "total_vulnerabilities": total, "by_severity": by_severity, "by_status": by_status,
+   139    81.91 MiB     0.00 MiB           1               "critical_count": by_severity.get("Critical", 0),
+   140    81.91 MiB     0.00 MiB           2               "critical_vulnerabilities": _all(
+   141    81.91 MiB     0.00 MiB           1                   "SELECT id, title, cve_id, cvss_score, affected_asset, status "
+   142                                                         "FROM vulnerabilities WHERE severity = 'Critical' "
+   143                                                         "ORDER BY cvss_score DESC LIMIT 10"),
+   144                                                 }
+
+

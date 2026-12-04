@@ -1,0 +1,16 @@
+Metric                                   Before (Sprint I)  After (Sprint II)     Change
+----------------------------------------------------------------------------------------
+GET /reports/summary x200 (s)                        4.131              0.393     -90.5%
+GET /reports/incidents x200 (s)                      2.586              0.688     -73.4%
+GET /reports/assets x200 (s)                         1.773              0.219     -87.6%
+GET /reports/threats x200 (s)                        2.317              0.287     -87.6%
+GET /reports/vulnerabilities x200 (s)                3.126              0.412     -86.8%
+GET /reports/activity x200 (s)                       5.989              1.456     -75.7%
+TOTAL workload (s)                                  19.922              3.454     -82.7%
+cProfile function calls                          1,679,249          1,639,266      -2.4%
+cProfile total time (s)                             19.956              3.486     -82.5%
+memory baseline (MiB)                                79.22              78.37      -1.1%
+memory peak (MiB)                                    81.77              82.18       0.5%
+memory growth (MiB)                                   2.55               3.80      49.0%
+----------------------------------------------------------------------------------------
+Overall speed-up of the workload: 5.8x

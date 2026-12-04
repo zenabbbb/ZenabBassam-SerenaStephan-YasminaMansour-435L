@@ -1,0 +1,8 @@
+# Coverage settings for the Reports service (Sprint II) - Serena Stephan
+# build.py is the PyBuilder build descriptor, not service code, so it is not
+# measured; tests and profiling scripts are excluded as well.
+[run]
+omit =
+    */reports_service/build.py
+    */reports_service/tests/*
+    */reports_service/profiling/*
