@@ -1,0 +1,12 @@
+*
+!common
+!notifications_service
+**/__pycache__
+**/.env
+**/*.db
+**/*.db-*
+notifications_service/tests
+notifications_service/profiling
+notifications_service/reports
+notifications_service/dist
+notifications_service/target

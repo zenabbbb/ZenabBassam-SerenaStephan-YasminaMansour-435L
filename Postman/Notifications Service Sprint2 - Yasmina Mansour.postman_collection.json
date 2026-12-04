@@ -1,0 +1,881 @@
+{
+  "info": {
+    "name": "Notifications Service Sprint II - Yasmina Mansour",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "notificationsUrl",
+      "value": "http://localhost:5008"
+    },
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "faultUrl",
+      "value": "http://localhost:5018"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "analystToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "notificationId",
+      "value": ""
+    },
+    {
+      "key": "run",
+      "value": ""
+    },
+    {
+      "key": "oldKeyToken",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.collectionVariables.get('run')) {",
+          "  pm.collectionVariables.set('run', String(Date.now()).slice(-7));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Setup",
+      "item": [
+        {
+          "name": "Yasmina Mansour - POST /users/register - bootstrap or existing administrator (201/409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Yasmina Mansour. Expected status 201/409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Yasmina Mansour ym_admin\",\n  \"username\": \"ym_admin\",\n  \"email\": \"ym_admin@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"Security\",\n  \"role\": \"Security Administrator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201/409', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /users/login - login token (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Yasmina Mansour. Expected status 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ym_admin\",\n  \"password\": \"TestPass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /users/register - create security analyst (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Yasmina Mansour. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Yasmina Mansour ym_analyst_{{run}}\",\n  \"username\": \"ym_analyst_{{run}}\",\n  \"email\": \"ym_analyst_{{run}}@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"Security\",\n  \"role\": \"Security Analyst\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /users/login - login analystToken (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Yasmina Mansour. Expected status 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ym_analyst_{{run}}\",\n  \"password\": \"TestPass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.collectionVariables.set('analystToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /users/register - create regular user (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Yasmina Mansour. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Yasmina Mansour ym_user_{{run}}\",\n  \"username\": \"ym_user_{{run}}\",\n  \"email\": \"ym_user_{{run}}@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"Security\",\n  \"role\": \"Regular User\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "pm.collectionVariables.set('userId', pm.response.json().user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /users/login - login userToken (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Yasmina Mansour. Expected status 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ym_user_{{run}}\",\n  \"password\": \"TestPass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.collectionVariables.set('userToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 Notification operations",
+      "item": [
+        {
+          "name": "Yasmina Mansour - POST /notifications - notify the user (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications",
+            "description": "Owner: Yasmina Mansour. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"title\": \"Patch required\",\n  \"message\": \"Yasmina Mansour: please patch your server\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "pm.collectionVariables.set('notificationId', pm.response.json().notification.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/user/{id} - the user reads their list (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/user/{{userId}}",
+            "description": "Owner: Yasmina Mansour. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/{id} - one notification (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/{{notificationId}}",
+            "description": "Owner: Yasmina Mansour. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/search - by severity and status (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/search?severity=high&status=unread",
+            "description": "Owner: Yasmina Mansour. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - PUT /notifications/{id}/read - mark as read (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/{{notificationId}}/read",
+            "description": "Owner: Yasmina Mansour. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Read', () => pm.expect(pm.response.json().notification.status).to.eql('Read'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 HTTP status codes",
+      "item": [
+        {
+          "name": "Yasmina Mansour - POST /notifications - invalid severity (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications",
+            "description": "Owner: Yasmina Mansour. Expected status 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"title\": \"Patch required\",\n  \"message\": \"Yasmina Mansour: please patch your server\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"Huge\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /notifications - malformed JSON (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications",
+            "description": "Owner: Yasmina Mansour. Expected status 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"broken\",",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/search - invalid status filter (400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/search?status=lost",
+            "description": "Owner: Yasmina Mansour. Expected status 400."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/{id} - no token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{notificationsUrl}}/notifications/{{notificationId}}",
+            "description": "Owner: Yasmina Mansour. Expected status 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /notifications - regular user may not create (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications",
+            "description": "Owner: Yasmina Mansour. Expected status 403.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"title\": \"Patch required\",\n  \"message\": \"Yasmina Mansour: please patch your server\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403', () => pm.expect(pm.response.code).to.be.oneOf([403]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/user/{id} - another user's list (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analystToken}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/user/{{userId}}",
+            "description": "Owner: Yasmina Mansour. Expected status 403."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403', () => pm.expect(pm.response.code).to.be.oneOf([403]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/999999 - unknown notification (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/999999",
+            "description": "Owner: Yasmina Mansour. Expected status 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /notifications - unknown recipient (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications",
+            "description": "Owner: Yasmina Mansour. Expected status 404.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 999999,\n  \"title\": \"Patch required\",\n  \"message\": \"Yasmina Mansour: please patch your server\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/_demo/fault - deliberate fault, no details leaked (500)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{faultUrl}}/notifications/_demo/fault",
+            "description": "Owner: Yasmina Mansour. Expected status 500."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 500', () => pm.expect(pm.response.code).to.be.oneOf([500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/{id} - database unavailable (503)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{faultUrl}}/notifications/1",
+            "description": "Owner: Yasmina Mansour. Expected status 503."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 503', () => pm.expect(pm.response.code).to.be.oneOf([503]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - POST /notifications - Users service unavailable (503)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{faultUrl}}/notifications",
+            "description": "Owner: Yasmina Mansour. Expected status 503.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"title\": \"Patch required\",\n  \"message\": \"Yasmina Mansour: please patch your server\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 503', () => pm.expect(pm.response.code).to.be.oneOf([503]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /health - service is alive (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{notificationsUrl}}/health",
+            "description": "Owner: Yasmina Mansour. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - DELETE /notifications/{id} - delete the notification (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/{{notificationId}}",
+            "description": "Owner: Yasmina Mansour. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yasmina Mansour - GET /notifications/{id} - deleted notification (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/{{notificationId}}",
+            "description": "Owner: Yasmina Mansour. Expected status 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 Secure configuration",
+      "item": [
+        {
+          "name": "Yasmina Mansour - GET /notifications/search - token signed with the old source-code key is refused (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{oldKeyToken}}"
+              }
+            ],
+            "url": "{{notificationsUrl}}/notifications/search",
+            "description": "Owner: Yasmina Mansour. Expected status 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const enc = w => CryptoJS.enc.Base64.stringify(w).replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_');",
+                  "const part = o => enc(CryptoJS.enc.Utf8.parse(JSON.stringify(o)));",
+                  "const body = part({alg: 'HS256', typ: 'JWT'}) + '.' + part({user_id: 1, username: 'ym_admin', role: 'Security Administrator', exp: 4102444800});",
+                  "pm.collectionVariables.set('oldKeyToken', body + '.' + enc(CryptoJS.HmacSHA256(body, 'change-this-shared-secret')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

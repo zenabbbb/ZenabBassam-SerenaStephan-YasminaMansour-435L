@@ -1,0 +1,279 @@
+cd .. && python -m notifications_service.profiling.workload timing before
+Yasmina Mansour | Notifications service | timing profiling | before
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+{
+  "POST /notifications": {
+    "mean_ms": 39.84,
+    "median_ms": 32.19
+  },
+  "GET /notifications/user/{id}": {
+    "mean_ms": 5.12,
+    "median_ms": 5.12
+  },
+  "search by severity and status": {
+    "mean_ms": 11.14,
+    "median_ms": 10.97
+  },
+  "PUT /notifications/{id}/read": {
+    "mean_ms": 24.11,
+    "median_ms": 19.73
+  },
+  "forbidden request (403)": {
+    "mean_ms": 13.36,
+    "median_ms": 8.41
+  }
+}
+cd .. && python -m notifications_service.profiling.workload timing after
+Yasmina Mansour | Notifications service | timing profiling | after
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+{
+  "POST /notifications": {
+    "mean_ms": 33.07,
+    "median_ms": 14.1
+  },
+  "GET /notifications/user/{id}": {
+    "mean_ms": 3.14,
+    "median_ms": 3.11
+  },
+  "search by severity and status": {
+    "mean_ms": 5.81,
+    "median_ms": 5.72
+  },
+  "PUT /notifications/{id}/read": {
+    "mean_ms": 10.85,
+    "median_ms": 10.73
+  },
+  "forbidden request (403)": {
+    "mean_ms": 0.48,
+    "median_ms": 0.48
+  }
+}
+cd .. && python -m notifications_service.profiling.workload cpu before
+Yasmina Mansour | Notifications service | cpu profiling | before
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+=== Top 15 by cumulative time ===
+         1308549 function calls (1300165 primitive calls) in 6.046 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1058 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  251/250    0.002    0.000    7.748    0.031 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  251/250    0.002    0.000    7.719    0.031 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  251/250    0.002    0.000    7.704    0.031 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  251/250    0.002    0.000    7.665    0.031 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+  451/250    0.003    0.000    7.658    0.031 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  451/250    0.003    0.000    7.632    0.031 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  451/250    0.002    0.000    7.601    0.030 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  451/250    0.002    0.000    7.535    0.030 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  301/250    0.010    0.000    7.532    0.030 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+  151/150    0.001    0.000    5.411    0.036 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1163(get)
+       50    0.000    0.000    4.054    0.081 C:\435L\yasmina\project\notifications_service\profiling\workload.py:115(<lambda>)
+       50    0.001    0.000    3.472    0.069 C:\435L\yasmina\project\notifications_service\app.py:94(get_user_notifications)
+  201/200    0.004    0.000    2.815    0.014 C:\435L\venv\Lib\site-packages\requests\api.py:24(request)
+      200    0.008    0.000    2.805    0.014 C:\435L\venv\Lib\site-packages\requests\sessions.py:557(request)
+      200    0.003    0.000    2.797    0.014 C:\435L\venv\Lib\site-packages\requests\sessions.py:752(send)
+
+
+=== Top 15 by own time ===
+         1308549 function calls (1300165 primitive calls) in 6.046 seconds
+
+   Ordered by: internal time
+   List reduced from 1058 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      250    1.595    0.006    2.765    0.011 {method 'commit' of 'sqlite3.Connection' objects}
+      200    1.097    0.005    1.097    0.005 {method 'connect' of '_socket.socket' objects}
+      600    0.851    0.001    1.214    0.002 {method 'close' of 'sqlite3.Connection' objects}
+     1200    0.376    0.000    1.231    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+      150    0.364    0.002    0.587    0.004 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      600    0.282    0.000    1.140    0.002 {built-in method _sqlite3.connect}
+      650    0.157    0.000    0.157    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+      550    0.091    0.000    1.408    0.003 {method 'read' of '_io.BufferedReader' objects}
+    401/0    0.086    0.000    0.000          {built-in method select.select}
+       50    0.081    0.002    0.402    0.008 C:\435L\yasmina\project\notifications_service\models.py:57(search)
+  805/651    0.061    0.000    0.059    0.000 {method 'recv_into' of '_socket.socket' objects}
+      750    0.030    0.000    0.034    0.000 {method 'sendall' of '_socket.socket' objects}
+102751/101951    0.015    0.000    0.028    0.000 {built-in method builtins.isinstance}
+     1650    0.011    0.000    0.031    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:326(_decode_base64url_segment)
+      450    0.011    0.000    0.190    0.000 C:\435L\venv\Lib\site-packages\flask\json\provider.py:189(response)
+
+
+
+cd .. && python -m notifications_service.profiling.workload cpu after
+Yasmina Mansour | Notifications service | cpu profiling | after
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+=== Top 15 by cumulative time ===
+         1317383 function calls (1301693 primitive calls) in 5.562 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1066 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  451/400    0.004    0.000    6.535    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:1529(__call__)
+  451/400    0.004    0.000    6.500    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:1479(wsgi_app)
+  451/400    0.002    0.000    6.445    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:904(full_dispatch_request)
+  450/400    0.003    0.000    6.405    0.016 C:\435L\venv\Lib\site-packages\flask\app.py:879(dispatch_request)
+  252/250    0.002    0.000    5.624    0.022 C:\435L\venv\Lib\site-packages\flask\testing.py:204(open)
+  252/250    0.002    0.000    5.585    0.022 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1062(open)
+  252/250    0.002    0.000    5.512    0.022 C:\435L\venv\Lib\site-packages\werkzeug\test.py:984(run_wsgi_app)
+  251/250    0.002    0.000    4.459    0.018 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1230(run_wsgi_app)
+    51/50    0.000    0.000    4.207    0.084 C:\435L\venv\Lib\site-packages\werkzeug\test.py:1168(post)
+    51/50    0.000    0.000    4.161    0.083 C:\435L\yasmina\project\notifications_service\profiling\workload.py:107(create)
+  300/250    0.004    0.000    3.763    0.015 C:\435L\yasmina\project\common\auth.py:83(wrapper)
+      200    0.004    0.000    3.562    0.018 C:\435L\venv\Lib\site-packages\requests\api.py:24(request)
+      200    0.007    0.000    3.555    0.018 C:\435L\venv\Lib\site-packages\requests\sessions.py:557(request)
+  201/200    0.003    0.000    3.548    0.018 C:\435L\venv\Lib\site-packages\requests\sessions.py:752(send)
+  201/200    0.002    0.000    3.453    0.017 C:\435L\venv\Lib\site-packages\requests\adapters.py:634(send)
+
+
+=== Top 15 by own time ===
+         1317383 function calls (1301693 primitive calls) in 5.562 seconds
+
+   Ordered by: internal time
+   List reduced from 1066 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      250    1.440    0.006    2.868    0.011 {method 'commit' of 'sqlite3.Connection' objects}
+      200    1.017    0.005    1.021    0.005 {method 'connect' of '_socket.socket' objects}
+      600    0.706    0.001    0.706    0.001 {method 'close' of 'sqlite3.Connection' objects}
+     1200    0.552    0.000    1.522    0.001 {method 'execute' of 'sqlite3.Connection' objects}
+    402/0    0.373    0.001    0.000          {built-in method select.select}
+      600    0.266    0.000    0.832    0.001 {built-in method _sqlite3.connect}
+      550    0.091    0.000    0.708    0.001 {method 'read' of '_io.BufferedReader' objects}
+  807/646    0.054    0.000    0.052    0.000 {method 'recv_into' of '_socket.socket' objects}
+      750    0.028    0.000    0.028    0.000 {method 'sendall' of '_socket.socket' objects}
+102251/101451    0.016    0.000    0.029    0.000 {built-in method builtins.isinstance}
+      550    0.016    0.000    0.016    0.000 C:\Users\Marc\AppData\Local\Python\pythoncore-3.14-64\Lib\json\encoder.py:207(iterencode)
+       50    0.016    0.000    0.016    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}
+22100/21200    0.015    0.000    0.018    0.000 {method 'encode' of 'str' objects}
+     1650    0.012    0.000    0.032    0.000 C:\435L\venv\Lib\site-packages\jwt\api_jws.py:326(_decode_base64url_segment)
+      300    0.011    0.000    0.011    0.000 {method 'fetchone' of 'sqlite3.Cursor' objects}
+
+
+
+cd .. && python -m notifications_service.profiling.workload line before
+Yasmina Mansour | Notifications service | line profiling | before
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.223453 s
+File: C:\435L\yasmina\project\notifications_service\models.py
+Function: NotificationModel.get_by_user at line 49
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    49                                               @staticmethod
+    50                                               def get_by_user(user_id):
+    51        50         46.2      0.9     20.7          conn = get_connection()
+    52       150         41.9      0.3     18.7          rows = conn.execute("SELECT * FROM notifications WHERE user_id = ? "
+    53       100        105.2      1.1     47.1                              "ORDER BY id", (user_id,)).fetchall()
+    54        50         25.7      0.5     11.5          conn.close()
+    55        50          4.5      0.1      2.0          return [dict(r) for r in rows]
+
+Total time: 0.402743 s
+File: C:\435L\yasmina\project\notifications_service\models.py
+Function: NotificationModel.search at line 57
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    57                                               @staticmethod
+    58                                               def search(user_id=None, notification_type=None, severity=None, status=None):
+    59        50          0.0      0.0      0.0          query = "SELECT * FROM notifications WHERE 1=1"
+    60        50          0.0      0.0      0.0          params = []
+    61        50          0.0      0.0      0.0          if user_id is not None:
+    62                                                       query += " AND user_id = ?"
+    63                                                       params.append(user_id)
+    64        50          0.0      0.0      0.0          if notification_type:
+    65                                                       query += " AND notification_type = ?"
+    66                                                       params.append(notification_type)
+    67        50          0.0      0.0      0.0          if severity:
+    68        50          0.0      0.0      0.0              query += " AND severity = ?"
+    69        50          0.0      0.0      0.0              params.append(severity)
+    70        50          0.0      0.0      0.0          if status:
+    71        50          0.0      0.0      0.0              query += " AND status = ?"
+    72        50          0.0      0.0      0.0              params.append(status)
+    73        50         12.6      0.3      3.1          conn = get_connection()
+    74        50        292.5      5.9     72.6          rows = conn.execute(query + " ORDER BY id", params).fetchall()
+    75        50         31.7      0.6      7.9          conn.close()
+    76        50         65.8      1.3     16.3          return [dict(r) for r in rows]
+
+
+cd .. && python -m notifications_service.profiling.workload line after
+Yasmina Mansour | Notifications service | line profiling | after
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.387902 s
+File: C:\435L\yasmina\project\notifications_service\sprint2\optimizations.py
+Function: notifications_json at line 70
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    70                                           def notifications_json(user_id=None, notification_type=None, severity=None,
+    71                                                                  status=None):
+    72                                               """Return (count, JSON array text) built by SQLite, ordered by id.
+    73                                           
+    74                                               Applies the same filters as Sprint I NotificationModel.search.
+    75                                               """
+    76       100          0.1      0.0      0.0      clauses, params = ["1=1"], []
+    77       600          0.1      0.0      0.0      for column, value in (("user_id", user_id),
+    78       100          0.0      0.0      0.0                            ("notification_type", notification_type),
+    79       100          0.0      0.0      0.0                            ("severity", severity), ("status", status)):
+    80       400          0.1      0.0      0.0          if value is not None and value != "":
+    81       150          0.1      0.0      0.0              clauses.append(f"{column} = ?")
+    82       150          0.0      0.0      0.0              params.append(value)
+    83       100          0.5      0.0      0.1      pairs = ", ".join(f"'{c}', {c}" for c in COLUMNS)
+    84       100         61.6      0.6     15.9      conn = common.db.get_connection()
+    85       100          0.0      0.0      0.0      try:
+    86       300        264.9      0.9     68.3          row = conn.execute(
+    87       200          0.1      0.0      0.0              f"SELECT COUNT(*), json_group_array(json_object({pairs})) "
+    88                                                       "FROM (SELECT * FROM notifications WHERE "
+    89       300         11.9      0.0      3.1              f"{' AND '.join(clauses)} ORDER BY id)", params).fetchone()
+    90       100          0.2      0.0      0.0          return row[0], row[1]
+    91                                               finally:
+    92       100         48.4      0.5     12.5          conn.close()
+
+
+cd .. && python -m notifications_service.profiling.workload memory before
+Yasmina Mansour | Notifications service | memory profiling | before
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 57.4,
+    "peak": 68.4
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "POST /notifications": 10203.2,
+    "GET /notifications/user/{id}": 200.3,
+    "search by severity and status": 2800.5,
+    "PUT /notifications/{id}/read": 10078.4,
+    "forbidden request (403)": 367.6,
+    "building the search results": 1945.9
+  }
+}
+cd .. && python -m notifications_service.profiling.workload memory after
+Yasmina Mansour | Notifications service | memory profiling | after
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 55.1,
+    "peak": 64.3
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "POST /notifications": 10203.2,
+    "GET /notifications/user/{id}": 112.5,
+    "search by severity and status": 1551.6,
+    "PUT /notifications/{id}/read": 41.7,
+    "forbidden request (403)": 11.6,
+    "building the search results": 516.8
+  }
+}

@@ -1,0 +1,46 @@
+Yasmina Mansour | Notifications service | line profiling | before
+Python 3.14.2 on Windows 11 | 20000 notifications, 200 users, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.223673 s
+File: C:\435L\yasmina\project\notifications_service\models.py
+Function: NotificationModel.get_by_user at line 49
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    49                                               @staticmethod
+    50                                               def get_by_user(user_id):
+    51        50         50.6      1.0     22.6          conn = get_connection()
+    52       150         39.1      0.3     17.5          rows = conn.execute("SELECT * FROM notifications WHERE user_id = ? "
+    53       100        101.9      1.0     45.5                              "ORDER BY id", (user_id,)).fetchall()
+    54        50         27.5      0.5     12.3          conn.close()
+    55        50          4.7      0.1      2.1          return [dict(r) for r in rows]
+
+Total time: 0.396436 s
+File: C:\435L\yasmina\project\notifications_service\models.py
+Function: NotificationModel.search at line 57
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    57                                               @staticmethod
+    58                                               def search(user_id=None, notification_type=None, severity=None, status=None):
+    59        50          0.0      0.0      0.0          query = "SELECT * FROM notifications WHERE 1=1"
+    60        50          0.0      0.0      0.0          params = []
+    61        50          0.0      0.0      0.0          if user_id is not None:
+    62                                                       query += " AND user_id = ?"
+    63                                                       params.append(user_id)
+    64        50          0.0      0.0      0.0          if notification_type:
+    65                                                       query += " AND notification_type = ?"
+    66                                                       params.append(notification_type)
+    67        50          0.0      0.0      0.0          if severity:
+    68        50          0.0      0.0      0.0              query += " AND severity = ?"
+    69        50          0.0      0.0      0.0              params.append(severity)
+    70        50          0.0      0.0      0.0          if status:
+    71        50          0.0      0.0      0.0              query += " AND status = ?"
+    72        50          0.0      0.0      0.0              params.append(status)
+    73        50         12.8      0.3      3.2          conn = get_connection()
+    74        50        290.1      5.8     73.2          rows = conn.execute(query + " ORDER BY id", params).fetchall()
+    75        50         30.7      0.6      7.7          conn.close()
+    76        50         62.8      1.3     15.8          return [dict(r) for r in rows]
+
