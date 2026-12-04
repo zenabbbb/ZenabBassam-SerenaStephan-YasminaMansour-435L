@@ -1,0 +1,22 @@
+[after] model=playbooks_service.sprint2.optimizations.OptimizedPlaybookModel
+memory_usage over full workload (200 playbooks, 2000 actions, 46 samples):
+  baseline    73.55 MiB   peak    75.30 MiB   growth    1.76 MiB
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\sprint2\optimizations.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    94    75.55 MiB    75.55 MiB           1       @staticmethod
+    95                                             def get_all():
+    96    75.57 MiB     0.02 MiB           1           return _all("SELECT * FROM playbooks ORDER BY id")
+
+
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\sprint2\optimizations.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    98    75.57 MiB    75.57 MiB           1       @staticmethod
+    99                                             def get_actions(playbook_id):
+   100    75.57 MiB     0.00 MiB           2           return _all("SELECT * FROM response_actions WHERE playbook_id = ? ORDER BY step_number",
+   101    75.57 MiB     0.00 MiB           1                       (playbook_id,))
+
+

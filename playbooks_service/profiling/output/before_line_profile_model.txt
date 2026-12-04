@@ -1,0 +1,51 @@
+Timer unit: 0.001 s
+
+Total time: 4.67925 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\models.py
+Function: PlaybookModel.get_by_id at line 35
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    35                                               @staticmethod
+    36                                               def get_by_id(playbook_id):
+    37      1750        457.7      0.3      9.8          conn = get_connection()
+    38      5250       1740.9      0.3     37.2          row = conn.execute("SELECT * FROM playbooks WHERE id = ?",
+    39      3500         13.7      0.0      0.3                             (playbook_id,)).fetchone()
+    40      1750       2450.7      1.4     52.4          conn.close()
+    41      1750         16.4      0.0      0.3          return dict(row) if row else None
+
+Total time: 2.6855 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\models.py
+Function: PlaybookModel.step_exists at line 75
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    75                                               @staticmethod
+    76                                               def step_exists(playbook_id, step_number):
+    77      1100        232.2      0.2      8.6          conn = get_connection()
+    78      3300        982.3      0.3     36.6          row = conn.execute(
+    79      1100          0.6      0.0      0.0              "SELECT id FROM response_actions WHERE playbook_id = ? "
+    80      2200          3.0      0.0      0.1              "AND step_number = ?", (playbook_id, step_number)).fetchone()
+    81      1100       1465.1      1.3     54.6          conn.close()
+    82      1100          2.3      0.0      0.1          return row is not None
+
+Total time: 4.74751 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\models.py
+Function: PlaybookModel.add_action at line 94
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    94                                               @staticmethod
+    95                                               def add_action(playbook_id, description, step_number, user_id):
+    96      1000        205.6      0.2      4.3          conn = get_connection()
+    97      2000        919.6      0.5     19.4          cur = conn.execute(
+    98      1000          0.5      0.0      0.0              "INSERT INTO response_actions (playbook_id, description, "
+    99                                                       "step_number, status, assigned_user_id) VALUES (?, ?, ?, 'Pending', ?)",
+   100      1000          0.4      0.0      0.0              (playbook_id, description, step_number, user_id))
+   101      1000       1420.0      1.4     29.9          conn.commit()
+   102      1000          1.6      0.0      0.0          new_id = cur.lastrowid
+   103      3000         40.6      0.0      0.9          row = conn.execute("SELECT * FROM response_actions WHERE id = ?",
+   104      2000          7.5      0.0      0.2                             (new_id,)).fetchone()
+   105      1000       2139.9      2.1     45.1          conn.close()
+   106      1000         11.7      0.0      0.2          return dict(row)
+

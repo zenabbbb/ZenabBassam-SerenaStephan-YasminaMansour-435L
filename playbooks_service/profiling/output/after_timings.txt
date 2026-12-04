@@ -1,0 +1,7 @@
+seed (POST playbooks x200)	0.3085
+actions (POST x2000)	3.0863
+conflicts (POST 409 x100)	0.1093
+get playbook (GET x500)	0.5170
+list (GET all x50)	0.1039
+status (PUT x500)	0.6867
+delete (DELETE x50)	0.0815

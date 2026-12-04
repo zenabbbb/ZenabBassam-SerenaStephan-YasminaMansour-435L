@@ -19,14 +19,15 @@ if (-not $newman) { $newman = Join-Path $env:APPDATA 'npm\newman.cmd' }
 $admin   = python issue_token.py admin 1 admin
 $analyst = python issue_token.py analyst 2 analyst
 $auditor = python issue_token.py auditor 3 auditor
+$former  = python issue_token.py admin 99 former.admin   # user 99 does not exist (Playbooks 500 scenario)
 
 $collectionFile = "postman\$($Collection)_sprint2.postman_collection.json"
 $reportFile     = "postman\reports\$Report.html"
 Write-Host "newman run $collectionFile --folder `"$Folder`" -r cli,htmlextra --reporter-htmlextra-export $reportFile" -ForegroundColor Cyan
-Write-Host "(tokens for admin / analyst / auditor passed with --env-var, not shown)`n" -ForegroundColor DarkGray
+Write-Host "(tokens for admin / analyst / auditor / former admin passed with --env-var, not shown)`n" -ForegroundColor DarkGray
 
 & $newman run $collectionFile --folder $Folder `
-    --env-var "admin_token=$admin" --env-var "analyst_token=$analyst" --env-var "auditor_token=$auditor" `
+    --env-var "admin_token=$admin" --env-var "analyst_token=$analyst" --env-var "auditor_token=$auditor" --env-var "former_admin_token=$former" `
     -r cli,htmlextra --reporter-cli-no-console `
     --reporter-htmlextra-export $reportFile `
     --reporter-htmlextra-title "Serena Stephan - Sprint II - $Folder" `

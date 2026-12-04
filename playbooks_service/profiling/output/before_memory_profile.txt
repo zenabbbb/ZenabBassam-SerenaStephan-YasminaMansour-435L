@@ -1,0 +1,29 @@
+[before] model=playbooks_service.models.PlaybookModel
+memory_usage over full workload (200 playbooks, 2000 actions, 599 samples):
+  baseline    73.16 MiB   peak    74.73 MiB   growth    1.57 MiB
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\models.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    51    74.91 MiB    74.91 MiB           1       @staticmethod
+    52                                             def get_all():
+    53    74.91 MiB     0.00 MiB           1           conn = get_connection()
+    54    74.97 MiB     0.06 MiB           1           rows = conn.execute("SELECT * FROM playbooks ORDER BY id").fetchall()
+    55    74.96 MiB    -0.00 MiB           1           conn.close()
+    56    74.98 MiB     0.02 MiB         151           return [dict(r) for r in rows]
+
+
+Filename: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\models.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    58    74.98 MiB    74.98 MiB           1       @staticmethod
+    59                                             def get_actions(playbook_id):
+    60    74.98 MiB     0.00 MiB           1           conn = get_connection()
+    61    74.99 MiB     0.00 MiB           3           rows = conn.execute(
+    62    74.98 MiB     0.00 MiB           1               "SELECT * FROM response_actions WHERE playbook_id = ? "
+    63    74.99 MiB     0.00 MiB           2               "ORDER BY step_number", (playbook_id,)).fetchall()
+    64    74.98 MiB    -0.00 MiB           1           conn.close()
+    65    74.98 MiB     0.00 MiB          11           return [dict(r) for r in rows]
+
+

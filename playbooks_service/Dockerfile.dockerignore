@@ -1,0 +1,11 @@
+# Build-context whitelist for playbooks_service/Dockerfile (context = repository root).
+# Everything is excluded, then only the files the service needs at run time
+# are allowed back in. security.db, venv/, tests and other services never
+# enter the image.
+**
+!common/*.py
+!serena_shared/*.py
+!playbooks_service/sprint2/*.py
+!playbooks_service/*.py
+!playbooks_service/requirements.txt
+playbooks_service/build.py

@@ -1,0 +1,36 @@
+Timer unit: 0.001 s
+
+Total time: 0.052244 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\sprint2\optimizations.py
+Function: OptimizedPlaybookModel.get_by_id at line 86
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    86                                               @staticmethod
+    87                                               def get_by_id(playbook_id):
+    88      1650         52.2      0.0    100.0          return _one("SELECT * FROM playbooks WHERE id = ?", (playbook_id,))
+
+Total time: 0.420588 s
+File: C:\Users\AUB\ZenabBassam-SerenaStephan-YasminaMansour-435L\playbooks_service\sprint2\optimizations.py
+Function: OptimizedPlaybookModel.add_action at line 117
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   117                                               @staticmethod
+   118                                               def add_action(playbook_id, description, step_number, user_id):
+   119                                                   """Insert and return the action. step_number None = next free step (O2)."""
+   120      1100          3.1      0.0      0.7          conn = connection()
+   121      2200        364.3      0.2     86.6          with conn:
+   122      1100          0.3      0.0      0.1              if step_number is None:
+   123      1500         19.8      0.0      4.7                  rows = conn.execute(
+   124       500          0.2      0.0      0.0                      "INSERT INTO response_actions (playbook_id, description, step_number, "
+   125                                                               "status, assigned_user_id) SELECT ?, ?, COALESCE(MAX(step_number), 0) + 1, "
+   126                                                               "'Pending', ? FROM response_actions WHERE playbook_id = ? RETURNING *",
+   127      1000          2.8      0.0      0.7                      (playbook_id, description, user_id, playbook_id)).fetchall()
+   128                                                       else:
+   129      1700         19.7      0.0      4.7                  rows = conn.execute(
+   130       600          0.2      0.0      0.1                      "INSERT INTO response_actions (playbook_id, description, step_number, "
+   131                                                               "status, assigned_user_id) VALUES (?, ?, ?, 'Pending', ?) RETURNING *",
+   132      1100          3.3      0.0      0.8                      (playbook_id, description, step_number, user_id)).fetchall()   # O3
+   133      1000          7.0      0.0      1.7          return dict(rows[0])
+

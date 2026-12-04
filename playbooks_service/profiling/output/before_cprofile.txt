@@ -1,0 +1,37 @@
+         5319085 function calls (5285343 primitive calls) in 40.312 seconds
+
+   Ordered by: internal time
+   List reduced from 780 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    11168   17.864    0.002   17.864    0.002 {method 'close' of 'sqlite3.Connection' objects}
+    24340   11.349    0.000   11.349    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+     2751    3.658    0.001    3.658    0.001 {method 'commit' of 'sqlite3.Connection' objects}
+    11168    1.978    0.000    2.225    0.000 {built-in method _sqlite3.connect}
+   584996    0.124    0.000    0.156    0.000 {built-in method builtins.isinstance}
+     6204    0.101    0.000    0.101    0.000 encoder.py:205(iterencode)
+   127516    0.091    0.000    0.091    0.000 {built-in method builtins.getattr}
+    13600    0.089    0.000    0.170    0.000 {built-in method builtins.any}
+     2100    0.079    0.000   25.857    0.012 app.py:83(add_action)
+   630250    0.077    0.000    0.077    0.000 api_jws.py:341(<genexpr>)
+    11193    0.075    0.000    0.169    0.000 functools.py:36(update_wrapper)
+     3400    0.065    0.000    0.269    0.000 test.py:667(get_environ)
+
+
+         5319085 function calls (5285343 primitive calls) in 40.312 seconds
+
+   Ordered by: cumulative time
+   List reduced from 780 to 39 due to restriction <'(app|models|optimizations)\\.py'>
+   List reduced from 39 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     3400    0.027    0.000   38.325    0.011 app.py:1529(__call__)
+     3400    0.022    0.000   38.297    0.011 app.py:1479(wsgi_app)
+     3400    0.014    0.000   37.554    0.011 app.py:904(full_dispatch_request)
+     3400    0.016    0.000   37.398    0.011 app.py:879(dispatch_request)
+     2100    0.079    0.000   25.857    0.012 app.py:83(add_action)
+     2000    0.040    0.000    9.718    0.005 models.py:94(add_action)
+     2850    0.042    0.000    7.902    0.003 models.py:35(get_by_id)
+     2100    0.014    0.000    5.361    0.003 models.py:75(step_exists)
+
+

@@ -1,0 +1,37 @@
+         5128884 function calls (5095142 primitive calls) in 4.920 seconds
+
+   Ordered by: internal time
+   List reduced from 781 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2750    0.940    0.000    0.940    0.000 {method '__exit__' of 'sqlite3.Connection' objects}
+     7474    0.151    0.000    0.151    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+   573830    0.099    0.000    0.124    0.000 {built-in method builtins.isinstance}
+    13600    0.084    0.000    0.157    0.000 {built-in method builtins.any}
+     6204    0.075    0.000    0.075    0.000 encoder.py:205(iterencode)
+   630250    0.070    0.000    0.070    0.000 api_jws.py:341(<genexpr>)
+     3400    0.054    0.000    0.238    0.000 test.py:667(get_environ)
+    13602    0.049    0.000    0.064    0.000 decoder.py:351(raw_decode)
+     5859    0.046    0.000    0.088    0.000 parse.py:469(urlsplit)
+    44200    0.045    0.000    0.071    0.000 parse.py:205(_hostinfo)
+    20400    0.044    0.000    0.093    0.000 urls.py:37(_unquote_partial)
+    60000    0.043    0.000    0.100    0.000 structures.py:22(iter_multi_items)
+
+
+         5128884 function calls (5095142 primitive calls) in 4.920 seconds
+
+   Ordered by: cumulative time
+   List reduced from 781 to 39 due to restriction <'(app|models|optimizations)\\.py'>
+   List reduced from 39 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     3400    0.014    0.000    3.292    0.001 app.py:1529(__call__)
+     3400    0.015    0.000    3.278    0.001 app.py:1479(wsgi_app)
+     3400    0.010    0.000    2.707    0.001 app.py:904(full_dispatch_request)
+     3400    0.011    0.000    2.601    0.001 app.py:879(dispatch_request)
+     2100    0.031    0.000    1.230    0.001 optimizations.py:192(_optimized_add_action)
+     2100    0.020    0.000    0.825    0.000 optimizations.py:117(add_action)
+      500    0.005    0.000    0.227    0.000 app.py:126(update_action_status)
+     3400    0.004    0.000    0.179    0.000 app.py:1407(request_context)
+
+

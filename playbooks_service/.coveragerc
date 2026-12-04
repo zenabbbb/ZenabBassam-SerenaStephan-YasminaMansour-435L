@@ -1,0 +1,8 @@
+# Coverage settings for the Playbooks service (Sprint II) - Serena Stephan
+# build.py is the PyBuilder build descriptor, not service code, so it is not
+# measured; tests and profiling scripts are excluded as well.
+[run]
+omit =
+    */playbooks_service/build.py
+    */playbooks_service/tests/*
+    */playbooks_service/profiling/*

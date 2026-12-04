@@ -1,6 +1,7 @@
 # Docker Compose deployment for Serena Stephan's services (Sprint II)
 #   threats    Threat Intelligence service   (container 5005 -> host 8005)
 #   mock-feed  local mock external threat-intelligence feed (internal only)
+#   playbooks  Playbooks service             (container 5006 -> host 8006)
 #
 # Usage (from deploy_serena/):
 #   copy .env.example .env   and put real random values in .env (never commit .env)
@@ -34,6 +35,25 @@ services:
       - serena-net
     depends_on:
       - mock-feed
+    restart: unless-stopped
+
+  playbooks:
+    build:
+      context: ..
+      dockerfile: playbooks_service/Dockerfile
+    image: serena-stephan/playbooks-service:2.0.0
+    container_name: playbooks-service
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in deploy_serena/.env}
+      SERVICE_KEY: ${SERVICE_KEY:?SERVICE_KEY must be set in deploy_serena/.env}
+      AUDIT_URL: ${AUDIT_URL:-http://host.docker.internal:5003}
+      DB_PATH: /data/security.db
+    ports:
+      - "${PLAYBOOKS_HOST_PORT:-8006}:5006"
+    volumes:
+      - security-data:/data          # same shared database volume as threats
+    networks:
+      - serena-net
     restart: unless-stopped
 
   mock-feed:

@@ -1,0 +1,907 @@
+{
+  "info": {
+    "name": "Playbooks Service - Sprint II (Serena Stephan)",
+    "_postman_id": "5e7e2a00-5e7e-4a00-9000-000000000006",
+    "description": "Sprint II evidence for the Playbooks service (Serena Stephan): Requirement 5 HTTP status codes and the Security Response Recommendation enhancement. Tokens come from the 'Serena local tokens' environment (or --env-var with Newman), signed with deploy_serena/.env JWT_SECRET.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Req 5 - HTTP status codes",
+      "item": [
+        {
+          "name": "Setup 1 - ensure the demo playbook exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "Setup: creates 'Req 5 Demo Playbook' (or finds it if it already exists) and stores its id in pb_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Req 5 Demo Playbook\",\n  \"description\": \"Playbook used by the Requirement 5 status-code requests\",\n  \"incident_category\": \"Phishing\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"pb_id\", pm.response.json().playbook.id); }",
+                  "else { pm.sendRequest({ url: pm.collectionVariables.get(\"base_url\") + \"/playbooks\", method: \"GET\",",
+                  "  header: { Authorization: \"Bearer \" + pm.environment.get(\"admin_token\") } }, (err, res) => {",
+                  "  const pb = res.json().playbooks.find(p => p.name === \"Req 5 Demo Playbook\");",
+                  "  pm.collectionVariables.set(\"pb_id\", pb.id); }); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup 2 - ensure step 1 exists in the demo playbook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/{{pb_id}}/actions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{pb_id}}",
+                "actions"
+              ]
+            },
+            "description": "Setup: adds response action step 1 to the demo playbook (or finds it) and stores its id in action_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Block the sender domain on the mail gateway\",\n  \"step_number\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"action_id\", pm.response.json().action.id); }",
+                  "else { pm.sendRequest({ url: pm.collectionVariables.get(\"base_url\") + \"/playbooks/\" + pm.collectionVariables.get(\"pb_id\"), method: \"GET\",",
+                  "  header: { Authorization: \"Bearer \" + pm.environment.get(\"admin_token\") } }, (err, res) => {",
+                  "  const a = res.json().playbook.actions.find(x => x.step_number === 1);",
+                  "  pm.collectionVariables.set(\"action_id\", a.id); }); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 Bad Request - step_number is a superscript digit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/{{pb_id}}/actions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{pb_id}}",
+                "actions"
+              ]
+            },
+            "description": "Sprint I bug B1: '²'.isdigit() is True, so Sprint I called int('²') and crashed with a 500. The Sprint II input guard answers 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Notify affected users\",\n  \"step_number\": \"²\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the problem\", () => pm.expect(pm.response.json().message).to.eql(\"step_number must be a positive integer written with the digits 0-9\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 Unauthorized - no token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "No Authorization header."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the problem\", () => pm.expect(pm.response.json().message).to.eql(\"Missing or invalid token\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 Forbidden - Security Analyst tries to create a playbook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "Valid token, but only the Security Administrator may create playbooks.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Analyst Playbook\",\n  \"description\": \"Not allowed\",\n  \"incident_category\": \"Malware\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the problem\", () => pm.expect(pm.response.json().message).to.eql(\"User does not have permission to perform this operation\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 Not Found - playbook id does not exist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/987654",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "987654"
+              ]
+            },
+            "description": "No playbook has id 987654."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the problem\", () => pm.expect(pm.response.json().message).to.eql(\"Playbook not found\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 Conflict - step 1 already exists in the playbook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/{{pb_id}}/actions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "{{pb_id}}",
+                "actions"
+              ]
+            },
+            "description": "UNIQUE(playbook_id, step_number): the Sprint II route relies on the constraint instead of a separate step_exists() query.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Duplicate step\",\n  \"step_number\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Explains the problem\", () => pm.expect(pm.response.json().message).to.eql(\"Step 1 already exists in this playbook\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "500 Internal Server Error - token of a deleted user creates a playbook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{former_admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "Genuine server-side failure: the token is correctly signed and not expired, but user 99 is not in the users table, so the INSERT violates FOREIGN KEY(created_by). The client gets a generic message and an incident id; the traceback is only in the container log.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Created by a deleted account\",\n  \"description\": \"The token is valid but user 99 no longer exists\",\n  \"incident_category\": \"Malware\",\n  \"severity\": \"Medium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Has a 12-character incident_id\", () => pm.expect(pm.response.json().incident_id).to.match(/^[0-9a-f]{12}$/));",
+                  "pm.test(\"No internal details leaked\", () => { const t = pm.response.text(); [\"Traceback\", \"IntegrityError\", \"OperationalError\", \"FOREIGN KEY\", \"database is locked\", \"sqlite3\"].forEach(s => pm.expect(t).to.not.include(s)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "503 Service Unavailable - database locked by another writer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/actions/{{action_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "actions",
+                "{{action_id}}",
+                "status"
+              ]
+            },
+            "description": "Genuine dependency failure. BEFORE sending, run in deploy_serena: .\\hold_db_lock.ps1 60  (another process holds the SQLite write lock). The update waits for the 10 s busy timeout, then the service answers 503 with Retry-After: 5.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Has a 12-character incident_id\", () => pm.expect(pm.response.json().incident_id).to.match(/^[0-9a-f]{12}$/));",
+                  "pm.test(\"No internal details leaked\", () => { const t = pm.response.text(); [\"Traceback\", \"IntegrityError\", \"OperationalError\", \"FOREIGN KEY\", \"database is locked\", \"sqlite3\"].forEach(s => pm.expect(t).to.not.include(s)); });",
+                  "pm.test(\"Retry-After header is 5\", () => pm.expect(pm.response.headers.get(\"Retry-After\")).to.eql(\"5\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enhancement - Security Response Recommendation",
+      "item": [
+        {
+          "name": "Setup 1 - ensure playbook Phishing Response exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Phishing Response\",\n  \"description\": \"Phishing Response procedure\",\n  \"incident_category\": \"Phishing\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup 2 - ensure playbook Malware Containment exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Malware Containment\",\n  \"description\": \"Malware Containment procedure\",\n  \"incident_category\": \"Malware\",\n  \"severity\": \"Critical\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup 3 - ensure playbook Ransomware Recovery exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ransomware Recovery\",\n  \"description\": \"Ransomware Recovery procedure\",\n  \"incident_category\": \"ransomware\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup 4 - ensure playbook Virus Cleanup exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Virus Cleanup\",\n  \"description\": \"Virus Cleanup procedure\",\n  \"incident_category\": \"Virus infection\",\n  \"severity\": \"Low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup 5 - ensure playbook DDoS Mitigation exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"DDoS Mitigation\",\n  \"description\": \"DDoS Mitigation procedure\",\n  \"incident_category\": \"DDoS\",\n  \"severity\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created (201) or already present (409)\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 - misspelled category is mapped (ransomwear, High)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/recommendations?incident_category=ransomwear on file server&severity=High",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "recommendations"
+              ],
+              "query": [
+                {
+                  "key": "incident_category",
+                  "value": "ransomwear on file server"
+                },
+                {
+                  "key": "severity",
+                  "value": "High"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Mapped to Malware Infection by fuzzy match\", () => { pm.expect(b.incident.mapped_category).to.eql(\"Malware Infection\"); pm.expect(b.incident.mapping.method).to.eql(\"fuzzy\"); });",
+                  "pm.test(\"Best match first: same severity\", () => { pm.expect(b.recommendations[0].name).to.eql(\"Ransomware Recovery\"); pm.expect(b.recommendations[0].severity_fit).to.eql(\"exact\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 - ambiguous text (phishing email that installed ransomware, Critical)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/recommendations?incident_category=phishing email that installed ransomware&severity=Critical",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "recommendations"
+              ],
+              "query": [
+                {
+                  "key": "incident_category",
+                  "value": "phishing email that installed ransomware"
+                },
+                {
+                  "key": "severity",
+                  "value": "Critical"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Longest keyword wins, alternative listed\", () => { pm.expect(b.incident.mapped_category).to.eql(\"Malware Infection\"); pm.expect(b.incident.mapping.also_matched).to.include(\"Phishing Attack\"); pm.expect(b.incident.mapping.confidence).to.eql(0.6); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 - no playbook for the category yet (data exfiltration)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/recommendations?incident_category=data exfiltration&severity=Low",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "recommendations"
+              ],
+              "query": [
+                {
+                  "key": "incident_category",
+                  "value": "data exfiltration"
+                },
+                {
+                  "key": "severity",
+                  "value": "Low"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Empty list with advice\", () => { const b = pm.response.json(); pm.expect(b.count).to.eql(0); pm.expect(b.message).to.include(\"Data Leakage\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - severity missing",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/recommendations?incident_category=malware",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "recommendations"
+              ],
+              "query": [
+                {
+                  "key": "incident_category",
+                  "value": "malware"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 - Auditor cannot request recommendations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/playbooks/recommendations?incident_category=malware&severity=High",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playbooks",
+                "recommendations"
+              ],
+              "query": [
+                {
+                  "key": "incident_category",
+                  "value": "malware"
+                },
+                {
+                  "key": "severity",
+                  "value": "High"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent JSON error body\", () => { const b = pm.response.json(); pm.expect(b.status).to.eql(\"error\"); pm.expect(b.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8006"
+    },
+    {
+      "key": "pb_id",
+      "value": ""
+    },
+    {
+      "key": "action_id",
+      "value": ""
+    }
+  ]
+}

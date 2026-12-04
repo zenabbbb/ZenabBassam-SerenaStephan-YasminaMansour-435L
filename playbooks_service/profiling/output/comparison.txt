@@ -1,0 +1,17 @@
+Metric                             Before (Sprint I)  After (Sprint II)     Change
+----------------------------------------------------------------------------------
+seed (POST playbooks x200) (s)                 2.382              0.308     -87.0%
+actions (POST x2000) (s)                      27.659              3.086     -88.8%
+conflicts (POST 409 x100) (s)                  0.673              0.109     -83.8%
+get playbook (GET x500) (s)                    3.323              0.517     -84.4%
+list (GET all x50) (s)                         0.242              0.104     -57.1%
+status (PUT x500) (s)                          5.416              0.687     -87.3%
+delete (DELETE x50) (s)                        0.584              0.082     -86.1%
+TOTAL workload (s)                            40.279              4.893     -87.9%
+cProfile function calls                    5,319,085          5,128,884      -3.6%
+cProfile total time (s)                       40.312              4.920     -87.8%
+memory baseline (MiB)                          73.16              73.55       0.5%
+memory peak (MiB)                              74.73              75.30       0.8%
+memory growth (MiB)                             1.57               1.76      12.1%
+----------------------------------------------------------------------------------
+Overall speed-up of the workload: 8.2x
