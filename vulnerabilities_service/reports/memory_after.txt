@@ -1,0 +1,17 @@
+Yasmina Mansour | Vulnerabilities service | memory profiling | after
+Python 3.14.2 on Windows 11 | 5000 vulnerabilities and assets, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 55.6,
+    "peak": 64.7
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "POST /vulnerabilities": 76.1,
+    "GET /vulnerabilities": 4285.6,
+    "search by severity and status": 231.1,
+    "PUT /vulnerabilities/{id}": 76.0,
+    "forbidden request (403)": 12.8,
+    "building the data for 5000 vulnerabilities": 1429.8
+  }
+}

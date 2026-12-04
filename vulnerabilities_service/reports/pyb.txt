@@ -1,0 +1,72 @@
+Build OK: vulnerabilities_service and common compile
+........................................................................ [ 37%]
+........................................................................ [ 74%]
+.................................................                        [100%]
+============================== warnings summary ===============================
+vulnerabilities_service/tests/test_sprint2.py::test_token_signed_with_source_code_key_is_refused[sprint1-path]
+vulnerabilities_service/tests/test_sprint2.py::test_token_signed_with_source_code_key_is_refused[optimized]
+  C:\435L\venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 25 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.2-final-0 _______________
+
+Name                                               Stmts   Miss  Cover
+----------------------------------------------------------------------
+common\__init__.py                                     0      0   100%
+common\auth.py                                        42      3    93%
+common\db.py                                          20      1    95%
+vulnerabilities_service\app.py                       114      1    99%
+vulnerabilities_service\database.py                   10      0   100%
+vulnerabilities_service\models.py                     98      0   100%
+vulnerabilities_service\sprint2\__init__.py            0      0   100%
+vulnerabilities_service\sprint2\app.py                40      2    95%
+vulnerabilities_service\sprint2\base.py                8      0   100%
+vulnerabilities_service\sprint2\config.py             29      0   100%
+vulnerabilities_service\sprint2\dependency.py         26      0   100%
+vulnerabilities_service\sprint2\errors.py             64      0   100%
+vulnerabilities_service\sprint2\optimizations.py      98      0   100%
+vulnerabilities_service\sprint2\wsgi.py                4      4     0%
+----------------------------------------------------------------------
+TOTAL                                                553     11    98%
+Required test coverage of 85% reached. Total coverage: 98.01%
+193 passed, 2 warnings in 7.96s
+vulnerabilities_service\app.py
+vulnerabilities_service\build.py
+vulnerabilities_service\database.py
+vulnerabilities_service\models.py
+vulnerabilities_service\requirements.txt
+vulnerabilities_service\tools.py
+vulnerabilities_service\sprint2\__init__.py
+vulnerabilities_service\sprint2\app.py
+vulnerabilities_service\sprint2\base.py
+vulnerabilities_service\sprint2\config.py
+vulnerabilities_service\sprint2\dependency.py
+vulnerabilities_service\sprint2\errors.py
+vulnerabilities_service\sprint2\optimizations.py
+vulnerabilities_service\sprint2\wsgi.py
+common\__init__.py
+common\auth.py
+common\db.py
+Package created: vulnerabilities_service\dist\vulnerabilities_service-2.0.0.zip (17 files, 18503 bytes)
+PyBuilder version 0.13.25
+Build started at 2026-12-03 23:09:50
+------------------------------------------------------------
+[INFO]  Building vulnerabilities_service version 2.0.0
+[INFO]  Executing build in c:\435l\yasmina\project\vulnerabilities_service
+[INFO]  Going to execute task package_service
+[INFO]  Running: tools.py build
+[INFO]  Running: -m pytest vulnerabilities_service/tests -q -p no:cacheprovider --cov=vulnerabilities_service --cov=common --cov-config=vulnerabilities_service/.coveragerc --cov-fail-under=85
+[INFO]  Running: tools.py package
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: vulnerabilities_service
+             Version: 2.0.0
+      Base directory: c:\435l\yasmina\project\vulnerabilities_service
+        Environments: 
+               Tasks: compile_service [158 ms] test_service [8920 ms] package_service [141 ms]
+Build finished at 2026-12-03 23:10:01
+Build took 10 seconds (10527 ms)

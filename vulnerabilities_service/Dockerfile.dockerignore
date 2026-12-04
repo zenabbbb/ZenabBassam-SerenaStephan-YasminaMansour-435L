@@ -1,0 +1,12 @@
+*
+!common
+!vulnerabilities_service
+**/__pycache__
+**/.env
+**/*.db
+**/*.db-*
+vulnerabilities_service/tests
+vulnerabilities_service/profiling
+vulnerabilities_service/reports
+vulnerabilities_service/dist
+vulnerabilities_service/target
