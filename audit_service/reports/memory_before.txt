@@ -1,0 +1,17 @@
+Zenab Bassam | Audit service | memory profiling | before
+Python 3.14.2 on Windows 11 | 10000 logs, 50 rounds
+
+{
+  "memory_profiler_process_MiB": {
+    "min": 57.9,
+    "peak": 71.9
+  },
+  "tracemalloc_peak_KiB_per_request": {
+    "write log (internal)": 74.9,
+    "GET /logs": 9899.9,
+    "GET /logs/{id}": 14.9,
+    "search severity+service": 850.0,
+    "forbidden request (403)": 10075.3,
+    "building the data for 10000 logs": 7842.0
+  }
+}

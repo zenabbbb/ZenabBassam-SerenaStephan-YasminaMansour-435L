@@ -1,0 +1,140 @@
+(node:8656) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Audit Service Sprint II - Zenab Bassam
+
+Folder 1 Setup
+Sub-folder Zenab Bassam - POST /users/register - bootstrap or existing administrator (201)
+  POST http://localhost:5001/users/register [201 CREATED, 431B, 109ms]
+  Pass  expected status
+
+Sub-folder Zenab Bassam - POST /users/login - login token (Users service) (200)
+  POST http://localhost:5001/users/login [200 OK, 437B, 76ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - POST /users/register - create regular user (201)
+  POST http://localhost:5001/users/register [201 CREATED, 442B, 70ms]
+  Pass  status 201
+
+Sub-folder Zenab Bassam - POST /users/login - login userToken (Users service) (200)
+  POST http://localhost:5001/users/login [200 OK, 423B, 70ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - POST /logs - create log (201)
+  POST http://localhost:5003/logs [201 CREATED, 404B, 12ms]
+  Pass  status 201
+
+Sub-folder Zenab Bassam - POST /users/login - failed login on the Users service (401)
+  POST http://localhost:5001/users/login [401 UNAUTHORIZED, 226B, 65ms]
+  Pass  status 401
+
+Sub-folder Zenab Bassam - GET /logs/search?action=LOGIN_FAILED - the Users service wrote the event (200)
+  GET http://localhost:5003/logs/search?action=LOGIN_FAILED [200 OK, 383B, 4ms]
+  Pass  status 200
+  Pass  event recorded
+
+Folder 2 HTTP status codes
+Sub-folder Zenab Bassam - POST /logs - invalid severity (400)
+  POST http://localhost:5003/logs [400 BAD REQUEST, 270B, 4ms]
+  Pass  status 400
+
+Sub-folder Zenab Bassam - POST /logs - malformed JSON (400)
+  POST http://localhost:5003/logs [400 BAD REQUEST, 231B, 3ms]
+  Pass  status 400
+
+Sub-folder Zenab Bassam - GET /logs/search?date=03-12-2026 - badly written date (400)
+  GET http://localhost:5003/logs/search?date=03-12-2026 [400 BAD REQUEST, 225B, 3ms]
+  Pass  status 400
+
+Sub-folder Zenab Bassam - GET /logs - no token (401)
+  GET http://localhost:5003/logs [401 UNAUTHORIZED, 216B, 3ms]
+  Pass  status 401
+
+Sub-folder Zenab Bassam - POST /logs/internal - wrong service key (401)
+  POST http://localhost:5003/logs/internal [401 UNAUTHORIZED, 211B, 6ms]
+  Pass  status 401
+
+Sub-folder Zenab Bassam - GET /logs - regular user reads logs (403)
+  GET http://localhost:5003/logs [403 FORBIDDEN, 244B, 7ms]
+  Pass  status 403
+
+Sub-folder Zenab Bassam - GET /logs/999999 - unknown log (404)
+  GET http://localhost:5003/logs/999999 [404 NOT FOUND, 202B, 3ms]
+  Pass  status 404
+
+Sub-folder Zenab Bassam - POST /logs - unknown user (404)
+  POST http://localhost:5003/logs [404 NOT FOUND, 203B, 5ms]
+  Pass  status 404
+
+Sub-folder Zenab Bassam - GET /logs/_demo/fault - deliberate fault, no details leaked (500)
+  GET http://localhost:5013/logs/_demo/fault [500 INTERNAL SERVER ERROR, 245B, 7ms]
+  Pass  status 500
+  Pass  no internal detail
+
+Sub-folder Zenab Bassam - GET /logs - database unavailable (503)
+  GET http://localhost:5013/logs [503 SERVICE UNAVAILABLE, 230B, 4ms]
+  Pass  status 503
+
+Folder 3 Successful operations
+Sub-folder Zenab Bassam - GET /logs - list logs (200)
+  GET http://localhost:5003/logs [200 OK, 1.61kB, 3ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /logs/search?severity=Warning&service=Audit - search (200)
+  GET http://localhost:5003/logs/search?severity=Warning&service=Audit [200 OK, 591B, 4ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /logs/user/{{userId}} - logs of one user (200)
+  GET http://localhost:5003/logs/user/2 [200 OK, 1.03kB, 4ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /logs/{id} - one log (200)
+  GET http://localhost:5003/logs/5 [200 OK, 375B, 3ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - DELETE /logs/{id} - delete log (200)
+  DELETE http://localhost:5003/logs/5 [200 OK, 195B, 15ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /logs/{id} - deleted log (404)
+  GET http://localhost:5003/logs/5 [404 NOT FOUND, 202B, 3ms]
+  Pass  status 404
+
+Folder 4 Health and readiness
+Sub-folder Zenab Bassam - GET /health - liveness (200)
+  GET http://localhost:5003/health [200 OK, 187B, 3ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /ready - ready (200)
+  GET http://localhost:5003/ready [200 OK, 196B, 4ms]
+  Pass  status 200
+
+Sub-folder Zenab Bassam - GET /ready - unready, database down (503)
+  GET http://localhost:5013/ready [503 SERVICE UNAVAILABLE, 217B, 3ms]
+  Pass  status 503
+
+Folder 5 Secure configuration
+Sub-folder Zenab Bassam - GET /logs - token signed with the old source-code key is refused (401)
+  GET http://localhost:5003/logs [401 UNAUTHORIZED, 205B, 3ms]
+  Pass  status 401
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                27 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                27 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                29 |                0 |
+------------------------------------------------------------------
+| total run duration: 2.8s                                       |
+------------------------------------------------------------------
+| total data received: 5.6kB (approx)                            |
+------------------------------------------------------------------
+| average response time: 18ms [min: 3ms, max: 109ms, s.d.: 29ms] |
+------------------------------------------------------------------

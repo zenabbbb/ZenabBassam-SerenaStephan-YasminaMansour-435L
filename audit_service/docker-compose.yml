@@ -1,0 +1,74 @@
+# Audit service and the service that writes to it. Author: Zenab Bassam
+# Run from audit_service/:  docker compose up -d --build
+# Users issues the login tokens and sends its security events to Audit.
+name: sirm-audit
+
+x-env: &env
+  JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required, see .env.example}
+  SERVICE_KEY: ${SERVICE_KEY:?SERVICE_KEY is required, see .env.example}
+  DB_PATH: /data/security.db
+
+x-common: &common
+  restart: unless-stopped
+  networks: [sirm-net]
+  volumes:
+    - sirm-data:/data
+
+services:
+  audit:
+    <<: *common
+    image: sirm-audit:2.0.0
+    build:
+      context: ..
+      dockerfile: audit_service/Dockerfile
+    container_name: sirm-audit-service
+    ports:
+      - "5003:5003"
+    environment:
+      <<: *env
+      AUDIT_URL: http://127.0.0.1:5003
+      OPTIMIZED: ${OPTIMIZED:-1}
+      FAULT_DEMO: ${FAULT_DEMO:-0}
+    healthcheck:
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5003/health')"]
+
+  users:
+    <<: *common
+    image: sirm-users:2.0.0
+    build:
+      context: ..
+      dockerfile: users_service/Dockerfile
+    container_name: sirm-audit-users
+    ports:
+      - "5001:5001"
+    environment:
+      <<: *env
+      AUDIT_URL: http://audit:5003
+    depends_on:
+      audit:
+        condition: service_healthy
+
+  # Demo only (docker compose --profile demo up -d): broken database path
+  # and the deliberate fault route, to show 503 and 500 without harming data.
+  audit-faults:
+    <<: *common
+    image: sirm-audit:2.0.0
+    profiles: [demo]
+    container_name: sirm-audit-faults
+    ports:
+      - "5013:5003"
+    environment:
+      <<: *env
+      DB_PATH: /missing/security.db
+      FAULT_DEMO: "1"
+
+networks:
+  sirm-net:
+    driver: bridge
+
+volumes:
+  sirm-data:

@@ -1,0 +1,55 @@
+> docker compose --profile demo ps
+NAME                 IMAGE              COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+sirm-audit-faults    sirm-audit:2.0.0   "gunicorn --bind 0.0…"   audit-faults   32 seconds ago   Up 32 seconds (healthy)   0.0.0.0:5013->5003/tcp, [::]:5013->5003/tcp
+sirm-audit-service   sirm-audit:2.0.0   "gunicorn --bind 0.0…"   audit          32 seconds ago   Up 32 seconds (healthy)   0.0.0.0:5003->5003/tcp, [::]:5003->5003/tcp
+sirm-audit-users     sirm-users:2.0.0   "gunicorn --bind 0.0…"   users          32 seconds ago   Up 26 seconds (healthy)   0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+
+> docker image ls sirm-audit
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+sirm-audit:2.0.0   84202ea43494        204MB         49.3MB   U    
+
+logs stored in the volume: 7
+> docker compose up -d --force-recreate audit
+ Container sirm-audit-service Recreate 
+ Container sirm-audit-service Recreated 
+ Container sirm-audit-service Starting 
+ Container sirm-audit-service Started 
+
+logs stored in the volume: 7
+> docker compose stop audit
+ Container sirm-audit-service Stopping 
+ Container sirm-audit-service Stopped 
+
+> docker compose ps -a
+NAME                 IMAGE              COMMAND                  SERVICE        CREATED          STATUS                              PORTS
+sirm-audit-faults    sirm-audit:2.0.0   "gunicorn --bind 0.0…"   audit-faults   37 seconds ago   Up 36 seconds (healthy)             0.0.0.0:5013->5003/tcp, [::]:5013->5003/tcp
+sirm-audit-service   sirm-audit:2.0.0   "gunicorn --bind 0.0…"   audit          4 seconds ago    Exited (0) Less than a second ago   
+sirm-audit-users     sirm-users:2.0.0   "gunicorn --bind 0.0…"   users          37 seconds ago   Up 31 seconds (healthy)             0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+
+> docker compose start audit
+ Container sirm-audit-service Starting 
+ Container sirm-audit-service Started 
+
+> docker volume ls --filter name=sirm-audit
+DRIVER    VOLUME NAME
+local     sirm-audit_sirm-data
+
+> docker network inspect sirm-audit_sirm-net --format {{range .Containers}}{{.Name}} {{.IPv4Address}}; {{end}}
+sirm-audit-users 172.18.0.4/16; sirm-audit-faults 172.18.0.3/16; sirm-audit-service 172.18.0.2/16; 
+
+secret in image history: 0 matching lines
+> docker compose logs --tail=15 audit
+sirm-audit-service  | [2026-12-03 14:04:30 +0000] [1] [INFO] Starting gunicorn 23.0.0
+sirm-audit-service  | [2026-12-03 14:04:30 +0000] [1] [INFO] Listening at: http://0.0.0.0:5003 (1)
+sirm-audit-service  | [2026-12-03 14:04:30 +0000] [1] [INFO] Using worker: gthread
+sirm-audit-service  | [2026-12-03 14:04:30 +0000] [6] [INFO] Booting worker with pid: 6
+sirm-audit-service  | 2026-12-03 14:04:30,700 INFO audit.sprint2: Started with Settings(environment='container', db_path='/data/security.db', audit_url='http://127.0.0.1:5003', optimized=True, jwt_secret='***', service_key='***')
+sirm-audit-service  | [2026-12-03 14:04:31 +0000] [1] [INFO] Handling signal: term
+sirm-audit-service  | [2026-12-03 14:04:31 +0000] [6] [INFO] Worker exiting (pid: 6)
+sirm-audit-service  | [2026-12-03 14:04:31 +0000] [1] [INFO] Shutting down: Master
+sirm-audit-service  | [2026-12-03 14:04:33 +0000] [1] [INFO] Starting gunicorn 23.0.0
+sirm-audit-service  | [2026-12-03 14:04:33 +0000] [1] [INFO] Listening at: http://0.0.0.0:5003 (1)
+sirm-audit-service  | [2026-12-03 14:04:33 +0000] [1] [INFO] Using worker: gthread
+sirm-audit-service  | [2026-12-03 14:04:33 +0000] [7] [INFO] Booting worker with pid: 7
+sirm-audit-service  | 2026-12-03 14:04:33,236 INFO audit.sprint2: Started with Settings(environment='container', db_path='/data/security.db', audit_url='http://127.0.0.1:5003', optimized=True, jwt_secret='***', service_key='***')
+

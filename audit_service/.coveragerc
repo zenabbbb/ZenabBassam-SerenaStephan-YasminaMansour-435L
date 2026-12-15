@@ -1,0 +1,7 @@
+[run]
+data_file = audit_service/reports/.coverage
+omit =
+    */audit_service/tests/*
+    */audit_service/profiling/*
+    */audit_service/build.py
+    */audit_service/tools.py

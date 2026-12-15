@@ -1,0 +1,800 @@
+{
+  "info": {
+    "name": "Audit Service Sprint II - Zenab Bassam",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 Setup",
+      "item": [
+        {
+          "name": "Zenab Bassam - POST /users/register - bootstrap or existing administrator (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Zenab Bassam. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Zenab Bassam zb_admin\",\n  \"username\": \"zb_admin\",\n  \"email\": \"zb_admin@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"IT\",\n  \"role\": \"Security Administrator\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('expected status', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - login token (Users service) (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_admin\",\n  \"password\": \"TestPass123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/register - create regular user (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{usersUrl}}/users/register",
+            "description": "Owner: Zenab Bassam. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Zenab Bassam zb_user_{{run}}\",\n  \"username\": \"zb_user_{{run}}\",\n  \"email\": \"zb_user_{{run}}@example.com\",\n  \"password\": \"TestPass123\",\n  \"department\": \"IT\",\n  \"role\": \"Regular User\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('userId', pm.response.json().user.id);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('run', Date.now().toString().slice(-7));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - login userToken (Users service) (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_user_{{run}}\",\n  \"password\": \"TestPass123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('userToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /logs - create log (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"username\": \"zb_admin\",\n  \"action\": \"MANUAL_ENTRY\",\n  \"description\": \"Zenab Bassam reviewed the firewall rules\",\n  \"severity\": \"Warning\",\n  \"service\": \"Audit\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('logId', pm.response.json().log.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /users/login - failed login on the Users service (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{usersUrl}}/users/login",
+            "description": "Owner: Zenab Bassam. Expected status 401.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"zb_admin\",\n  \"password\": \"WrongPass999\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/search?action=LOGIN_FAILED - the Users service wrote the event (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/search?action=LOGIN_FAILED",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('event recorded', () => pm.expect(pm.response.json().count).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 HTTP status codes",
+      "item": [
+        {
+          "name": "Zenab Bassam - POST /logs - invalid severity (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"username\": \"zb_admin\",\n  \"action\": \"MANUAL_ENTRY\",\n  \"description\": \"Zenab Bassam reviewed the firewall rules\",\n  \"severity\": \"Loud\",\n  \"service\": \"Audit\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /logs - malformed JSON (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"broken\","
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/search?date=03-12-2026 - badly written date (400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/search?date=03-12-2026",
+            "description": "Owner: Zenab Bassam. Expected status 400."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs - no token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /logs/internal - wrong service key (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Service-Key",
+                "value": "not-the-real-key"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/internal",
+            "description": "Owner: Zenab Bassam. Expected status 401.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": {{userId}},\n  \"username\": \"zb_admin\",\n  \"action\": \"MANUAL_ENTRY\",\n  \"description\": \"Zenab Bassam reviewed the firewall rules\",\n  \"severity\": \"Warning\",\n  \"service\": \"Audit\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs - regular user reads logs (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 403."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/999999 - unknown log (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/999999",
+            "description": "Owner: Zenab Bassam. Expected status 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - POST /logs - unknown user (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 404.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 999999,\n  \"username\": \"zb_admin\",\n  \"action\": \"MANUAL_ENTRY\",\n  \"description\": \"Zenab Bassam reviewed the firewall rules\",\n  \"severity\": \"Warning\",\n  \"service\": \"Audit\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/_demo/fault - deliberate fault, no details leaked (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{faultUrl}}/logs/_demo/fault",
+            "description": "Owner: Zenab Bassam. Expected status 500."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 500', () => pm.response.to.have.status(500));",
+                  "pm.test('no internal detail', () => pm.expect(pm.response.text()).to.not.include('Deliberate'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs - database unavailable (503)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{faultUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 503."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 503', () => pm.response.to.have.status(503));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 Successful operations",
+      "item": [
+        {
+          "name": "Zenab Bassam - GET /logs - list logs (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/search?severity=Warning&service=Audit - search (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/search?severity=Warning&service=Audit",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/user/{{userId}} - logs of one user (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/user/{{userId}}",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/{id} - one log (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/{{logId}}",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - DELETE /logs/{id} - delete log (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/{{logId}}",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /logs/{id} - deleted log (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs/{{logId}}",
+            "description": "Owner: Zenab Bassam. Expected status 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 Health and readiness",
+      "item": [
+        {
+          "name": "Zenab Bassam - GET /health - liveness (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{auditUrl}}/health",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /ready - ready (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{auditUrl}}/ready",
+            "description": "Owner: Zenab Bassam. Expected status 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zenab Bassam - GET /ready - unready, database down (503)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{faultUrl}}/ready",
+            "description": "Owner: Zenab Bassam. Expected status 503."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 503', () => pm.response.to.have.status(503));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 Secure configuration",
+      "item": [
+        {
+          "name": "Zenab Bassam - GET /logs - token signed with the old source-code key is refused (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{oldKeyToken}}"
+              }
+            ],
+            "url": "{{auditUrl}}/logs",
+            "description": "Owner: Zenab Bassam. Expected status 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "auditUrl",
+      "value": "http://localhost:5003"
+    },
+    {
+      "key": "usersUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "faultUrl",
+      "value": "http://localhost:5013"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "logId",
+      "value": ""
+    },
+    {
+      "key": "run",
+      "value": ""
+    },
+    {
+      "key": "oldKeyToken",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+*
+!common
+!audit_service
+**/__pycache__
+**/.env
+**/*.db
+**/*.db-*
+audit_service/tests
+audit_service/profiling
+audit_service/reports
+audit_service/dist
+audit_service/target

@@ -1,0 +1,59 @@
+Zenab Bassam | Audit service | line profiling | after
+Python 3.14.2 on Windows 11 | 10000 logs, 50 rounds
+
+Timer unit: 0.001 s
+
+Total time: 0.111963 s
+File: C:\435L\project\audit_service\models.py
+Function: LogModel.create at line 13
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    13                                               @staticmethod
+    14                                               def create(user_id, username, action, description, severity, service):
+    15                                                   """Insert a log record and return its id."""
+    16       100          1.4      0.0      1.2          conn = get_connection()
+    17       200          3.7      0.0      3.3          cur = conn.execute(
+    18       100          0.0      0.0      0.0              "INSERT INTO logs (user_id, username, action, description, "
+    19                                                       "severity, service) VALUES (?,?,?,?,?,?)",
+    20       100          0.0      0.0      0.0              (user_id, username, action, description, severity, service))
+    21       100        106.6      1.1     95.2          conn.commit()
+    22       100          0.1      0.0      0.1          new_id = cur.lastrowid
+    23       100          0.2      0.0      0.2          conn.close()
+    24       100          0.0      0.0      0.0          return new_id
+
+Total time: 0.0016471 s
+File: C:\435L\project\audit_service\sprint2\optimizations.py
+Function: get_reused_connection at line 39
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    39                                           def get_reused_connection():
+    40                                               """Return this thread's connection to the current database."""
+    41       250          0.2      0.0     12.2      path = common.db.DB_PATH
+    42       250          0.2      0.0      9.5      if getattr(_local, "path", None) != path:
+    43         1          1.0      1.0     58.0          conn = sqlite3.connect(path, timeout=10, factory=ReusableConnection)
+    44         1          0.0      0.0      0.1          conn.row_factory = sqlite3.Row
+    45         1          0.0      0.0      1.2          conn.execute("PRAGMA foreign_keys = ON")
+    46         1          0.0      0.0      0.1          _local.conn, _local.path = conn, path
+    47       250          0.3      0.0     15.5      _local.conn.close()  # drop a transaction left by a failed request
+    48       250          0.1      0.0      3.4      return _local.conn
+
+Total time: 0.298523 s
+File: C:\435L\project\audit_service\sprint2\optimizations.py
+Function: list_logs_json at line 72
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    72                                           def list_logs_json():
+    73                                               """Return (count, JSON array text) built by SQLite, newest first."""
+    74        50          0.2      0.0      0.1      pairs = ", ".join(f"'{c}', {c}" for c in COLUMNS)
+    75        50          0.2      0.0      0.1      conn = models.get_connection()
+    76        50          0.0      0.0      0.0      try:
+    77       150        253.8      1.7     85.0          row = conn.execute(
+    78        50          0.0      0.0      0.0              f"SELECT COUNT(*), json_group_array(json_object({pairs})) "
+    79        50         44.0      0.9     14.7              "FROM (SELECT * FROM logs ORDER BY id DESC)").fetchone()
+    80        50          0.1      0.0      0.0          return row[0], row[1]
+    81                                               finally:
+    82        50          0.2      0.0      0.1          conn.close()
+

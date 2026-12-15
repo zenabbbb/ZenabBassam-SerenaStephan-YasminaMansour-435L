@@ -1,0 +1,7 @@
+.env
+target/
+dist/
+reports/htmlcov/
+.coverage
+.pybuilder/
+reports/.coverage*
